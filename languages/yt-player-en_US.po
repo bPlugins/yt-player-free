@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch 2.1.7\n"
+"Project-Id-Version: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch 2.1.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yt-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T04:33:10+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:13:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yt-player\n"
@@ -39,8 +39,48 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: inc/class-yt-player-promo-banner.php:230
-msgid "Black Friday Sale – 45% OFF"
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: inc/class-yt-player-promo-banner.php:152
+#, php-format
+msgid "YT Player's Biggest Black Friday Sale is Live – Save %s!"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: inc/class-yt-player-promo-banner.php:235
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: inc/class-ytp-deal.php:98
+#, php-format
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: inc/class-ytp-deal.php:100
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: inc/class-ytp-deal.php:127
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: inc/class-ytp-deal.php:129
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: inc/class-ytp-deal.php:133
+msgid "Black Friday Deal"
+msgstr ""
+
+#: inc/class-ytp-deal.php:134
+msgid "Black Friday"
 msgstr ""
 
 #: inc/Page/Settings.php:24
@@ -121,6 +161,72 @@ msgstr ""
 
 #: inc/PostType/YTPlayer.php:187
 msgid "updated "
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:336
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:340
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock the floating player, your own logo on videos, custom thumbnails and more."
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:346
+msgid "Floating Mini Player"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:346
+msgid "Keep the video on screen in a small player while visitors scroll"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:347
+msgid "Brand Logo on Videos"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:347
+msgid "Put your own logo over every video"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:348
+msgid "Custom Thumbnails"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:348
+msgid "Upload your own thumbnail instead of the YouTube one"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:349
+msgid "Hide YouTube UI"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:349
+msgid "Hide the YouTube title bar and branding on the video"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:350
+msgid "Save Preset Design"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:350
+msgid "Save a player design once and reuse it on any video"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:351
+msgid "Thumbnail on Pause"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:351
+msgid "Show the thumbnail again whenever the video is paused"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:355
+msgid "View Demos"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: src/admin-dashboard/utils/data.js:363
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: src/blocks/components/tabs/general/VideoSetting.js:16

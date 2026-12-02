@@ -1,19 +1,33 @@
 import React from "react-dom";
 import "./admin.scss";
+import DealPage from "../../../bpl-tools/Admin/DealPage";
 import App from "./Components/App";
-import { dashboardInfo } from "./utils/data";
-document.addEventListener("DOMContentLoaded", () => {
-  const adminEl = document.getElementById("ytPlayerDashboard");
-  let info = {};
+import { dashboardInfo, dealPageInfo } from "./utils/data";
 
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  let info = {};
   try {
-    if (adminEl?.dataset?.info !== undefined || adminEl?.dataset?.info !== "") {
-      info = JSON.parse(adminEl?.dataset?.info);
+    const raw = el.dataset.info;
+    if (raw && raw !== "undefined" && raw !== "") {
+      info = JSON.parse(raw);
     }
   } catch {
     // eslint-disable-next-line no-console
-    console.warn("Not Info");
+    console.warn("YT Player: Invalid data JSON");
   }
 
-  React.createRoot(adminEl).render(<App {...dashboardInfo(info)} />);
+  React.createRoot(el).render(render(info));
+
+  el.removeAttribute("data-info");
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  mount("ytPlayerDashboard", (info) => <App {...dashboardInfo(info)} />);
+
+  // The sale page, shown under its own submenu while a sale runs
+  mount("ytpDeal", (info) => <DealPage {...dealPageInfo(info)} />);
 });

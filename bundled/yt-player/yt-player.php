@@ -3,7 +3,7 @@
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
  * Plugin URI:  http://bplugins.com
  * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
- * Version: 2.1.7
+ * Version: 2.1.8
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -26,7 +26,7 @@ if (function_exists('ytp_fs')) {
         define('YTP_DIR_PATH', plugin_dir_path(__FILE__));
     }
     if (!defined('YTP_PLUGIN_VERSION')) {
-        define('YTP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.1.7');
+        define('YTP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.1.8');
     }
     if (!defined('YTP_IMPORT_VER')) {
         define('YTP_IMPORT_VER', '1.0.0');
@@ -149,6 +149,10 @@ if (!function_exists('ytp_import_btn')) {
 
 $plugin = plugin_basename(__FILE__);
 add_filter("plugin_action_links_$plugin", 'ytp_import_btn');
+
+if ( file_exists( YTP_DIR_PATH . 'inc/class-ytp-deal.php' ) ) {
+    require_once YTP_DIR_PATH . 'inc/class-ytp-deal.php';
+}
 
 if ( file_exists( YTP_DIR_PATH . 'inc/class-yt-player-promo-banner.php' ) ) {
     require_once YTP_DIR_PATH . 'inc/class-yt-player-promo-banner.php';

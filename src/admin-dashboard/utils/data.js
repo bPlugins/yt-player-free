@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 import bannerSVG from '../../../assets/img/banner.svg';
 
 const slug = "yt-player";
@@ -49,13 +50,6 @@ export const dashboardInfo = (info) => {
         list: [
           "<strong>Fix:</strong> Fixed the [ytp] shortcode's YouTube URL/ID parser so video IDs containing a lowercase \"s\" are no longer rejected, which previously caused the player to render with an empty video ID.",
         ],
-      },
-      {
-        version: "2.1.6 - 17 Nov, 2026",
-        type: 'enhancement',
-        list: [
-            '<strong>Enhancement:</strong> Added Black Friday promotional banner and campaign notices.'
-        ]
       },
       {
         version: "2.1.5 - 12 Nov, 2026",
@@ -318,4 +312,57 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   }
+};
+
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (YTP\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'YT Player',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'yt-player'),
+      licenses: [1, 3, null],
+      featured: 3,
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock the floating player, your own logo on videos, custom thumbnails and more.', 'yt-player')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('Floating Mini Player', 'yt-player'), description: __('Keep the video on screen in a small player while visitors scroll', 'yt-player') },
+          { title: __('Brand Logo on Videos', 'yt-player'), description: __('Put your own logo over every video', 'yt-player') },
+          { title: __('Custom Thumbnails', 'yt-player'), description: __('Upload your own thumbnail instead of the YouTube one', 'yt-player') },
+          { title: __('Hide YouTube UI', 'yt-player'), description: __('Hide the YouTube title bar and branding on the video', 'yt-player') },
+          { title: __('Save Preset Design', 'yt-player'), description: __('Save a player design once and reuse it on any video', 'yt-player') },
+          { title: __('Thumbnail on Pause', 'yt-player'), description: __('Show the thumbnail again whenever the video is paused', 'yt-player') }
+        ]
+      },
+      secondaryBtn: {
+        label: __('View Demos', 'yt-player'),
+        link: `https://bplugins.com/products/${slug}/#demos`,
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'yt-player'),
+        endDate
+      )
+    }
+  };
 };
