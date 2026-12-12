@@ -1,7 +1,44 @@
 <?php
 namespace YTP\Helper; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 class Utils{
+
+    /**
+     * Inline script that points Plyr to the icon sprite bundled with the plugin
+     * instead of cdn.plyr.io. Add it after a Plyr script handle.
+     */
+    public static function plyrDefaultsScript(){
+        return 'if(window.Plyr&&window.Plyr.defaults){window.Plyr.defaults.iconUrl=' . wp_json_encode( YTP_PLUGIN_DIR . 'public/images/plyr.svg' ) . ';window.Plyr.defaults.blankVideo="";}';
+    }
+
+    /**
+     * Plain CSS colour (hex, rgb(a), hsl(a) or a keyword); anything else returns the fallback.
+     */
+    public static function safeColor($value, $fallback = '#00affa'){
+        $value = is_scalar($value) ? trim((string) $value) : '';
+        if (preg_match('/^(#[0-9a-f]{3,8}|(?:rgb|hsl)a?\(\s*[0-9.%,\s\/-]+\)|[a-z]{3,20})$/i', $value)) {
+            return $value;
+        }
+        return $fallback;
+    }
+
+    /**
+     * Width value like "100%" or "480px" built from ['width' => 100, 'unit' => '%'].
+     */
+    public static function safeWidth($width, $fallback = '100%'){
+        if (!is_array($width) || !isset($width['width'])) {
+            return $fallback;
+        }
+        $unit = isset($width['unit']) ? $width['unit'] : '%';
+        if (!is_numeric($width['width']) || !in_array($unit, ['%', 'px', 'em', 'rem', 'vw'], true)) {
+            return $fallback;
+        }
+        return (0 + $width['width']) . $unit;
+    }
 
     protected static $settings = null;
 

@@ -1,6 +1,10 @@
 <?php
 namespace YTP\PostType; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 class YTPlayer{
     protected static $_instance = null;
     protected $post_type = 'ytplayer';
@@ -102,7 +106,7 @@ class YTPlayer{
                 'show_ui' => true, 									
                 'publicly_queryable' => true,
                 'exclude_from_search' => true,
-                'menu_position' => 14,
+                'menu_position' => 81,
                 'menu_icon' => set_url_scheme( YTP_PLUGIN_DIR . 'assets/img/icon.png' ),
                 'has_archive' => false,
                 'hierarchical' => false,
@@ -113,7 +117,7 @@ class YTPlayer{
                 'template' => [
                     ['yt-player/parent']
                 ],
-                'template_lock' => 'all',
+                'template_lock' => 'insert',
             )
         );
     }

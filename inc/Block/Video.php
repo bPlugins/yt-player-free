@@ -1,6 +1,10 @@
 <?php
 namespace YTP\Block; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 use YTP\Model\Presets;
 
 class Video {
@@ -18,7 +22,7 @@ class Video {
         wp_localize_script( 'yt-player-video-editor-script', 'ytpPlayer',[
             'ajaxURL' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce( 'wp_ajax' ),
-            'is_premium' => (bool) ytp_fs()->can_use_premium_code(),
+            'plyrIcons' => YTP_PLUGIN_DIR . 'public/images/plyr.svg',
         ]);
         
     }
@@ -36,10 +40,15 @@ class Video {
         wp_enqueue_style('ytp-public');
         wp_enqueue_script('ytp-public');
 
+        // The id goes into an HTML attribute: keep only safe characters.
+        $ytp_unique_id = isset($uniqueId) ? preg_replace('/[^A-Za-z0-9_-]/', '', (string) $uniqueId) : '';
+        if ('' === $ytp_unique_id) {
+            $ytp_unique_id = wp_unique_id('ytp-');
+        }
+
         ob_start();
 
-        $is_premium = function_exists('ytp_fs') && ytp_fs()->can_use_premium_code();
-        $is_hide_youtube_ui = $is_premium && isset($hideYoutubeUI) && $hideYoutubeUI !== false && $hideYoutubeUI !== 'false' && $hideYoutubeUI !== '0' && $hideYoutubeUI !== 0;
+        $is_hide_youtube_ui = isset($hideYoutubeUI) && $hideYoutubeUI !== false && $hideYoutubeUI !== 'false' && $hideYoutubeUI !== '0' && $hideYoutubeUI !== 0;
         $is_hide_controls_pause = isset($hideControlsWhenPause) && $hideControlsWhenPause !== false && $hideControlsWhenPause !== 'false' && $hideControlsWhenPause !== '0' && $hideControlsWhenPause !== 0;
 
         $classes = "ytPlayer ytWrapper align ";
@@ -47,7 +56,7 @@ class Video {
         $classes .= $is_hide_controls_pause ? ' hideControlsWhenPause' : '';
 
         ?>
-        <div id=<?php echo esc_attr($uniqueId) ?> class="ytPlayer align" data-attributes="<?php echo esc_attr(wp_json_encode($attrs)); ?>"  data-preset="<?php echo esc_attr(wp_json_encode($preset ?? [])) ?>">
+        <div id="<?php echo esc_attr($ytp_unique_id); ?>" class="ytPlayer align" data-attributes="<?php echo esc_attr(wp_json_encode($attrs)); ?>"  data-preset="<?php echo esc_attr(wp_json_encode($preset ?? [])) ?>">
             <style><?php echo esc_html($CSS); ?></style>
             <div class="<?php echo esc_attr($classes) ?>">
                 <!-- <div class="plyr__poster" style="background-image: url(<?php //echo esc_url($thumbnail) ?>);"></div> -->

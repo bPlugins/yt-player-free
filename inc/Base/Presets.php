@@ -1,6 +1,10 @@
 <?php
 namespace YTP\Base; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 use YTP\Model\Presets as PresetModel;
 
 class Presets {

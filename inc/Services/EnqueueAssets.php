@@ -1,6 +1,10 @@
 <?php
 namespace YTP\Services; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 class EnqueueAssets {
     
     public function register(){
@@ -10,14 +14,15 @@ class EnqueueAssets {
     }
 
     public function editorAssets(){
-        wp_enqueue_style( 'ytp-style', YTP_PLUGIN_DIR . 'public/css/plyr-v3.7.8.css', array(), YTP_PLUGIN_VERSION, 'all' );
-        wp_enqueue_script( 'ytp-js', YTP_PLUGIN_DIR  . 'public/js/plyr-v3.7.8.js',[], YTP_PLUGIN_VERSION, true );
+        wp_enqueue_style( 'ytp-style', YTP_PLUGIN_DIR . 'public/css/plyr.css', array(), YTP_PLUGIN_VERSION, 'all' );
+        wp_enqueue_script( 'ytp-js', YTP_PLUGIN_DIR  . 'public/js/plyr.js',[], YTP_PLUGIN_VERSION, true );
+        wp_add_inline_script( 'ytp-js', \YTP\Helper\Utils::plyrDefaultsScript() );
     }
 
     public function adminAssets(){
         $page = get_current_screen();
 
-        if($page && (isset($page->post_type) && $page->post_type === 'ytplayer' || isset($page->base) && $page->base === 'plugins')){
+        if($page && (isset($page->post_type) && $page->post_type === 'ytplayer')){
             wp_enqueue_style('ytp-admin', YTP_PLUGIN_DIR.'assets/css/admin.css', [], YTP_PLUGIN_VERSION);
             wp_enqueue_script('ytp-admin', YTP_PLUGIN_DIR.'assets/js/script.js', [], YTP_PLUGIN_VERSION, true);
 
@@ -30,11 +35,11 @@ class EnqueueAssets {
     }
 
     public function publicAssets(){
-        // Have to uncomment this for shortcode view
-        
-        wp_enqueue_style( 'ytp-style', YTP_PLUGIN_DIR . 'public/css/plyr-v3.7.8.css', array(), YTP_PLUGIN_VERSION, 'all' );
-        wp_enqueue_script( 'ytp-js', YTP_PLUGIN_DIR  . 'public/js/plyr-v3.7.8.js',[], YTP_PLUGIN_VERSION, true );
-        wp_enqueue_script( 'ytp-frontend', YTP_PLUGIN_DIR  . 'build/frontend.js', ['ytp-js'], YTP_PLUGIN_VERSION, true );
+        // Registered only: the [ytp] / [ytplayer] shortcodes enqueue these when they render, so other pages load nothing.
+        wp_register_style( 'ytp-style', YTP_PLUGIN_DIR . 'public/css/plyr.css', array(), YTP_PLUGIN_VERSION, 'all' );
+        wp_register_script( 'ytp-js', YTP_PLUGIN_DIR  . 'public/js/plyr.js',[], YTP_PLUGIN_VERSION, true );
+        wp_add_inline_script( 'ytp-js', \YTP\Helper\Utils::plyrDefaultsScript() );
+        wp_register_script( 'ytp-frontend', YTP_PLUGIN_DIR  . 'build/frontend.js', ['ytp-js'], YTP_PLUGIN_VERSION, true );
     }
 
 }

@@ -1,16 +1,14 @@
 const { __ } = wp.i18n;
 const { PanelBody, PanelRow, FormToggle } = wp.components;
-import { Notice } from "../../../../bpl-tools/Components";
+import "../../../../bpl-tools/Components/style.scss";
+import Notice from "../../../../bpl-tools/Components/Notice";
 
-const BControls = ({ setPreset, preset, isPremium }) => {
+const BControls = ({ setPreset, preset }) => {
   const { controls = [] } = preset?.preset?.options || [];
 
   const proControlsList = [
     { label: "Large Play Button", key: "play-large" },
-    { label: "Restart", key: "restart", isPro: true },
-    { label: "Rewind", key: "rewind", isPro: true },
     { label: "Play", key: "play" },
-    { label: "Fast Forward", key: "fast-forward", isPro: true },
     { label: "Progress", key: "progress" },
     { label: "Current Time", key: "current-time" },
     { label: "Duration", key: "duration" },
@@ -19,9 +17,7 @@ const BControls = ({ setPreset, preset, isPremium }) => {
     { label: "Fullscreen", key: "fullscreen" },
   ];
 
-  const controlsList = isPremium
-    ? proControlsList
-    : proControlsList.filter((item) => !item.isPro);
+  const controlsList = proControlsList;
 
   const controlsSchema = proControlsList.map((item) => item.key);
 
@@ -64,14 +60,12 @@ const BControls = ({ setPreset, preset, isPremium }) => {
           </PanelRow>
         );
       })}
-      {!isPremium && (
-        <Notice status="premium" isIcon={true}>
+      <Notice status="premium" isIcon={true}>
           {__(
             "Restart, Rewind, and Fast Forward controls are available in the Pro version.",
             "yt-player"
           )}
         </Notice>
-      )}
     </PanelBody>
   );
 };

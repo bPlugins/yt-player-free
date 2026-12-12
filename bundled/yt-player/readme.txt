@@ -2,8 +2,8 @@
 Contributors: bplugins, abuhayat, freemius, shamim10
 Tags: plyr, Youtube video player, youtube embed, video player, YouTube
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 2.1.8
+Tested up to: 7.2
+Stable tag: 2.1.9
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -12,7 +12,7 @@ A modern, accessible, fully customizable & user-friendly YouTube Video Player fo
 
 == Description ==
 
-[YT Player](https://bplugins.com/products/yt-player/) | [Documentation](https://bplugins.com/docs/yt-player) | [Pricing](https://bplugins.com/products/yt-player/pricing/) | [Support](https://bplugins.com/support/) | [Demo](https://bplugins.com/products/yt-player/#demos)
+[YT Player](https://bplugins.com/products/yt-player/) | [Documentation](https://bplugins.com/products/yt-player/) | [Pricing](https://bplugins.com/products/yt-player/pricing/) | [Support](https://bplugins.com/support/) | [Demo](https://bplugins.com/products/yt-player/#demos)
 
 [YT Player](https://bplugins.com/products/yt-player/) is a modern, lightweight, and fully customizable YouTube video player built for WordPress. Whether you're adding a single video or creating a video-rich experience across posts, pages, or widget areas, this plugin makes it easy to embed YouTube videos with a sleek, accessible interface powered by HTML5 and the Plyr framework.
 
@@ -73,19 +73,52 @@ https://youtu.be/NGvVtSXcZK4
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
-[**YT Player on GitHub**](https://github.com/bPlugins/yt-player-free)
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.9`: https://github.com/bPlugins/yt-player-free/tree/v2.1.9).
+
+How to build it:
+
+1. The plugin uses the shared library bpl-tools 2.3.0 (https://github.com/bPlugins/bpl-tools/tree/2.3.0) and the bPlugins `wp-utils` package. Place `bpl-tools` in the `wp-content/plugins/bpl-tools` folder, next to this plugin.
+2. In the plugin folder run `npm install`, then `npm run build`. This compiles `src/` into `build/`.
+3. `public/js/plyr.js` and `public/css/plyr.css` are the unmodified Plyr release files (see "Third-Party Libraries").
+
+== External Services ==
+
+= YouTube, YouTube thumbnails and noembed.com =
+The player shows the YouTube video you choose. When a visitor opens a page with a player, the video loads from YouTube in a frame (youtube-nocookie.com, the privacy-enhanced mode, and the YouTube player API from youtube.com). The video thumbnail is loaded from img.youtube.com / i.ytimg.com, and the Plyr player asks noembed.com for the video title. These services receive the visitor's IP address and browser details, and the video ID. The plugin has no consent banner of its own; if your site needs consent for YouTube, use a consent plugin. The block editor and the dashboard page (which shows a tutorial video) also load YouTube when you open them.
+Terms: https://www.youtube.com/t/terms – Privacy Policy: https://policies.google.com/privacy – noembed.com: https://noembed.com/
+
+= Live demos on the dashboard page =
+The admin-only dashboard page shows live player demos from bblockswp.com in a frame. A demo loads only when you open that page and view it; the demo site receives your IP address and browser details. bblockswp.com is run by bPlugins.
+Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
+
+= Freemius =
+Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version (including its pricing/checkout page, wp.freemius.com). Data is sent only if you opt in, or when you open the checkout or activate a license.
+Terms: https://freemius.com/terms/ – Privacy Policy: https://freemius.com/privacy/
+
+The pricing, feature-compare and "Our Plugins" screens in the dashboard are bundled with the plugin; they make no request to bPlugins. Dashboard images (logo and banner) are local files.
 
 == Third-Party Libraries ==
 
 This plugin bundles the following third-party JavaScript/PHP libraries.
 
-= Codestar Framework =
+= Plyr 3.8.5 =
+
+* **GitHub:** [https://github.com/sampotts/plyr](https://github.com/sampotts/plyr)
+* **License:** MIT
+* **Purpose:** The video player.
+
+= SweetAlert2 11.26.26 =
+
+* **GitHub:** [https://github.com/sweetalert2/sweetalert2](https://github.com/sweetalert2/sweetalert2)
+* **License:** MIT
+* **Purpose:** Confirmation dialogs in the block editor.
+
+= Codestar Framework 2.3.1 =
 
 * **Source:** [http://codestarframework.com/](http://codestarframework.com/)
 * **GitHub:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 or later – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
-* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator.
+* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed).
 
 = Freemius SDK =
 
@@ -94,11 +127,24 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
 * **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
 
+= Font Awesome 5.15.4 =
+
+* **GitHub:** [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)
+* **License:** Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – https://fontawesome.com/license/free
+* **Purpose:** Icons in the plugin settings screens (bundled locally).
+
+= Other JavaScript libraries (compiled into build/) =
+
+* **flatpickr** (MIT) – https://github.com/flatpickr/flatpickr
+* **Immer** (MIT) – https://github.com/immerjs/immer
+* **React Router** (MIT) – https://github.com/remix-run/react-router
+* **react-hot-toast** (MIT) – https://github.com/timolins/react-hot-toast
+
 = bpl-tools =
-* **Source / GitHub**: https://github.com/bPlugins/bpl-tools
+* **Source / GitHub**: https://github.com/bPlugins/bpl-tools (version 2.3.0)
 * **License**: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * **Purpose**: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services**: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* **External Services**: In this plugin the library makes no request: pricing and feature data are bundled. Freemius is described under External Services.
 
 
 == Frequently Asked Questions ==
@@ -137,6 +183,27 @@ Please report security bugs found in the source code of the Video Player for You
 
 
 == Changelog ==
+
+= 2.1.9 - 12 Dec, 2026 =
+- **Security**: The [ytplayer] shortcode now shows only published YT Player posts (not any post or page), skips password-protected ones and renders only YT Player blocks. Editors can still preview drafts.
+- **Security**: Added permission checks to the Codestar options framework (saving settings and player options).
+- **Security**: Width and colour values are checked before they are written into CSS.
+- **Privacy**: YouTube is embedded in privacy-enhanced mode (youtube-nocookie.com). The readme now lists every service the player contacts (YouTube, img.youtube.com, noembed.com).
+- **Privacy**: The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin, so the dashboard makes no request to api.bplugins.com. Dashboard images are local files.
+- **Removed**: The Black Friday sale page, the admin promo notice and its AJAX action, and the code that deactivated the Pro plugin when this one was activated.
+- **Fix**: Player scripts and styles load only on pages with a player. The plugin no longer hides other plugins' admin notices.
+- **Fix**: Text domain is "yt-player" for every string, including the Codestar framework and shared library strings. Admin menu position and the player post editor lock were adjusted.
+- **Tweak**: Added the missing direct-access guards, the license URI, and Tested up to 7.2.
+- **Fix**: The [ytplayer] shortcode, the block and the frontend show the player controls saved in the player settings. The premium license check that removed the Restart, Rewind and Fast Forward controls is gone, and the Pro-only settings were removed from the free block editor.
+- **Security**: Updated SweetAlert2 to 11.26.26. Older versions could play a remote audio file on some sites.
+- **Update**: Updated Plyr to 3.8.5 and removed the old and unused copies (Plyr 3.6.2 and 3.7.8, hls.js and dash.js).
+- **Update**: Updated Codestar Framework to 2.3.1. Font Awesome for the settings screen is now part of the plugin instead of loading from a CDN.
+- **Fix**: The player icons load from the plugin instead of a CDN, and the block code no longer contains remote script and image addresses.
+- **Fix**: The plugin dashboard no longer loads Google Fonts.
+- **Security**: The Video block keeps only safe characters in its HTML id.
+- **Security**: The preset AJAX endpoint accepts only its own actions (create, delete and list presets).
+- **Fix**: The plugin dashboard caused a fatal error on PHP 7.1 to 7.4 (str_contains).
+- **Update**: The readme lists the external services the plugin uses, and the plugin header states the required PHP and WordPress versions.
 
 = 2.1.7 - 25 Nov, 2026 =
 - **Fix**: Fixed the `[ytp]` shortcode's YouTube URL/ID parser so video IDs containing a lowercase "s" are no longer rejected (e.g. `DiRznsCByrA`), which previously caused the player to render with an empty video ID.

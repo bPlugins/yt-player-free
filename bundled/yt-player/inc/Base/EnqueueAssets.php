@@ -2,6 +2,10 @@
 
 namespace YTP\Base; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 class EnqueueAssets
 {
 
@@ -12,14 +16,13 @@ class EnqueueAssets
 
     function enqueue_block_assets()
     {
-        wp_register_script('plyrIoJS', YTP_PLUGIN_DIR . 'public/js/plyr-v3.7.8.js', [], YTP_PLUGIN_VERSION, true);
-        wp_register_style('plyrIoCSS', YTP_PLUGIN_DIR . 'public/css/plyr-v3.7.8.css', [], YTP_PLUGIN_VERSION);
+        wp_register_script('plyrIoJS', YTP_PLUGIN_DIR . 'public/js/plyr.js', [], YTP_PLUGIN_VERSION, true);
+        wp_add_inline_script('plyrIoJS', \YTP\Helper\Utils::plyrDefaultsScript());
+        wp_register_style('plyrIoCSS', YTP_PLUGIN_DIR . 'public/css/plyr.css', [], YTP_PLUGIN_VERSION);
 
-        wp_register_script('plyrio', YTP_PLUGIN_DIR . 'public/js/plyr-v3.7.8.js', [], YTP_PLUGIN_VERSION, true);
-        wp_register_style('plyrio', YTP_PLUGIN_DIR . 'public/css/plyr-v3.7.8.css', [], YTP_PLUGIN_VERSION);
-
-        wp_enqueue_style('plyrIoCSS');
-        wp_enqueue_script('plyrIoJS');
+        wp_register_script('plyrio', YTP_PLUGIN_DIR . 'public/js/plyr.js', [], YTP_PLUGIN_VERSION, true);
+        wp_add_inline_script('plyrio', \YTP\Helper\Utils::plyrDefaultsScript());
+        wp_register_style('plyrio', YTP_PLUGIN_DIR . 'public/css/plyr.css', [], YTP_PLUGIN_VERSION);
 
         wp_register_style('ytp-blocks', YTP_PLUGIN_DIR . 'dist/blocks.css', ['plyrIoCSS'], YTP_PLUGIN_VERSION);
 

@@ -22,21 +22,24 @@ import { BUnitControl } from "../../../../../../../wp-utils/v1/components";
 import { useWPAjaxMutation } from "../../../../../../../wp-utils/v1/hooks";
 
 import RotatingLines from "../../Common/RotatingLines";
-import { Device, InlineMediaUpload, Label, Notice } from "../../../../../../../bpl-tools/Components";
+import "../../../../../../../bpl-tools/Components/style.scss";
+import Device from "../../../../../../../bpl-tools/Components/Device/Device";
+import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
+import Label from "../../../../../../../bpl-tools/Components/Label/Label";
+import Notice from "../../../../../../../bpl-tools/Components/Notice";
 import { tabController, updateData } from "../../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
 
-import { AdvertiseCard, ProModal } from "../../../../../../../bpl-tools/ProControls";
+import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
 import { pricingPage } from "../../../utils/functions";
 
-const Settings = ({ setAttributes, attributes, isPremium }) => {
+const Settings = ({ setAttributes, attributes }) => {
   const { source, presets = [], presetsLoaded = false, brandLogo = {}, brandWidth = {}, brandBorder = {}, customBanner = {} } = attributes;
   const { isBrandLogo = false, brandUrl = "", brandPosition = "" } = brandLogo;
   const { isCustomBanner = false, bannerUrl = "" } = customBanner;
 
   const [device, setDevice] = useState("desktop");
 
-  const [isProModalOpen, setIsProModalOpen] = useState(false);
 
   const [copied, setCopied] = useState(false);
 
@@ -129,92 +132,12 @@ const Settings = ({ setAttributes, attributes, isPremium }) => {
                       placeholder="Youtube video link"
                     />
 
-                    {isPremium ? (
-                      <>
-                        <ToggleControl
-                          className="mt20"
-                          label={__("Enable Brand Logo", "yt-player")}
-                          checked={isBrandLogo}
-                          onChange={(value) =>
-                            setAttributes({
-                              brandLogo: updateData(
-                                brandLogo,
-                                value,
-                                "isBrandLogo",
-                              ),
-                            })
-                          }
-                        />
-
-                        {isBrandLogo && (
-                          <InlineMediaUpload
-                            types={["images"]}
-                            className="mt10"
-                            label={__("Brand Logo URL", "yt-player")}
-                            placeholder={__(
-                              "Insert or upload brand logo",
-                              "yt-player",
-                            )}
-                            value={
-                              brandUrl ??
-                              "https://bplugins.com/wp-content/themes/b-technologies/assets/images/logo/logo-2.svg"
-                            }
-                            onChange={(v) =>
-                              setAttributes({
-                                brandLogo: updateData(brandLogo, v, "brandUrl"),
-                              })
-                            }
-                          />
-                        )}
-
-                        <ToggleControl
-                          className="mt20"
-                          label={__("Enable Custom Thumbnail", "yt-player")}
-                          checked={isCustomBanner}
-                          onChange={(value) =>
-                            setAttributes({
-                              customBanner: updateData(
-                                customBanner,
-                                value,
-                                "isCustomBanner",
-                              ),
-                            })
-                          }
-                        />
-
-                        {isCustomBanner && (
-                          <InlineMediaUpload
-                            types={["images"]}
-                            className="mt10"
-                            label={__("Thumbnail URL", "yt-player")}
-                            placeholder={__(
-                              "Insert or upload Thumbnail",
-                              "yt-player",
-                            )}
-                            value={
-                              bannerUrl ??
-                              "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
-                            }
-                            onChange={(v) =>
-                              setAttributes({
-                                customBanner: updateData(
-                                  customBanner,
-                                  v,
-                                  "bannerUrl",
-                                ),
-                              })
-                            }
-                          />
-                        )}
-                      </>
-                    ) : (
-                      <Notice status="premium" isIcon={true}>
+                    <Notice status="premium" isIcon={true}>
                         {__(
                           "Brand Logo Overlay, Custom Thumbnail Banner & Advanced Video Controls are available in the Pro version.",
                           "yt-player"
                         )}
                       </Notice>
-                    )}
                   </PanelBody>
 
                   <PanelBody title={__("Presets", "yt-player")}>
@@ -348,76 +271,7 @@ const Settings = ({ setAttributes, attributes, isPremium }) => {
                     />
                   </PanelBody>
 
-                  {isBrandLogo && isPremium && (
-                    <PanelBody
-                      title={__("Brand Logo Styles", "yt-player")}
-                      initialOpen={true}
-                    >
-                      <SelectControl
-                        label="Brand Logo Position"
-                        value={brandPosition}
-                        options={[
-                          { label: "Top Right", value: "top-right" },
-                          { label: "Top Left", value: "top-left" },
-                          { label: "Bottom Right", value: "bottom-right" },
-                          { label: "Bottom Left", value: "bottom-left" },
-                          { label: "Center", value: "center" },
-                        ]}
-                        onChange={(value) =>
-                          setAttributes({
-                            brandLogo: updateData(
-                              brandLogo,
-                              value,
-                              "brandPosition",
-                            ),
-                          })
-                        }
-                      />
-
-                      <PanelRow>
-                        <Label className="mb5">
-                          {__("Brand Logo Size:", "yt-player")}
-                        </Label>
-                        <Device onChange={(val) => setDevice(val)} />
-                      </PanelRow>
-
-                      <UnitControl
-                        className="mb10"
-                        value={brandWidth?.width[device]}
-                        onChange={(val) =>
-                          setAttributes({
-                            brandWidth: updateData(
-                              brandWidth,
-                              val,
-                              "width",
-                              device,
-                            ),
-                          })
-                        }
-                        beforeIcon="grid-view"
-                        step={1}
-                        max={100}
-                      />
-
-                      <UnitControl
-                        className="mt10"
-                        label="Logo Radius"
-                        value={brandBorder?.radius}
-                        onChange={(val) =>
-                          setAttributes({
-                            brandBorder: updateData(
-                              brandBorder,
-                              val,
-                              "radius",
-                            ),
-                          })
-                        }
-                        beforeIcon="grid-view"
-                        step={1}
-                        max={50}
-                      />
-                    </PanelBody>
-                  )}
+                  
                 </>
               )}
             </>
@@ -425,19 +279,8 @@ const Settings = ({ setAttributes, attributes, isPremium }) => {
         }}
       </TabPanel>
 
-      {!isPremium && (
-        <AdvertiseCard planLink={pricingPage || 'https://bplugins.com/products/yt-player/pricing'} />
-      )}
+      <AdvertiseCard planLink={pricingPage || 'https://bplugins.com/products/yt-player/pricing'} />
     </InspectorControls>
-
-    <ProModal isProModalOpen={isProModalOpen} setIsProModalOpen={setIsProModalOpen} link={pricingPage || 'https://bplugins.com/products/yt-player/pricing/'} title={__('Unlock More with<br/>YT Player Pro!')} description={__(`The free features of Plugin do a lot-still, without PRO, you're holding yourself back from getting more.`)} features={[
-      'Keep the video visible in a small floating player while visitors scroll down the page.',
-      'Display your custom logo as an overlay on the video with adjustable position, size, and transparency.',
-      'Replace the default YouTube preview with your own thumbnail image to better match your content.',
-      'Automatically start video playback when the page loads, with the option to begin muted.',
-      'Customize the player’s appearance, including colors, controls, and layout, to match your website design.',
-      'Hide the default YouTube interface and branding for a cleaner, distraction-free video experience.'
-    ]} />
 
   </>
 };

@@ -14,16 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Failed to parse Plyr data-options", e);
     }
 
-    const isPremium = typeof window.ytpPlayer !== "undefined" && window.ytpPlayer !== null ? Boolean(window.ytpPlayer.is_premium) : false;
-    if (!isPremium && Array.isArray(extraOptions.controls)) {
-      const proControls = ["restart", "rewind", "fast-forward"];
-      extraOptions.controls = extraOptions.controls.filter((c) => !proControls.includes(c));
-    }
 
     const player = new Plyr(el.querySelector(".plyr__video-embed"), {
       ...extraOptions,
       youtube: {
-        noCookie: false,
+        noCookie: true,
         rel: 0,
         showinfo: 0,
         iv_load_policy: 3,

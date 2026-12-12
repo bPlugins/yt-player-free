@@ -1,6 +1,10 @@
 <?php 
 namespace YTP\Model; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 use YTP\Helper\Import;
 
 class Ajax{
@@ -59,8 +63,17 @@ class Ajax{
             return new \WP_Error('forbidden', 'permission denied');
         }
 
-        $this->requestModel = $this->isset($data, 'model', 'Model');
-        $this->requestMethod = $this->isset($data, 'method', 'invalid');
+        $this->requestModel = (string) $this->isset($data, 'model', '');
+        $this->requestMethod = (string) $this->isset($data, 'method', '');
+
+        // Only these model methods can be called through this endpoint.
+        $allowedMethods = array(
+            'Presets' => array('createOrUpdate', 'deletePreset', 'fetchPresets'),
+        );
+        if (!isset($allowedMethods[$this->requestModel]) || !in_array($this->requestMethod, $allowedMethods[$this->requestModel], true)) {
+            return new \WP_Error('invalid', 'Invalid Request');
+        }
+
         $this->model = $this->namespace.$this->requestModel;
 
         // Presets store/expose site-wide configuration. Gate every action on this
@@ -76,23 +89,17 @@ class Ajax{
         unset($this->params['nonce']);
         unset($this->params['model']);
         
-        if(method_exists($this, $this->requestMethod)){
-            return new \WP_REST_Response($this->{$this->requestMethod}($this->params), 200);
-        }
-        
-        if(!class_exists($this->namespace.$this->requestModel)){
-            return new \WP_Error('invalid', $this->namespace.$this->requestModel);
-            return $this->invalid();
+        if(!class_exists($this->model)){
+            return new \WP_Error('invalid', 'Invalid Request');
         }
 
         $model = new $this->model();
 
         if(method_exists($model, $this->requestMethod)){
             return new \WP_REST_Response($model->{$this->requestMethod}($this->params), 200);
-        }else {
-            return new \WP_Error('invalid', 'Invalid Request');
-            return false;
         }
+
+        return new \WP_Error('invalid', 'Invalid Request');
     }
 
     public function invalid(){

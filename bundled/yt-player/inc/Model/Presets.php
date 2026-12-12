@@ -1,6 +1,10 @@
 <?php
 namespace YTP\Model; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 class Presets {
 
     protected $table_name = 'yt_player_presets';

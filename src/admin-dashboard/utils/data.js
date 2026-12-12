@@ -1,11 +1,15 @@
 import { __, sprintf } from '@wordpress/i18n';
 import bannerSVG from '../../../assets/img/banner.svg';
+import logoImg from '../images/icon-128x128.png';
+import bannerImg from '../images/banner-772x250.png';
 
 const slug = "yt-player";
 
 // ─── Identity & shared props ──────────────────────────────────────────────────
 export const dashboardInfo = (info) => {
-  const { version, isPremium, hasPro, licenseActiveNonce, adminUrl = '' } = info;
+  const { version, adminUrl = '' } = info;
+  const isPremium = false;
+  const hasPro = false;
 
   const proSuffix = isPremium ? ' Pro' : '';
 
@@ -21,8 +25,8 @@ export const dashboardInfo = (info) => {
     hasPro,
     displayOurPlugins: true,
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+      logo: logoImg,
+      banner: bannerImg,
       thumbnail: bannerSVG,
       // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
       video: "https://youtu.be/NGvVtSXcZK4",
@@ -31,7 +35,7 @@ export const dashboardInfo = (info) => {
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
       landing: `https://bplugins.com/products/${slug}/`,
-      docs: `https://bplugins.com/docs/${slug}/`,
+      docs: `https://bplugins.com/products/${slug}/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`,
 			featureRequest: `https://bplugins.com/products/${slug}/roadmap-and-ideas/`
     },
@@ -41,9 +45,27 @@ export const dashboardInfo = (info) => {
       public_key: "pk_829fc74e7bb67d3d555c68048933d",
     },
 
-    licenseActiveNonce,
-
     changelogs: [
+      {
+        version: "2.1.9 - 12 Dec, 2026",
+        type: "fix",
+        list: [
+          "<strong>Security:</strong> The [ytplayer] shortcode shows only published YT Player posts and renders only YT Player blocks; permission checks were added to the Codestar options framework; width and colour values are checked before use in CSS.",
+          "<strong>Privacy:</strong> YouTube is embedded in privacy-enhanced mode. Pricing and feature-compare screens are bundled, so the dashboard makes no request to api.bplugins.com.",
+          "<strong>Removed:</strong> The Black Friday sale page, the admin promo notice, and the code that deactivated the Pro plugin.",
+          "<strong>Fix:</strong> Player assets load only on pages with a player, other plugins' admin notices are no longer hidden, and every string uses the yt-player text domain.",
+          "<strong>Fix:</strong> The [ytplayer] shortcode, the block and the frontend show the player controls saved in the player settings. The premium license check that removed the Restart, Rewind and Fast Forward controls is gone, and the Pro-only settings were removed from the free block editor.",
+          "<strong>Security:</strong> Updated SweetAlert2 to 11.26.26. Older versions could play a remote audio file on some sites.",
+          "<strong>Update:</strong> Updated Plyr to 3.8.5 and removed the old and unused copies (Plyr 3.6.2 and 3.7.8, hls.js and dash.js).",
+          "<strong>Update:</strong> Updated Codestar Framework to 2.3.1. Font Awesome for the settings screen is now part of the plugin instead of loading from a CDN.",
+          "<strong>Fix:</strong> The player icons load from the plugin instead of a CDN, and the block code no longer contains remote script and image addresses.",
+          "<strong>Fix:</strong> The plugin dashboard no longer loads Google Fonts.",
+          "<strong>Security:</strong> The Video block keeps only safe characters in its HTML id.",
+          "<strong>Security:</strong> The preset AJAX endpoint accepts only its own actions (create, delete and list presets).",
+          "<strong>Fix:</strong> The plugin dashboard caused a fatal error on PHP 7.1 to 7.4 (str_contains).",
+          "<strong>Update:</strong> The readme lists the external services the plugin uses, and the plugin header states the required PHP and WordPress versions.",
+        ],
+      },
       {
         version: "2.1.7 - 25 Nov, 2026",
         type: "fix",
@@ -298,7 +320,7 @@ export const demoInfo = {
 
 // ─── Pricing page ─────────────────────────────────────────────────────────────
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+  logo: logoImg, // Optional
   pluginId: 5836,
   planId: 9545,
   licenses: [
@@ -315,54 +337,124 @@ export const pricingInfo = {
 };
 
 
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (YTP\Admin\Deal).
-export const dealPageInfo = (info) => {
-  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-  const { media, freemius } = dashboardInfo({ version });
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-  return {
-    name: 'YT Player',
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __('Black Friday · Cyber Monday', 'yt-player'),
-      licenses: [1, 3, null],
-      featured: 3,
-      hero: {
-        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock the floating player, your own logo on videos, custom thumbnails and more.', 'yt-player')
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [
-          { title: __('Floating Mini Player', 'yt-player'), description: __('Keep the video on screen in a small player while visitors scroll', 'yt-player') },
-          { title: __('Brand Logo on Videos', 'yt-player'), description: __('Put your own logo over every video', 'yt-player') },
-          { title: __('Custom Thumbnails', 'yt-player'), description: __('Upload your own thumbnail instead of the YouTube one', 'yt-player') },
-          { title: __('Hide YouTube UI', 'yt-player'), description: __('Hide the YouTube title bar and branding on the video', 'yt-player') },
-          { title: __('Save Preset Design', 'yt-player'), description: __('Save a player design once and reuse it on any video', 'yt-player') },
-          { title: __('Thumbnail on Pause', 'yt-player'), description: __('Show the thumbnail again whenever the video is paused', 'yt-player') }
-        ]
-      },
-      secondaryBtn: {
-        label: __('View Demos', 'yt-player'),
-        link: `https://bplugins.com/products/${slug}/#demos`,
-      },
-      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __('Sale ends %s. Prices are in USD.', 'yt-player'),
-        endDate
-      )
-    }
-  };
+/**
+ * Copy of https://api.bplugins.com/wp-json/bpl/v1/products/5836 with only what the Pricing and Feature Compare
+ * pages read. It is bundled so the pages need no request to another server. Refresh it when plans or prices change.
+ * The checkout always shows the real price.
+ */
+export const productInfo = {
+    "id": "5836",
+    "plans": [
+        {
+            "id": "9544",
+            "name": "free",
+            "title": "Free",
+            "description": null,
+            "features": [
+                {
+                    "title": "Easy YouTube Embed with Shortcode"
+                },
+                {
+                    "title": "Works with YouTube Video ID or URL"
+                },
+                {
+                    "title": "Fully Responsive Layout"
+                },
+                {
+                    "title": "Fullscreen Support"
+                },
+                {
+                    "title": "Fast &amp; Lightweight"
+                },
+                {
+                    "title": "Shortcode Anywhere"
+                },
+                {
+                    "title": "Toggle Player Controls"
+                },
+                {
+                    "title": "Keyboard &amp; Accessibility Support"
+                }
+            ]
+        },
+        {
+            "id": "9545",
+            "name": "pro",
+            "title": "Pro",
+            "description": null,
+            "pricing": [
+                {
+                    "licenses": 1,
+                    "monthly": 3.99,
+                    "annual": 34.99,
+                    "lifetime": 99
+                },
+                {
+                    "licenses": 3,
+                    "monthly": 6.99,
+                    "annual": 71.88,
+                    "lifetime": 219.99
+                },
+                {
+                    "licenses": null,
+                    "monthly": 26.99,
+                    "annual": 263.88,
+                    "lifetime": 499
+                }
+            ],
+            "features": [
+                {
+                    "title": "Easy YouTube Embed with Shortcode"
+                },
+                {
+                    "title": "Works with YouTube Video ID or URL"
+                },
+                {
+                    "title": "Fully Responsive Layout"
+                },
+                {
+                    "title": "Fullscreen Support"
+                },
+                {
+                    "title": "Fast &amp; Lightweight"
+                },
+                {
+                    "title": "Shortcode Anywhere"
+                },
+                {
+                    "title": "Toggle Player Controls"
+                },
+                {
+                    "title": "Keyboard &amp; Accessibility Support"
+                },
+                {
+                    "title": "Add a Brand Logo on Videos"
+                },
+                {
+                    "title": "Upload Custom Thumbnails"
+                },
+                {
+                    "title": "Auto-Repeat Playback"
+                },
+                {
+                    "title": "Show Thumbnail When Paused"
+                },
+                {
+                    "title": "Hide Controls on Pause"
+                },
+                {
+                    "title": "Floating Mini Player While Scrolling"
+                },
+                {
+                    "title": "Hide YouTube UI"
+                },
+                {
+                    "title": "Save Preset Design"
+                },
+                {
+                    "title": "Customize the Player&rsquo;s Look"
+                }
+            ]
+        }
+    ]
 };

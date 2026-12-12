@@ -13,11 +13,9 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
     // constans
     public $unique         = '';
     public $abstract       = 'metabox';
-    public $pre_fields     = array();
     public $sections       = array();
+    public $pre_fields     = array();
     public $post_type      = array();
-    public $post_formats   = array();
-    public $page_templates = array();
     public $args           = array(
       'title'              => '',
       'post_type'          => 'post',
@@ -67,22 +65,6 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
     // instance
     public static function instance( $key, $params = array() ) {
       return new self( $key, $params );
-    }
-
-    public function pre_fields( $sections ) {
-
-      $result  = array();
-
-      foreach ( $sections as $key => $section ) {
-        if ( ! empty( $section['fields'] ) ) {
-          foreach ( $section['fields'] as $field ) {
-            $result[] = $field;
-          }
-        }
-      }
-
-      return $result;
-
     }
 
     public function add_metabox_classes( $classes ) {
@@ -276,7 +258,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
               } else {
 
-                echo '<div class="csf-no-option">'. esc_html__( 'No data available.', 'csf' ) .'</div>';
+                echo '<div class="csf-no-option">'. esc_html__( 'No data available.', 'yt-player' ) .'</div>';
 
               }
 
@@ -293,8 +275,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
               echo '<div class="csf-sections-reset">';
               echo '<label>';
               echo '<input type="checkbox" name="'. esc_attr( $this->unique ) .'[_reset]" />';
-              echo '<span class="button csf-button-reset">'. esc_html__( 'Reset', 'csf' ) .'</span>';
-              echo '<span class="button csf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'csf' ), esc_html__( 'Cancel', 'csf' ) ) .'</span>';
+              echo '<span class="button csf-button-reset">'. esc_html__( 'Reset', 'yt-player' ) .'</span>';
+              echo '<span class="button csf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'yt-player' ), esc_html__( 'Cancel', 'yt-player' ) ) .'</span>';
               echo '</label>';
               echo '</div>';
 
@@ -322,6 +304,10 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
       $nonce    = ( ! empty( $_POST[ $noncekey ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ $noncekey ] ) ) : '';
 
       if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! wp_verify_nonce( $nonce, 'csf_metabox_nonce' ) ) {
+        return $post_id;
+      }
+
+      if ( ! current_user_can( 'edit_post', $post_id ) ) {
         return $post_id;
       }
 
@@ -395,8 +381,10 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
       if ( empty( $data ) || ! empty( $request['_reset'] ) ) {
 
         if ( $this->args['data_type'] !== 'serialize' ) {
-          foreach ( $data as $key => $value ) {
-            delete_post_meta( $post_id, $key );
+          foreach ( $this->pre_fields as $field ) {
+            if ( ! empty( $field['id'] ) ) {
+              delete_post_meta( $post_id, $field['id'] );
+            }
           }
         } else {
           delete_post_meta( $post_id, $this->unique );

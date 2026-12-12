@@ -17,8 +17,6 @@ import { useWPAjaxMutation, useWPAjaxQuery } from "../../../../wp-utils/v1";
 const Preset = ({ attributes, setAttributes }) => {
   const { uniqueId, presetOpened, editingPresetID, presets: myPresets } = attributes;
   // eslint-disable-next-line no-unused-vars
-  const [isPremium, setIsPremium] = useState(ytpPlayer.is_premium);
-  //  const { isPremium=false } = usePremiumInEditor("ytpUtils", "ytpPremiumChecker");
 
   const {saveData,data,isLoading: isSaving} = useWPAjaxMutation(ytpPlayer?.ajaxURL, { nonce: ytpPlayer?.nonce, method: "createOrUpdate", action: "ytp_ajax", model: "Presets" });
 
@@ -120,7 +118,7 @@ const Preset = ({ attributes, setAttributes }) => {
           <TextControl value={preset.name || ""} placeholder={__("Type Preset Name", 'yt-player')} onChange={(name) => setPreset({ ...preset, name })} />
           <div className="ytpPreset">
             <div className="options">
-              <Options isPremium={isPremium} setPreset={updatePreset} preset={preset} />
+              <Options setPreset={updatePreset} preset={preset} />
             </div>
             <div className="preview">
               <Preview isPreset={true} uniqueId={uniqueId} preset={preset} />

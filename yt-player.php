@@ -3,10 +3,13 @@
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
  * Plugin URI:  http://bplugins.com
  * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
- * Version: 2.1.8
+ * Version: 2.1.9
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * Requires at least: 6.5
+ * Requires PHP: 7.1
  * Text Domain: yt-player
  * Domain Path:  /languages
  */
@@ -26,7 +29,7 @@ if (function_exists('ytp_fs')) {
         define('YTP_DIR_PATH', plugin_dir_path(__FILE__));
     }
     if (!defined('YTP_PLUGIN_VERSION')) {
-        define('YTP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.1.8');
+        define('YTP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.1.9');
     }
     if (!defined('YTP_IMPORT_VER')) {
         define('YTP_IMPORT_VER', '1.0.0');
@@ -87,26 +90,6 @@ if (function_exists('ytp_fs')) {
     require_once plugin_dir_path(__FILE__) . '/youtube-player.php';
 }
 
-// Auto-deactivate Pro version if Free version is activated
-add_action('activated_plugin', function ($plugin) {
-    if ($plugin === plugin_basename(__FILE__)) {
-        if (!function_exists('deactivate_plugins')) {
-            require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        }
-        $pro_plugins = array(
-            'yt-player-pro/yt-player.php',
-            'yt-player-pro/yt-player-pro.php',
-            'yt-player-premium/yt-player.php',
-            'yt-player-premium/yt-player-premium.php',
-        );
-        foreach ($pro_plugins as $pro_plugin) {
-            if (is_plugin_active($pro_plugin)) {
-                deactivate_plugins($pro_plugin);
-            }
-        }
-    }
-});
-
 
 add_action('plugins_loaded', function () {
     // load_plugin_textdomain('yt-player', false, dirname(plugin_basename(__FILE__)) . '/languages'); // Removed because WP automatically loads translations since 4.6
@@ -149,11 +132,3 @@ if (!function_exists('ytp_import_btn')) {
 
 $plugin = plugin_basename(__FILE__);
 add_filter("plugin_action_links_$plugin", 'ytp_import_btn');
-
-if ( file_exists( YTP_DIR_PATH . 'inc/class-ytp-deal.php' ) ) {
-    require_once YTP_DIR_PATH . 'inc/class-ytp-deal.php';
-}
-
-if ( file_exists( YTP_DIR_PATH . 'inc/class-yt-player-promo-banner.php' ) ) {
-    require_once YTP_DIR_PATH . 'inc/class-yt-player-promo-banner.php';
-}

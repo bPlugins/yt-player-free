@@ -1,6 +1,10 @@
 <?php
 namespace YTP\Services; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly.
+}
+
 use YTP\Helper\Utils;
 
 
@@ -44,7 +48,7 @@ class Shortcode {
         ?>
         <style>
             <?php echo esc_attr("#player$selector"); ?>{
-                width: <?php echo esc_html($width['width'].$width['unit']); ?>;
+                width: <?php echo esc_html(Utils::safeWidth($width)); ?>;
                 max-width: 100%;
             }
             <?php if($hideYoutubeUI){ ?>
@@ -59,7 +63,7 @@ class Shortcode {
             <div id="player<?php echo esc_attr($selector); ?>" class="ytp-player" data-options="<?php echo esc_attr(wp_json_encode($data_options)); ?>">
                 <div class="plyr__video-embed embed-container" id="player">
                     <iframe
-                        src="https://www.youtube.com/embed/<?php echo esc_attr($video_id); ?>"
+                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($video_id); ?>"
                         allowfullscreen
                         allowtransparency
                         allow="autoplay"
@@ -80,33 +84,48 @@ class Shortcode {
             return false;
         }
 
-        $post = get_post($id);
-        if ($post && has_blocks($post->post_content)) {
-            return do_blocks($post->post_content);
+        $id   = absint($id);
+        $post = $id ? get_post($id) : null;
+
+        // Only published (or editable) YT Player posts can be rendered; never an arbitrary post, page or password-protected content.
+        if (!$post || 'ytplayer' !== $post->post_type) {
+            return false;
+        }
+        if ('publish' !== $post->post_status && !current_user_can('edit_post', $post->ID)) {
+            return false;
+        }
+        if (post_password_required($post)) {
+            return false;
+        }
+
+        if (has_blocks($post->post_content)) {
+            $output = '';
+            foreach (parse_blocks($post->post_content) as $block) {
+                if (!empty($block['blockName']) && 0 === strpos($block['blockName'], 'yt-player/')) {
+                    $output .= render_block($block);
+                }
+            }
+            return $output;
         }
 
         $option = get_post_meta($id, '_ytp', true);
-        if(!is_array($option)){
+        if (!is_array($option) || empty($option['source'])) {
             return false;
         }
         
         Ob_start(); 
-        $is_premium = function_exists('ytp_fs') && ytp_fs()->can_use_premium_code();
-        if (isset($option['controls']) && is_array($option['controls'])) {
-            $option['controls'] = $is_premium ? $option['controls'] : array_values(array_diff($option['controls'], ['restart', 'rewind', 'fast-forward']));
-        }
-        $width = $option['width']['width']. $option['width']['unit'];
+        $width = Utils::safeWidth(isset($option['width']) ? $option['width'] : []);
        
         wp_enqueue_style('ytp-style');
         wp_enqueue_script('ytp-frontend');
         ?>
         <style>
-            <?php echo esc_attr("#player$id"); ?>{
-                width: <?php echo esc_html($width); ?>
+            <?php echo esc_attr("#player" . absint($id)); ?>{
+                width: <?php echo esc_html($width); ?>;
                 /* margin: 0 auto */
             }
             <?php if(isset($option['hideYoutubeUI']) && $option['hideYoutubeUI']){ ?>
-                <?php echo esc_attr("#player$id"); ?> .plyr__video-wrapper iframe{
+                <?php echo esc_attr("#player" . absint($id)); ?> .plyr__video-wrapper iframe{
                     position: absolute !important;
                     top: -50% !important;
                     height: 200% !important;
@@ -126,10 +145,10 @@ class Shortcode {
                     'loop' => ['active' => isset($option['loop']) ? (bool) $option['loop'] : false]
                 ];
             ?>
-            <div id="player<?php echo esc_attr($id); ?>" class="ytp-player" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
+            <div id="player<?php echo esc_attr(absint($id)); ?>" class="ytp-player" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
                 <div class="plyr__video-embed embed-container" id="player">
                     <iframe
-                        src="https://www.youtube.com/embed/<?php echo esc_attr($option['source']); ?>"
+                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($option['source']); ?>"
                         allowfullscreen
                         allowtransparency
                         allow="autoplay"

@@ -1,6 +1,6 @@
 {
   "name": "yt-player",
-  "version": "2.1.8",
+  "version": "2.1.9",
   "description": "video player for youtube.",
   "main": "src/blocks/youtube-player/index.js",
   "scripts": {
@@ -21,7 +21,7 @@
     "immer": "^10.1.1",
     "react-hot-toast": "^2.5.2",
     "react-router-dom": "^7.2.0",
-    "sweetalert2": "^11.17.2"
+    "sweetalert2": "^11.26.26"
   },
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",

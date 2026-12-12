@@ -18,7 +18,6 @@ const YouTube = ({ attributes, className, preset }) => {
   const [isFloating, setIsFloating] = useState(false);
   const [isClosed, setIsClosed] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
-  const isPremium = typeof window.ytpPlayer !== "undefined" && window.ytpPlayer !== null ? Boolean(window.ytpPlayer.is_premium) : false;
   // render.php falls back to the Default preset (id 1) whenever presetID is
   // empty, so preset?.preset is always populated even when the user never
   // actually chose a preset. Only let the preset's own values override the
@@ -44,7 +43,7 @@ const YouTube = ({ attributes, className, preset }) => {
 
       if (url.hostname.includes("youtu.be")) {
         id = url.pathname.replace(/^\//, "");
-      } else if (url.hostname.includes("youtube.com")) {
+      } else if ((url.hostname.includes("youtube.com") || url.hostname.includes("youtube-nocookie.com"))) {
         if (url.searchParams.get("v")) {
           id = url.searchParams.get("v");
         } else {
@@ -54,14 +53,14 @@ const YouTube = ({ attributes, className, preset }) => {
       }
 
       if (id) {
-        return { id, embedUrl: `https://www.youtube.com/embed/${id}` };
+        return { id, embedUrl: `https://www.youtube-nocookie.com/embed/${id}` };
       }
 
       const embedMatch = trimmed.match(/\/embed\/([0-9A-Za-z_-]{6,})/);
       if (embedMatch) {
         return {
           id: embedMatch[1],
-          embedUrl: `https://www.youtube.com/embed/${embedMatch[1]}`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${embedMatch[1]}`,
         };
       }
 
@@ -70,13 +69,13 @@ const YouTube = ({ attributes, className, preset }) => {
       if (/^[0-9A-Za-z_-]{11}$/.test(trimmed)) {
         return {
           id: trimmed,
-          embedUrl: `https://www.youtube.com/embed/${trimmed}`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${trimmed}`,
         };
       }
       if (/^[0-9A-Za-z_-]{6,}$/.test(trimmed)) {
         return {
           id: trimmed,
-          embedUrl: `https://www.youtube.com/embed/${trimmed}`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${trimmed}`,
         };
       }
       return { id: null, embedUrl: trimmed };
@@ -124,8 +123,9 @@ const YouTube = ({ attributes, className, preset }) => {
   useEffect(() => {
     if (containerRef.current) {
       const targetDoc = containerRef.current.ownerDocument || document;
-      if (!targetDoc.querySelector("#plyr-sprite-container")) {
-        fetch("https://cdn.plyr.io/3.7.8/plyr.svg")
+      const plyrIcons = window.ytpPlayer?.plyrIcons || window.Plyr?.defaults?.iconUrl;
+      if (plyrIcons && !targetDoc.querySelector("#plyr-sprite-container")) {
+        fetch(plyrIcons)
           .then((res) => res.text())
           .then((svgText) => {
             if (!targetDoc.querySelector("#plyr-sprite-container")) {
@@ -141,17 +141,14 @@ const YouTube = ({ attributes, className, preset }) => {
     }
 
     const rawOptions = (hasSelectedPreset && preset?.preset?.options) || attributes?.options || {};
-    const proControls = ["restart", "rewind", "fast-forward"];
-    const rawControls = rawOptions.controls || [];
-    const filteredControls = isPremium
-      ? rawControls
-      : rawControls.filter((c) => !proControls.includes(c));
+    const filteredControls = rawOptions.controls || [];
 
     const options = {
       ...rawOptions,
       controls: filteredControls,
       seekTime: parseInt(rawOptions.seekTime) || 10,
       hideControls: rawOptions.autoHideControl !== false,
+      youtube: { noCookie: true },
     };
 
     const player = new Plyr(
@@ -308,7 +305,7 @@ const YouTube = ({ attributes, className, preset }) => {
   };
 
   const rawHideYoutubeUI = (hasSelectedPreset && preset?.preset?.hideYoutubeUI !== undefined) ? preset.preset.hideYoutubeUI : attributes.hideYoutubeUI;
-  const isHideYoutubeUI = isPremium && (rawHideYoutubeUI === true || rawHideYoutubeUI === "true" || rawHideYoutubeUI == "1");
+  const isHideYoutubeUI = (rawHideYoutubeUI === true || rawHideYoutubeUI === "true" || rawHideYoutubeUI == "1");
 
   if (!source) return null;
 

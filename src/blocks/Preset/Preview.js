@@ -11,8 +11,9 @@ const Preview = ({ uniqueId, preset }) => {
   useEffect(() => {
     if (domRef.current) {
       const targetDoc = domRef.current.ownerDocument || document;
-      if (!targetDoc.querySelector("#plyr-sprite-container")) {
-        fetch("https://cdn.plyr.io/3.7.8/plyr.svg")
+      const plyrIcons = window.ytpPlayer?.plyrIcons || window.Plyr?.defaults?.iconUrl;
+      if (plyrIcons && !targetDoc.querySelector("#plyr-sprite-container")) {
+        fetch(plyrIcons)
           .then((res) => res.text())
           .then((svgText) => {
             if (!targetDoc.querySelector("#plyr-sprite-container")) {
@@ -31,13 +32,8 @@ const Preview = ({ uniqueId, preset }) => {
       player.destroy();
     }
 
-    const isPremium = typeof window.ytpPlayer !== "undefined" && window.ytpPlayer !== null ? Boolean(window.ytpPlayer.is_premium) : false;
     const rawOptions = preset?.preset?.options || {};
-    const proControls = ["restart", "rewind", "fast-forward"];
-    const rawControls = rawOptions.controls || [];
-    const filteredControls = isPremium
-      ? rawControls
-      : rawControls.filter((c) => !proControls.includes(c));
+    const filteredControls = rawOptions.controls || [];
 
     const options = {
       ...rawOptions,
@@ -73,7 +69,6 @@ const Preview = ({ uniqueId, preset }) => {
         >
           <video
             id="player"
-            data-poster="https://picsum.photos/536/354"
           ></video>
         </div>
 

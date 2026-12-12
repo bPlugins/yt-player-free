@@ -18,7 +18,6 @@ const Edit = (props) => {
   const { presets = [], presetID } = attributes;
   const [preset, setPreset] = useState(null);
   // eslint-disable-next-line no-unused-vars
-  const [isPremium, setIsPremium] = useState(ytpPlayer.is_premium);
 
   useEffect(() => {
     // create unique id
@@ -53,7 +52,7 @@ const Edit = (props) => {
 
   return (
     <div {...blockProps}>
-      <Settings {...props} isPremium={isPremium} />
+      <Settings {...props} />
       <Preset {...props} />
       <Styles
         key={JSON.stringify(preset) + attributes.presetUpdateKey}

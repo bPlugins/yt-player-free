@@ -1,6 +1,7 @@
 import { __experimentalBorderControl as BorderControl, PanelRow, SelectControl, TextControl, __experimentalUnitControl as UnitControl, TextareaControl, } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { InlineMediaUpload } from "../../../../../../bpl-tools/Components";
+import "../../../../../../bpl-tools/Components/style.scss";
+import { InlineMediaUpload } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 // import { BorderControl } from "../../../../../../bpl-tools/Components/Deprecated";
 
