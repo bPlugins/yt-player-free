@@ -22,8 +22,7 @@ class YTPlayer{
             add_action('manage_ytplayer_posts_custom_column', [$this, 'column_content'], 10, 2);
             add_filter('post_updated_messages', [$this, 'updated_messages']);
 
-            add_action('admin_head-post.php', [$this, 'hide_publish_actions']);
-            add_action('admin_head-post-new.php', [$this, 'hide_publish_actions']);	
+            add_action('admin_enqueue_scripts', [$this, 'hide_publish_actions']);
             add_filter( 'gettext', [$this, 'pdfp_change_publish_button'], 10, 2 );
 
             add_filter( 'admin_footer_text',[$this, 'ytp_admin_footer']);
@@ -117,7 +116,6 @@ class YTPlayer{
                 'template' => [
                     ['yt-player/parent']
                 ],
-                'template_lock' => 'insert',
             )
         );
     }
@@ -176,8 +174,7 @@ class YTPlayer{
             <input 
                 readonly 
                 style="text-align: center; border: none; outline: none; background-color: #1e8cbe; color: #fff; padding: 4px 10px; border-radius: 3px; cursor: pointer;" 
-                value="[ytplayer id=' . esc_attr($post_ID) . ']" 
-                onclick="copyBPlAdminShortcode(' . esc_attr($post_ID) . ')" 
+                value="[ytplayer id=' . esc_attr($post_ID) . ']"
             />
             <span class="tooltip" style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; padding: 3px 6px; border-radius: 3px; font-size: 12px; visibility: hidden; opacity: 0; transition: opacity 0.3s;">
                 Copy to Clipboard
@@ -192,28 +189,18 @@ class YTPlayer{
         return $messages;
     }
 
-    public function hide_publish_actions(){
-        global $post;
-        if($post->post_type == $this->post_type){
-            echo '
-                <style type="text/css">
-                    #misc-publishing-actions,
-                    #minor-publishing-actions{
-                        display:none;
-                    }
-                    .csf-field-button_set .csf-fieldset > div,
-                    .csf-field-button_set ul {
-                        display: flex !important;
-                        flex-wrap: wrap !important;
-                        gap: 8px !important;
-                    }
-                    .csf-field-button_set label {
-                        margin: 0 !important;
-                        border-radius: 4px !important;
-                    }
-                </style>
-            ';
+    // Edit screen of a player: hide the publish box extras and tidy the button sets (through the enqueue API).
+    public function hide_publish_actions($hook){
+        if ('post.php' !== $hook && 'post-new.php' !== $hook) {
+            return;
         }
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || $this->post_type !== $screen->post_type) {
+            return;
+        }
+        wp_register_style('ytp-edit-screen', false, [], YTP_PLUGIN_VERSION);
+        wp_enqueue_style('ytp-edit-screen');
+        wp_add_inline_style('ytp-edit-screen', '#misc-publishing-actions,#minor-publishing-actions{display:none;}.csf-field-button_set .csf-fieldset > div,.csf-field-button_set ul{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}.csf-field-button_set label{margin:0 !important;border-radius:4px !important;}');
     }
 
     function remove_metabox($metaboxs) {

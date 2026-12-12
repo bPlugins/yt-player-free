@@ -1,7 +1,7 @@
 import { __experimentalBoxControl as BoxControl, __experimentalNumberControl as NumberControl, Panel, PanelBody, ToggleControl, __experimentalUnitControl as UnitControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
-import { BColor } from "../../../../wp-utils/v1/components";
+import BColor from "../../../../wp-utils/v1/components/BColor/BColor";
 import "../../../../bpl-tools/Components/style.scss";
 import Notice from "../../../../bpl-tools/Components/Notice";
 import BControls from "./BControls";

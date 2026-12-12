@@ -14,9 +14,9 @@ class CommonShortcode {
     }
 
     public function youtube_player($attrs){
-        extract( shortcode_atts( array(
+        shortcode_atts( array(
             'src' => null,
-        ), $attrs ) ); 
+        ), $attrs );
 
 
 

@@ -27,6 +27,28 @@ class Utils{
     }
 
     /**
+     * Add CSS through wp_add_inline_style() instead of printing a <style> tag.
+     * When it is added after the head, WordPress prints it with the late styles in the footer.
+     */
+    public static function addInlineStyle($css){
+        static $count = 0;
+        $css = trim(wp_strip_all_tags((string) $css));
+        if ('' === $css) {
+            return;
+        }
+        $handle = 'ytp-inline' . ($count ? '-' . $count : '');
+        if (wp_style_is($handle, 'done')) {
+            $count++;
+            $handle = 'ytp-inline-' . $count;
+        }
+        if (!wp_style_is($handle, 'registered')) {
+            wp_register_style($handle, false, [], YTP_PLUGIN_VERSION);
+        }
+        wp_add_inline_style($handle, $css);
+        wp_enqueue_style($handle);
+    }
+
+    /**
      * Width value like "100%" or "480px" built from ['width' => 100, 'unit' => '%'].
      */
     public static function safeWidth($width, $fallback = '100%'){

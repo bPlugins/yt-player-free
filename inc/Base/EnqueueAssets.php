@@ -24,10 +24,6 @@ class EnqueueAssets
         wp_add_inline_script('plyrio', \YTP\Helper\Utils::plyrDefaultsScript());
         wp_register_style('plyrio', YTP_PLUGIN_DIR . 'public/css/plyr.css', [], YTP_PLUGIN_VERSION);
 
-        wp_register_style('ytp-blocks', YTP_PLUGIN_DIR . 'dist/blocks.css', ['plyrIoCSS'], YTP_PLUGIN_VERSION);
-
-        wp_register_style('ytp-public', YTP_PLUGIN_DIR . 'dist/public.css', ['plyrIoCSS'], YTP_PLUGIN_VERSION);
-        wp_register_script('ytp-public', YTP_PLUGIN_DIR . 'dist/public.js', ['plyrIoJS', 'react', 'react-dom'], YTP_PLUGIN_VERSION, true);
     }
 
 

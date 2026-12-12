@@ -47,7 +47,22 @@ class Settings {
         return $html;
     }
 
+    // Only users who can manage options may save these settings, whichever copy of
+    // the Codestar framework another plugin loads first.
+    public function block_unauthorized_save() {
+        if ( current_user_can( 'manage_options' ) ) {
+            return;
+        }
+        unset( $_POST[ $this->prefix ], $_POST[ 'csf_options_nonce' . $this->prefix ], $_POST['csf_transient'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        add_action( 'wp_ajax_csf_' . $this->prefix . '_ajax_save', function () {
+            wp_send_json_error( array( 'error' => esc_html__( 'You are not allowed to change these settings.', 'yt-player' ) ), 403 );
+        }, 1 );
+    }
+
     function action_init() {
+        if ( isset( $_POST[ 'csf_options_nonce' . $this->prefix ] ) || ( wp_doing_ajax() && isset( $_POST['action'] ) && 'csf_' . $this->prefix . '_ajax_save' === $_POST['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $this->block_unauthorized_save();
+        }
         if (class_exists('\CSF')) {
             \CSF::createOptions($this->prefix, array(
                 'menu_title' => 'Settings',
@@ -85,7 +100,7 @@ class Settings {
                     'content' => __('<div style="background-color: #e9eaec; padding: 15px 20px; margin-bottom: 20px; border-radius: 4px;">
                             <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
                                 <code id="ytp-quick-shortcode" style="background: #ffffff; padding: 6px 12px; border: 1px solid #3567d6; color: #3567d6; font-size: 14px; border-radius: 2px;">[ytp]Your Video URL[/ytp]</code>
-                                <button type="button" style="background: transparent; border: none; cursor: pointer; padding: 0; color: #1e1e1e; display: flex; align-items: center;" onclick="var text = \'[ytp]Your Video URL[/ytp]\'; var codeEl = document.getElementById(\'ytp-quick-shortcode\'); var showFeedback = function(){ var oldText = codeEl.innerText; codeEl.innerText = \'Copied!\'; setTimeout(function(){ codeEl.innerText = oldText; }, 2000); }; if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(showFeedback).catch(function(){ var ta = document.createElement(\'textarea\'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand(\'copy\'); document.body.removeChild(ta); showFeedback(); }); } else { var ta = document.createElement(\'textarea\'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand(\'copy\'); document.body.removeChild(ta); showFeedback(); }" title="Copy to clipboard">
+                                <button type="button" style="background: transparent; border: none; cursor: pointer; padding: 0; color: #1e1e1e; display: flex; align-items: center;" data-ytp-copy="[ytp]Your Video URL[/ytp]" data-ytp-copy-label="ytp-quick-shortcode" title="Copy to clipboard">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 </button>
                             </div>

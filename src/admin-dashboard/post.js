@@ -55,6 +55,44 @@ function fallbackCopy(text, tooltip) {
 }
 
 
+// Shortcode column on the players list: copy on click (no inline onclick in the markup).
+document.addEventListener("click", function (e) {
+  const input = e.target.closest && e.target.closest(".ytp_front_shortcode input");
+  if (!input) return;
+  const wrapper = input.closest(".ytp_front_shortcode");
+  const id = wrapper && wrapper.id ? wrapper.id.replace("bPlAdminShortcode-", "") : "";
+  if (id) window.copyBPlAdminShortcode(id);
+});
+
+// Settings page "Quick Player": copy the [ytp] shortcode and show "Copied!" in the label for 2 seconds.
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest && e.target.closest("[data-ytp-copy]");
+  if (!btn) return;
+  e.preventDefault();
+  const text = btn.getAttribute("data-ytp-copy");
+  const label = document.getElementById(btn.getAttribute("data-ytp-copy-label") || "");
+  const showFeedback = () => {
+    if (!label) return;
+    const oldText = label.textContent;
+    label.textContent = "Copied!";
+    setTimeout(() => { label.textContent = oldText; }, 2000);
+  };
+  const legacyCopy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showFeedback();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showFeedback).catch(legacyCopy);
+  } else {
+    legacyCopy();
+  }
+});
+
 document.addEventListener('DOMContentLoaded', function () {
   document.body.addEventListener('click', function (e) {
     const btn = e.target.closest('.ytp_shortcode_copy_btn');

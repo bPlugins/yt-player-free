@@ -15,14 +15,26 @@ class Shortcode {
         add_shortcode('ytplayer', [$this, 'ytplayer']);
     }
 
+    // Used by players with "Hide YouTube UI" on. Added once per page.
+    private static function addHideYoutubeUiStyle(){
+        static $added = false;
+        if ($added) {
+            return;
+        }
+        $added = true;
+        Utils::addInlineStyle('.ytp-hide-youtube-ui .plyr__video-wrapper iframe{position:absolute !important;top:-50% !important;height:200% !important;}');
+    }
+
     public function ytp($atts, $content){
-        extract( shortcode_atts( array(
+        $atts = shortcode_atts( array(
             'url' => null,
             'autoplay' => false
-        ), $atts ) ); 
+        ), $atts );
+        $autoplay = $atts['autoplay'];
 
         wp_enqueue_style('ytp-style');
         wp_enqueue_script('ytp-frontend');
+        self::addHideYoutubeUiStyle();
 
         Ob_start(); 
     
@@ -46,21 +58,8 @@ class Shortcode {
         ];
         
         ?>
-        <style>
-            <?php echo esc_attr("#player$selector"); ?>{
-                width: <?php echo esc_html(Utils::safeWidth($width)); ?>;
-                max-width: 100%;
-            }
-            <?php if($hideYoutubeUI){ ?>
-                <?php echo esc_attr("#player$selector"); ?> .plyr__video-wrapper iframe{
-                    position: absolute !important;
-                    top: -50% !important;
-                    height: 200% !important;
-                }
-            <?php } ?>
-        </style>    
         <div>
-            <div id="player<?php echo esc_attr($selector); ?>" class="ytp-player" data-options="<?php echo esc_attr(wp_json_encode($data_options)); ?>">
+            <div id="player<?php echo esc_attr($selector); ?>" class="ytp-player<?php echo $hideYoutubeUI ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;" data-options="<?php echo esc_attr(wp_json_encode($data_options)); ?>">
                 <div class="plyr__video-embed embed-container" id="player">
                     <iframe
                         src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($video_id); ?>"
@@ -76,9 +75,10 @@ class Shortcode {
     }
 
     public function ytplayer($atts){
-        extract( shortcode_atts( array(
+        $atts = shortcode_atts( array(
             'id' => null,
-        ), $atts ) ); 
+        ), $atts );
+        $id = $atts['id'];
 
         if (empty($id)) {
             return false;
@@ -118,20 +118,8 @@ class Shortcode {
        
         wp_enqueue_style('ytp-style');
         wp_enqueue_script('ytp-frontend');
+        self::addHideYoutubeUiStyle();
         ?>
-        <style>
-            <?php echo esc_attr("#player" . absint($id)); ?>{
-                width: <?php echo esc_html($width); ?>;
-                /* margin: 0 auto */
-            }
-            <?php if(isset($option['hideYoutubeUI']) && $option['hideYoutubeUI']){ ?>
-                <?php echo esc_attr("#player" . absint($id)); ?> .plyr__video-wrapper iframe{
-                    position: absolute !important;
-                    top: -50% !important;
-                    height: 200% !important;
-                }
-            <?php } ?>
-        </style>
         <div>
             <?php 
                 $data_options = [
@@ -145,7 +133,7 @@ class Shortcode {
                     'loop' => ['active' => isset($option['loop']) ? (bool) $option['loop'] : false]
                 ];
             ?>
-            <div id="player<?php echo esc_attr(absint($id)); ?>" class="ytp-player" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
+            <div id="player<?php echo esc_attr(absint($id)); ?>" class="ytp-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
                 <div class="plyr__video-embed embed-container" id="player">
                     <iframe
                         src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($option['source']); ?>"

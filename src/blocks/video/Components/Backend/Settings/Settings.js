@@ -17,7 +17,7 @@ import { useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 import Swal from "sweetalert2";
 
-import { BUnitControl } from "../../../../../../../wp-utils/v1/components";
+import BUnitControl from "../../../../../../../wp-utils/v1/components/BUnitControl/BUnitControl";
 
 import { useWPAjaxMutation } from "../../../../../../../wp-utils/v1/hooks";
 
@@ -30,7 +30,7 @@ import Notice from "../../../../../../../bpl-tools/Components/Notice";
 import { tabController, updateData } from "../../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
 
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 import { pricingPage } from "../../../utils/functions";
 
 const Settings = ({ setAttributes, attributes }) => {

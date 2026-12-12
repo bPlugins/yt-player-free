@@ -21,22 +21,28 @@ class Initialize
 
     public function wpFooter()
     {
-        // Print the brand colour only where a player can appear.
+        // Add the brand colour only where a player can appear. It is added through
+        // wp_add_inline_style(), and WordPress prints it with the footer styles.
         if (is_admin()) {
             $screen = function_exists('get_current_screen') ? get_current_screen() : null;
             if (!$screen || 'ytplayer' !== $screen->post_type) {
                 return;
             }
-        } elseif (!wp_script_is('ytp-frontend', 'done') && !wp_script_is('plyrIoJS', 'done') && !wp_script_is('yt-player-video-view-script', 'done')) {
-            return;
-        }
-?>
-        <style>
-            :root {
-                --plyr-color-main: <?php echo esc_attr(Utils::safeColor(Utils::getOptionDeep('ytp_option', 'brandColor', '#00affa'))); ?>;
+        } else {
+            $has_player = false;
+            foreach (array('ytp-frontend', 'plyrIoJS', 'yt-player-video-view-script') as $handle) {
+                if (wp_script_is($handle, 'enqueued') || wp_script_is($handle, 'done')) {
+                    $has_player = true;
+                    break;
+                }
             }
-        </style>
-<?php
+            if (!$has_player) {
+                return;
+            }
+        }
+
+        // Also set on the shortcode players, so a site-wide .plyr rule from another plugin cannot override the brand colour.
+        Utils::addInlineStyle(':root,.ytp-player .plyr{--plyr-color-main:' . Utils::safeColor(Utils::getOptionDeep('ytp_option', 'brandColor', '#00affa')) . ';}');
     }
 
 

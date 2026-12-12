@@ -88,7 +88,7 @@ The player shows the YouTube video you choose. When a visitor opens a page with 
 Terms: https://www.youtube.com/t/terms – Privacy Policy: https://policies.google.com/privacy – noembed.com: https://noembed.com/
 
 = Live demos on the dashboard page =
-The admin-only dashboard page shows live player demos from bblockswp.com in a frame. A demo loads only when you open that page and view it; the demo site receives your IP address and browser details. bblockswp.com is run by bPlugins.
+The Demos page of the admin-only dashboard links to live player demos on bblockswp.com. Nothing is loaded from the demo site inside WordPress; a demo opens in a new tab only when you click its link, and the demo site then receives your IP address and browser details. bblockswp.com is run by bPlugins.
 Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
 
 = Freemius =
@@ -169,36 +169,40 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Screenshots ==
 
-1. The player in frontend
-2. The player with all controls
-3. The player without controls
-4. Player with Timeline
-5. Player with brand logo
-6. Shortcode
-7. Control settings
-8. Control settings
-9. SideBar Menu
-10. Player Setup
-11. Preview
+1. Default player
+2. Player without the large play button
+3. Only the large play button
+4. Minimal controls
+5. Custom brand color
+6. Shortcode list
+7. Shortcode settings: video and width
+8. Shortcode settings: controls
+9. Global settings for the [ytp] shortcode
+10. Block settings
+11. YouTube Player block in the editor
 
 
 == Changelog ==
 
 = 2.1.9 - 12 Dec, 2026 =
 - **Security**: The [ytplayer] shortcode now shows only published YT Player posts (not any post or page), skips password-protected ones and renders only YT Player blocks. Editors can still preview drafts.
-- **Security**: Added permission checks to the Codestar options framework (saving settings and player options).
+- **Security**: Added permission checks to the Codestar options framework (saving settings and player options). The Settings page also refuses saves from users who cannot manage options when another plugin loads its own copy of the framework.
 - **Security**: Width and colour values are checked before they are written into CSS.
 - **Privacy**: YouTube is embedded in privacy-enhanced mode (youtube-nocookie.com). The readme now lists every service the player contacts (YouTube, img.youtube.com, noembed.com).
 - **Privacy**: The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin, so the dashboard makes no request to api.bplugins.com. Dashboard images are local files.
 - **Removed**: The Black Friday sale page, the admin promo notice and its AJAX action, and the code that deactivated the Pro plugin when this one was activated.
 - **Fix**: Player scripts and styles load only on pages with a player. The plugin no longer hides other plugins' admin notices.
-- **Fix**: Text domain is "yt-player" for every string, including the Codestar framework and shared library strings. Admin menu position and the player post editor lock were adjusted.
+- **Fix**: Text domain is "yt-player" for every string, including the Codestar framework and shared library strings. Admin menu position moved to 81, and the player post type no longer locks the editor to the YT Player block.
 - **Tweak**: Added the missing direct-access guards, the license URI, and Tested up to 7.2.
 - **Fix**: The [ytplayer] shortcode, the block and the frontend show the player controls saved in the player settings. The premium license check that removed the Restart, Rewind and Fast Forward controls is gone, and the Pro-only settings were removed from the free block editor.
 - **Security**: Updated SweetAlert2 to 11.26.26. Older versions could play a remote audio file on some sites.
 - **Update**: Updated Plyr to 3.8.5 and removed the old and unused copies (Plyr 3.6.2 and 3.7.8, hls.js and dash.js).
 - **Update**: Updated Codestar Framework to 2.3.1. Font Awesome for the settings screen is now part of the plugin instead of loading from a CDN.
 - **Fix**: The player icons load from the plugin instead of a CDN, and the block code no longer contains remote script and image addresses.
+- **Tweak**: Player width, the Hide YouTube UI style, the brand colour and the editor screen style are added with wp_add_inline_style() or an inline style attribute instead of printed <style> tags. Shortcode code no longer uses extract(), and an unused block class was removed.
+- **Tweak**: The copy buttons on the players list and the Settings page work from the admin script instead of inline onclick attributes.
+- **Fix**: The brand colour now shows on shortcode players even when another plugin sets its own colour for every Plyr player on the page.
+- **Tweak**: New screenshots that show only what the free plugin includes.
 - **Fix**: The plugin dashboard no longer loads Google Fonts.
 - **Security**: The Video block keeps only safe characters in its HTML id.
 - **Security**: The preset AJAX endpoint accepts only its own actions (create, delete and list presets).
