@@ -2,7 +2,7 @@ import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import Demos from '../../../../bpl-tools/Admin/Demos';
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+import Welcome from './Welcome';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';

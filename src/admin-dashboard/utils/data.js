@@ -64,6 +64,8 @@ export const dashboardInfo = (info) => {
           "<strong>Security:</strong> The preset AJAX endpoint accepts only its own actions (create, delete and list presets).",
           "<strong>Fix:</strong> The plugin dashboard caused a fatal error on PHP 7.1 to 7.4 (str_contains).",
           "<strong>Update:</strong> The readme lists the external services the plugin uses, and the plugin header states the required PHP and WordPress versions.",
+          "<strong>Removed:</strong> The Freemius \"Upgrade\" submenu, which opened Freemius's hosted pricing page with remote scripts. The dashboard's own Pricing tab is unchanged.",
+          "<strong>Tweak:</strong> The Welcome page and the Pro notes on the settings screens now say \"What YT Player Pro adds\" and \"Available in YT Player Pro\".",
         ],
       },
       {

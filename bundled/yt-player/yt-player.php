@@ -70,6 +70,9 @@ if (function_exists('ytp_fs')) {
                             'first-path'     => 'edit.php?post_type=ytplayer&page=dashboard',
                             'support'        => false,
                             'contact'        => false,
+                            'affiliation'    => false,
+                            // Freemius's own pricing page loads remote scripts; the dashboard has the pricing table.
+                            'pricing'        => false,
                         ),
                     ));
                 } else {

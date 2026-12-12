@@ -28,7 +28,7 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 - **Fast & Lightweight** - Built with modern HTML5 standard and Plyr framework for optimal page loading performance.
 - **Control Customization** - Choose which controls to show or hide for basic playback.
 
-=== YT Player Pro – Unlock Premium Features ===
+=== YT Player Pro ===
 
 The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advanced control over video playback, branding, and layout:
 
@@ -41,7 +41,7 @@ The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advan
 - **Hide YouTube UI & Branding** - Hide native YouTube interface elements and branding for a distraction-free experience.
 - **Create & Save Custom Presets** - Save customized player designs and options as presets for instant one-click reuse across your site.
 
-[Try the Pro Version](https://bplugins.com/products/yt-player/pricing/) – Unlock all premium features today!
+See the [Pro version](https://bplugins.com/products/yt-player/pricing/) for details and pricing.
 
 
 ===How to Use YT Player – Quick Start Guide===
@@ -208,6 +208,8 @@ Please report security bugs found in the source code of the Video Player for You
 - **Security**: The preset AJAX endpoint accepts only its own actions (create, delete and list presets).
 - **Fix**: The plugin dashboard caused a fatal error on PHP 7.1 to 7.4 (str_contains).
 - **Update**: The readme lists the external services the plugin uses, and the plugin header states the required PHP and WordPress versions.
+- **Removed**: The Freemius "Upgrade" submenu, which opened Freemius's hosted pricing page with remote scripts. The dashboard's own Pricing tab is unchanged.
+- **Tweak**: The Welcome page and the Pro notes on the settings screens now say "What YT Player Pro adds" and "Available in YT Player Pro".
 
 = 2.1.7 - 25 Nov, 2026 =
 - **Fix**: Fixed the `[ytp]` shortcode's YouTube URL/ID parser so video IDs containing a lowercase "s" are no longer rejected (e.g. `DiRznsCByrA`), which previously caused the player to render with an empty video ID.

@@ -25,7 +25,7 @@ class Settings {
         $html = '
         <div class="ytp-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
             <h4 class="ytp-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
-                <span>🚀</span> ' . esc_html__('Unlock Pro Features', 'yt-player') . '
+                <span>🚀</span> ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
             </h4>
             <ul class="ytp-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
         foreach ($features as $title => $desc) {
@@ -41,7 +41,7 @@ class Settings {
         $html .= '
             </ul>
             <div style="display: flex; align-items: center; gap: 15px; border-top: 1px solid #edf2f7; padding-top: 20px;">
-                <a href="' . esc_url($pricing_url) . '" target="_blank" style="background: #00b2ff; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">' . esc_html__('Upgrade to Pro Now', 'yt-player') . '</a>
+                <a href="' . esc_url($pricing_url) . '" style="background: #00b2ff; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">' . esc_html__('See Pro plans', 'yt-player') . '</a>
             </div>
         </div>';
         return $html;

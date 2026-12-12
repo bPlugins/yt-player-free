@@ -40,7 +40,7 @@ Everything you need to build a high-performance YouTube video playback experienc
 - **Fast & Lightweight Performance**: High-efficiency loading powered by the Plyr.io library.
 
 ### 👑 Premium Power (Pro)
-Unlock advanced video player customization, custom branding, and interactive layouts:
+The Pro version adds advanced video player customization, custom branding, and interactive layouts:
 - **Floating Mini Player (Sticky Video)**: Keeps videos playing in a customizable floating corner window as visitors scroll down the page.
 - **Custom Brand Overlay Logo**: Add your company logo as an overlay on the video with position, size, radius, and opacity settings.
 - **Custom Video Cover Thumbnails**: Replace default YouTube cover images with custom high-resolution banner thumbnails.
