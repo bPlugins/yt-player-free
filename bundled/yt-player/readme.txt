@@ -77,7 +77,7 @@ The full, human-readable source code of this plugin (including the React/JavaScr
 
 How to build it:
 
-1. The plugin uses the shared library bpl-tools 2.3.0 (https://github.com/bPlugins/bpl-tools/tree/2.3.0) and the bPlugins `wp-utils` package. Place `bpl-tools` in the `wp-content/plugins/bpl-tools` folder, next to this plugin.
+1. The plugin uses the shared library bpl-tools 2.3.0 (https://github.com/bPlugins/bpl-tools/tree/v2.3.0) and the bPlugins `wp-utils` package. Place `bpl-tools` in the `wp-content/plugins/bpl-tools` folder, next to this plugin.
 2. In the plugin folder run `npm install`, then `npm run build`. This compiles `src/` into `build/`.
 3. `public/js/plyr.js` and `public/css/plyr.css` are the unmodified Plyr release files (see "Third-Party Libraries").
 
