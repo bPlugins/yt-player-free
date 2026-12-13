@@ -40,7 +40,7 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
-        version: "2.1.10 - 13 Dec, 2026",
+        version: "2.1.9 - 13 Dec, 2026",
         type: "fix",
         list: [
           "<strong>Security:</strong> The block accepts only YouTube video links or 11-character video ids; any other value shows no player. The [ytp] and [ytplayer] shortcodes check the video id the same way.",
@@ -54,12 +54,6 @@ export const dashboardInfo = (info) => {
           "<strong>Fix:</strong> The Pricing link in the block works on sites installed in a subfolder.",
           "<strong>Removed:</strong> The Import link on the Plugins screen, the unused [youtube_player] shortcode, the empty Additional block panel and unused files.",
           "<strong>Tweak:</strong> Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix; Freemius uses an icon shipped with the plugin.",
-        ],
-      },
-      {
-        version: "2.1.9 - 12 Dec, 2026",
-        type: "fix",
-        list: [
           "<strong>Security:</strong> The [ytplayer] shortcode shows only published YT Player posts and renders only YT Player blocks; permission checks were added to the Codestar options framework; width and colour values are checked before use in CSS.",
           "<strong>Privacy:</strong> YouTube is embedded in privacy-enhanced mode. Pricing and feature-compare screens are bundled, so the dashboard makes no request to api.bplugins.com.",
           "<strong>Removed:</strong> The Black Friday sale page, the admin promo notice, and the code that deactivated the Pro plugin.",

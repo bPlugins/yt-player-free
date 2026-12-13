@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, freemius, shamim10
 Tags: plyr, Youtube video player, youtube embed, video player, YouTube
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.1.10
+Stable tag: 2.1.9
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -76,7 +76,7 @@ https://youtu.be/NGvVtSXcZK4
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.10`: https://github.com/bPlugins/yt-player-free/tree/v2.1.10).
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.9`: https://github.com/bPlugins/yt-player-free/tree/v2.1.9).
 
 How to build it:
 
@@ -184,7 +184,7 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
-= 2.1.10 - 13 Dec, 2026 =
+= 2.1.9 - 13 Dec, 2026 =
 - **Security**: The block accepts only YouTube video links or 11-character video ids. Any other value shows no player, so the player frame always points to youtube-nocookie.com. The [ytp] and [ytplayer] shortcodes check the video id the same way.
 - **Security**: The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.
 - **Security**: Colours, sizes and generated CSS of the block are checked before they are written into the page; the unused block "CSS" attribute is no longer printed.
@@ -199,8 +199,6 @@ Please report security bugs found in the source code of the Video Player for You
 - **Tweak**: Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix. The asset version is always the plugin version.
 - **Tweak**: Freemius uses an icon shipped with the plugin, so it never downloads one.
 - **Update**: The readme lists every bundled library with its version, names noembed.com and the Freemius checkout, and explains how to build the plugin from its repository.
-
-= 2.1.9 - 12 Dec, 2026 =
 - **Security**: The [ytplayer] shortcode now shows only published YT Player posts (not any post or page), skips password-protected ones and renders only YT Player blocks. Editors can still preview drafts.
 - **Security**: Added permission checks to the Codestar options framework (saving settings and player options). The Settings page also refuses saves from users who cannot manage options when another plugin loads its own copy of the framework.
 - **Security**: Width and colour values are checked before they are written into CSS.
