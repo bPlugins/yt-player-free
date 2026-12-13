@@ -47,6 +47,7 @@ export const dashboardInfo = (info) => {
           "<strong>Security:</strong> The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.",
           "<strong>Security:</strong> Colours, sizes and generated CSS of the block are checked before they are written into the page.",
           "<strong>Security:</strong> The settings framework's search for select options accepts only its built-in option types. Settings backup export, import and reset work only for the plugin's own settings panels.",
+          "<strong>Fix:</strong> A new YouTube block starts without a video, so nothing loads from YouTube until you enter a video link. Blocks saved by earlier versions keep their video.",
           "<strong>Fix:</strong> The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are listed as free features.",
           "<strong>Fix:</strong> No \"unlock\" wording and no premium-only code paths in the free dashboard and block settings.",
           "<strong>Fix:</strong> Plyr loads once in the block editor, and players on the same page no longer share the HTML id \"player\".",

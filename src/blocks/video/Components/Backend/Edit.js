@@ -1,5 +1,7 @@
 import { useEffect } from "@wordpress/element";
 import { useBlockProps } from "@wordpress/block-editor";
+import { Placeholder } from "@wordpress/components";
+import { __ } from "@wordpress/i18n";
 import { setAutoFreeze } from "immer";
 
 import { dataParser } from "../../../../lib/wp-utils";
@@ -61,7 +63,13 @@ const Edit = (props) => {
         preset={preset}
       />
       <div style={{ pointerEvents: props.isSelected ? "auto" : "none" }}>
-        {preset ? (
+        {!attributes.source ? (
+          <Placeholder
+            icon="video-alt2"
+            label={__("Video player for YouTube", "yt-player")}
+            instructions={__("Enter a YouTube video URL or ID in the Video source field of the block settings.", "yt-player")}
+          />
+        ) : preset ? (
           <YouTube
             preset={preset}
             attributes={attributes}

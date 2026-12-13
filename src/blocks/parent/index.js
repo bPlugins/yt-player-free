@@ -26,7 +26,8 @@ registerBlockType(metadata, {
     }, []);
 
     const insertBlockType = (type) => {
-      const block = wp.blocks.createBlock(`yt-player/${type}`);
+      // A new player starts without a video (see the video block's default variation).
+      const block = wp.blocks.createBlock(`yt-player/${type}`, { source: "" });
       return dispatch("core/block-editor").insertBlock(block, 0, clientId);
     };
 

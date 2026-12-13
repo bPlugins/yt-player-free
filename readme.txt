@@ -193,6 +193,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Fix**: The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are free features and are listed as free; the "Branding" tab with a PRO badge on the player screen is replaced by a line in the Pro box.
 - **Fix**: The dashboard and the block settings no longer use "unlock" wording, and the free build has no premium-only code paths.
 - **Fix**: Plyr loads once in the block editor, the block files reference only files that exist, and players on the same page no longer share the HTML id "player".
+- **Fix**: A new YouTube block starts without a video, so nothing loads from YouTube until you enter a video link; the editor shows where to enter it. Blocks saved by earlier versions keep their video.
 - **Fix**: The one-time update of old players runs on an admin request only, instead of a database query on every page load.
 - **Fix**: The Pricing link in the block works on sites installed in a subfolder.
 - **Removed**: The "Import" link on the Plugins screen (old players are updated automatically), the unused [youtube_player] shortcode, the empty "Additional" block panel, and unused files and code.
