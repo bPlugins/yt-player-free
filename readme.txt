@@ -184,7 +184,7 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
-= 2.1.9 - 13 Dec, 2026 =
+= 2.1.9 - 14 Dec, 2026 =
 - **Security**: The block accepts only YouTube video links or 11-character video ids. Any other value shows no player, so the player frame always points to youtube-nocookie.com. The [ytp] and [ytplayer] shortcodes check the video id the same way.
 - **Security**: The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.
 - **Security**: Colours, sizes and generated CSS of the block are checked before they are written into the page; the unused block "CSS" attribute is no longer printed.
@@ -193,6 +193,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Fix**: The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are free features and are listed as free; the "Branding" tab with a PRO badge on the player screen is replaced by a line in the Pro box.
 - **Fix**: The dashboard and the block settings no longer use "unlock" wording, and the free build has no premium-only code paths.
 - **Fix**: Plyr loads once in the block editor, the block files reference only files that exist, and players on the same page no longer share the HTML id "player".
+- **Fix**: On iPhone, videos from the [ytp] and [ytplayer] shortcodes play inside the page instead of switching to fullscreen on their own, so the player's fullscreen button can be used.
 - **Fix**: A new YouTube block starts without a video, so nothing loads from YouTube until you enter a video link; the editor shows where to enter it. Blocks saved by earlier versions keep their video.
 - **Fix**: The one-time update of old players runs on an admin request only, instead of a database query on every page load.
 - **Fix**: The Pricing link in the block works on sites installed in a subfolder.

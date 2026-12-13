@@ -61,7 +61,7 @@ class Shortcode {
             <div id="player<?php echo esc_attr($selector); ?>" class="ytp-player<?php echo $hideYoutubeUI ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;" data-options="<?php echo esc_attr(wp_json_encode($data_options)); ?>">
                 <div class="plyr__video-embed embed-container">
                     <iframe
-                        src="<?php echo esc_url('https://www.youtube-nocookie.com/embed/' . $video_id); ?>"
+                        src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
                         allowfullscreen
                         allowtransparency
                         allow="autoplay"
@@ -139,7 +139,7 @@ class Shortcode {
             <div id="player<?php echo esc_attr(absint($id)); ?>" class="ytp-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
                 <div class="plyr__video-embed embed-container">
                     <iframe
-                        src="<?php echo esc_url('https://www.youtube-nocookie.com/embed/' . $video_id); ?>"
+                        src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
                         allowfullscreen
                         allowtransparency
                         allow="autoplay"

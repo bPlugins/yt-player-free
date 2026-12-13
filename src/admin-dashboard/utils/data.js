@@ -40,13 +40,14 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
-        version: "2.1.9 - 13 Dec, 2026",
+        version: "2.1.9 - 14 Dec, 2026",
         type: "fix",
         list: [
           "<strong>Security:</strong> The block accepts only YouTube video links or 11-character video ids; any other value shows no player. The [ytp] and [ytplayer] shortcodes check the video id the same way.",
           "<strong>Security:</strong> The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.",
           "<strong>Security:</strong> Colours, sizes and generated CSS of the block are checked before they are written into the page.",
           "<strong>Security:</strong> The settings framework's search for select options accepts only its built-in option types. Settings backup export, import and reset work only for the plugin's own settings panels.",
+          "<strong>Fix:</strong> On iPhone, videos from the [ytp] and [ytplayer] shortcodes play inside the page instead of switching to fullscreen on their own.",
           "<strong>Fix:</strong> A new YouTube block starts without a video, so nothing loads from YouTube until you enter a video link. Blocks saved by earlier versions keep their video.",
           "<strong>Fix:</strong> The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are listed as free features.",
           "<strong>Fix:</strong> No \"unlock\" wording and no premium-only code paths in the free dashboard and block settings.",
