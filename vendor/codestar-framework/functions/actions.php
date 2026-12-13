@@ -90,6 +90,12 @@ if ( ! function_exists( 'csf_export' ) ) {
       die( esc_html__( 'Error: Invalid key.', 'yt-player' ) );
     }
 
+    // bPlugins change: only the options of a settings page registered with this framework can be used here,
+    // not any option of the site.
+    if ( ! isset( CSF::$args['admin_options'][ $unique ] ) ) {
+      die( esc_html__( 'Error: Invalid key.', 'yt-player' ) );
+    }
+
     // Export
     header('Content-Type: application/json');
     header('Content-disposition: attachment; filename=backup-'. gmdate( 'd-m-Y' ) .'.json');
@@ -128,6 +134,12 @@ if ( ! function_exists( 'csf_import_ajax' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'yt-player' ) ) );
     }
 
+    // bPlugins change: only the options of a settings page registered with this framework can be used here,
+    // not any option of the site.
+    if ( ! isset( CSF::$args['admin_options'][ $unique ] ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'yt-player' ) ) );
+    }
+
     if ( empty( $data ) || ! is_array( $data ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: The response is not a valid JSON response.', 'yt-player' ) ) );
     }
@@ -160,6 +172,12 @@ if ( ! function_exists( 'csf_reset_ajax' ) ) {
     }
 
     if ( ! csf_can_manage_unique( $unique ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'yt-player' ) ) );
+    }
+
+    // bPlugins change: only the options of a settings page registered with this framework can be used here,
+    // not any option of the site.
+    if ( ! isset( CSF::$args['admin_options'][ $unique ] ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'yt-player' ) ) );
     }
 

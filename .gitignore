@@ -1,3 +1,5 @@
 # Ignore everything
 node_modules
 .history 
+bundled
+zip

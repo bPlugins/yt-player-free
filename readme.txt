@@ -189,7 +189,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Security**: The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.
 - **Security**: Colours, sizes and generated CSS of the block are checked before they are written into the page; the unused block "CSS" attribute is no longer printed.
 - **Security**: The Settings page texts are escaped, and the AJAX save check sanitizes the request action.
-- **Security**: The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text.
+- **Security**: The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin's own settings panels.
 - **Fix**: The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are free features and are listed as free; the "Branding" tab with a PRO badge on the player screen is replaced by a line in the Pro box.
 - **Fix**: The dashboard and the block settings no longer use "unlock" wording, and the free build has no premium-only code paths.
 - **Fix**: Plyr loads once in the block editor, the block files reference only files that exist, and players on the same page no longer share the HTML id "player".
