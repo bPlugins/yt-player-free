@@ -46,6 +46,7 @@ export const dashboardInfo = (info) => {
           "<strong>Security:</strong> The block accepts only YouTube video links or 11-character video ids; any other value shows no player. The [ytp] and [ytplayer] shortcodes check the video id the same way.",
           "<strong>Security:</strong> The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.",
           "<strong>Security:</strong> Colours, sizes and generated CSS of the block are checked before they are written into the page.",
+          "<strong>Security:</strong> The settings framework's search for select options accepts only its built-in option types.",
           "<strong>Fix:</strong> The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are listed as free features.",
           "<strong>Fix:</strong> No \"unlock\" wording and no premium-only code paths in the free dashboard and block settings.",
           "<strong>Fix:</strong> Plyr loads once in the block editor, and players on the same page no longer share the HTML id \"player\".",

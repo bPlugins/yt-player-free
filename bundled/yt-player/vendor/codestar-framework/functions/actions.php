@@ -202,6 +202,14 @@ if ( ! function_exists( 'csf_chosen_ajax' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'yt-player' ) ) );
     }
 
+    // bPlugins change: only the built-in option types are looked up here. Any other value of "type" would be
+    // called as a PHP function by CSF_Fields::field_data(), so it is refused.
+    $allowed_types = array( 'page', 'pages', 'post', 'posts', 'category', 'categories', 'tag', 'tags', 'menu', 'menus', 'user', 'users', 'sidebar', 'sidebars', 'role', 'roles', 'post_type', 'post_types', 'location', 'locations' );
+
+    if ( ! in_array( $type, $allowed_types, true ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'yt-player' ) ) );
+    }
+
     // Success
     $options = CSF_Fields::field_data( $type, $term, $query );
 
