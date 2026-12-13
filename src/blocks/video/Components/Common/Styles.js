@@ -1,9 +1,19 @@
 import { mobileBreakpoint, tabBreakpoint } from "../../../../../../bpl-tools/utils/data";
 import { isValidCSS } from "../../../../../../bpl-tools/utils/getCSS";
-import { useStyleRenderer } from "../../../../../../wp-utils/v1/hooks";
+import { useStyleRenderer } from "../../../../lib/wp-utils";
+
+// A plain CSS colour: hex, rgb(a), hsl(a), a theme colour variable or a colour keyword. Anything else is ignored.
+const safeColor = (value) => {
+  const color = typeof value === "string" ? value.trim() : "";
+  return /^(#[0-9a-f]{3,8}|(?:rgb|hsl)a?\(\s*[0-9.%,\s/-]+\)|var\(\s*--[a-z0-9_-]+\s*\)|[a-z]{3,20})$/i.test(color) ? color : "";
+};
+
+// The block id goes into CSS selectors: keep only safe characters.
+const safeId = (value) => String(value || "").replace(/[^A-Za-z0-9_-]/g, "");
 
 const Styles = ({ attributes, preset }) => {
-  const { uniqueId, brandWidth = {}, brandBorder = {}, brandLogo = {}, ytWrapperStyle = {} } = attributes;
+  const { brandWidth = {}, brandBorder = {}, brandLogo = {}, ytWrapperStyle = {} } = attributes;
+  const uniqueId = safeId(attributes.uniqueId);
   const targetPreset = preset?.preset?.plyrStyle
     ? preset.preset
     : (preset?.plyrStyle
@@ -32,12 +42,12 @@ const Styles = ({ attributes, preset }) => {
 
   const positionStyle = positionStyles[brandPosition] || positionStyles["top-right"];
 
-  const overlayBg = targetPreset?.plyrStyle?.["plyr__control--overlaid"]?.background
+  const overlayBg = safeColor(targetPreset?.plyrStyle?.["plyr__control--overlaid"]?.background
     || targetPreset?.["plyr__control--overlaid"]?.background
     || attributes?.presetData?.preset?.plyrStyle?.["plyr__control--overlaid"]?.background
-    || attributes?.presetData?.plyrStyle?.["plyr__control--overlaid"]?.background;
+    || attributes?.presetData?.plyrStyle?.["plyr__control--overlaid"]?.background);
 
-  const brandColor = attributes?.brandColor || (typeof ytpPlayer !== "undefined" && ytpPlayer?.brandColor);
+  const brandColor = safeColor(attributes?.brandColor || (typeof ytpPlayer !== "undefined" && ytpPlayer?.brandColor));
 
   const overlayBgOverride = overlayBg ? `
         #${uniqueId} .plyr .plyr__control--overlaid,
@@ -89,19 +99,19 @@ const Styles = ({ attributes, preset }) => {
           ${positionStyle}
         }
 		    ${brandLogoSl} img{
-          border-radius: ${radius};
-          ${isValidCSS("width", brandWidth?.width["desktop"])}
+          ${isValidCSS("border-radius", radius)}
+          ${isValidCSS("width", brandWidth?.width?.["desktop"])}
         }
         ${tabBreakpoint}{
 			  ${brandLogoSl} img{
-				${isValidCSS("width", brandWidth?.width["tablet"])}}
+				${isValidCSS("width", brandWidth?.width?.["tablet"])}}
         }
         ${mobileBreakpoint}{
         ${brandLogoSl} img{
-        ${isValidCSS("width", brandWidth?.width["mobile"])}}
+        ${isValidCSS("width", brandWidth?.width?.["mobile"])}}
         }
         ${brandLogoSl} img{
-				${isValidCSS("width", brandWidth?.width["mobile"])}}
+				${isValidCSS("width", brandWidth?.width?.["mobile"])}}
         
         ${CSS}
         ${overlayBgOverride}

@@ -4,12 +4,8 @@ import {
   Dashicon,
   PanelBody,
   PanelRow,
-  SelectControl,
   TabPanel,
   TextControl,
-  TextareaControl,
-  ToggleControl,
-  __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
 
 import { InspectorControls } from "@wordpress/block-editor";
@@ -17,28 +13,21 @@ import { useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 import Swal from "sweetalert2";
 
-import BUnitControl from "../../../../../../../wp-utils/v1/components/BUnitControl/BUnitControl";
+import BUnitControl from "../../../../../lib/wp-utils/components/BUnitControl/BUnitControl";
 
-import { useWPAjaxMutation } from "../../../../../../../wp-utils/v1/hooks";
+import { useWPAjaxMutation } from "../../../../../lib/wp-utils";
 
 import RotatingLines from "../../Common/RotatingLines";
 import "../../../../../../../bpl-tools/Components/style.scss";
-import Device from "../../../../../../../bpl-tools/Components/Device/Device";
-import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
-import Label from "../../../../../../../bpl-tools/Components/Label/Label";
 import Notice from "../../../../../../../bpl-tools/Components/Notice";
-import { tabController, updateData } from "../../../../../../../bpl-tools/utils/functions";
+import { tabController } from "../../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
 
-import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
+import ProCard from "./ProCard";
 import { pricingPage } from "../../../utils/functions";
 
 const Settings = ({ setAttributes, attributes }) => {
-  const { source, presets = [], presetsLoaded = false, brandLogo = {}, brandWidth = {}, brandBorder = {}, customBanner = {} } = attributes;
-  const { isBrandLogo = false, brandUrl = "", brandPosition = "" } = brandLogo;
-  const { isCustomBanner = false, bannerUrl = "" } = customBanner;
-
-  const [device, setDevice] = useState("desktop");
+  const { source, presets = [], presetsLoaded = false } = attributes;
 
 
   const [copied, setCopied] = useState(false);
@@ -52,8 +41,6 @@ const Settings = ({ setAttributes, attributes }) => {
 
   const postId = wp.data.select("core/editor")?.getCurrentPostId();
   const postType = wp.data.select("core/editor")?.getCurrentPostType();
-
-  const { additionalCSS, additionalID } = attributes;
 
   /*
     Delete preset
@@ -78,8 +65,7 @@ const Settings = ({ setAttributes, attributes }) => {
           // Success alert
           Swal.fire("Deleted!", "Your preset has been deleted.", "success");
         } catch (error) {
-          // eslint-disable-next-line no-console
-          console.log(error.message);
+          Swal.fire(__("Error", "yt-player"), __("The preset could not be deleted.", "yt-player"), "error");
         }
       }
     });
@@ -232,25 +218,6 @@ const Settings = ({ setAttributes, attributes }) => {
                     </Button>
                   </PanelBody>
 
-                  <PanelBody
-                    title={__("Additional", "yt-player")}
-                    initialOpen={false}
-                  >
-                    <TextControl
-                      label={__("Additional ID", "yt-player")}
-                      value={additionalID}
-                      onChange={(additionalID) =>
-                        setAttributes({ additionalID })
-                      }
-                    />
-                    <TextareaControl
-                      label={__("Additional CSS", "yt-player")}
-                      value={additionalCSS}
-                      onChange={(additionalCSS) =>
-                        setAttributes({ additionalCSS })
-                      }
-                    />
-                  </PanelBody>
                 </>
               )}
 
@@ -279,7 +246,7 @@ const Settings = ({ setAttributes, attributes }) => {
         }}
       </TabPanel>
 
-      <AdvertiseCard planLink={pricingPage || 'https://bplugins.com/products/yt-player/pricing'} />
+      <ProCard planLink={pricingPage()} />
     </InspectorControls>
 
   </>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "@wordpress/element";
-import { useStyleRenderer } from "../../../../wp-utils/v1/hooks";
+import { useStyleRenderer } from "../../lib/wp-utils";
 // eslint-disable-next-line no-unused-vars
 let i = 1;
 const Preview = ({ uniqueId, preset }) => {
@@ -41,7 +41,7 @@ const Preview = ({ uniqueId, preset }) => {
     };
 
     const newPlayer = new Plyr(
-      domRef.current?.querySelector("#player"),
+      domRef.current?.querySelector("video"),
       options,
     );
     newPlayer.volume = 0.5;
@@ -67,9 +67,7 @@ const Preview = ({ uniqueId, preset }) => {
             preset?.preset?.hideControlsWhenPause ? "hideControlsWhenPause" : ""
           }`}
         >
-          <video
-            id="player"
-          ></video>
+          <video></video>
         </div>
 
         <div

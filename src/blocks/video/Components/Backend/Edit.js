@@ -2,7 +2,7 @@ import { useEffect } from "@wordpress/element";
 import { useBlockProps } from "@wordpress/block-editor";
 import { setAutoFreeze } from "immer";
 
-import { dataParser } from "../../../../../../wp-utils/v1";
+import { dataParser } from "../../../../lib/wp-utils";
 import Settings from "../Backend/Settings/Settings";
 import Preset from "/src/blocks/Preset/Preset";
 

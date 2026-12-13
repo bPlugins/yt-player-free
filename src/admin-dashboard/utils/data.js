@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import bannerSVG from '../../../assets/img/banner.svg';
 import logoImg from '../images/icon-128x128.png';
 import bannerImg from '../images/banner-772x250.png';
@@ -8,21 +8,14 @@ const slug = "yt-player";
 // ─── Identity & shared props ──────────────────────────────────────────────────
 export const dashboardInfo = (info) => {
   const { version, adminUrl = '' } = info;
-  const isPremium = false;
-  const hasPro = false;
-
-  const proSuffix = isPremium ? ' Pro' : '';
-
   return {
     adminUrl,
-    name: `YT Player${proSuffix}`,
-    displayName: `YT Player${proSuffix} - Embed and Customize Video Players`,
+    name: 'YT Player',
+    displayName: 'YT Player - Embed and Customize Video Players',
     description:
       "YT Player is a modern, lightweight, and fully customizable YouTube video player built for WordPress. Whether you’re adding a single video or creating a video-rich experience across posts, pages, or widget areas, this plugin makes it easy to embed YouTube videos with a sleek, accessible interface powered by HTML5 and the Plyr framework.",
     slug,
     version,
-    isPremium,
-    hasPro,
     displayOurPlugins: true,
     media: {
       logo: logoImg,
@@ -47,6 +40,22 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
+        version: "2.1.10 - 13 Dec, 2026",
+        type: "fix",
+        list: [
+          "<strong>Security:</strong> The block accepts only YouTube video links or 11-character video ids; any other value shows no player. The [ytp] and [ytplayer] shortcodes check the video id the same way.",
+          "<strong>Security:</strong> The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.",
+          "<strong>Security:</strong> Colours, sizes and generated CSS of the block are checked before they are written into the page.",
+          "<strong>Fix:</strong> The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are listed as free features.",
+          "<strong>Fix:</strong> No \"unlock\" wording and no premium-only code paths in the free dashboard and block settings.",
+          "<strong>Fix:</strong> Plyr loads once in the block editor, and players on the same page no longer share the HTML id \"player\".",
+          "<strong>Fix:</strong> The one-time update of old players runs on an admin request only, not on every page load.",
+          "<strong>Fix:</strong> The Pricing link in the block works on sites installed in a subfolder.",
+          "<strong>Removed:</strong> The Import link on the Plugins screen, the unused [youtube_player] shortcode, the empty Additional block panel and unused files.",
+          "<strong>Tweak:</strong> Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix; Freemius uses an icon shipped with the plugin.",
+        ],
+      },
+      {
         version: "2.1.9 - 12 Dec, 2026",
         type: "fix",
         list: [
@@ -69,10 +78,24 @@ export const dashboardInfo = (info) => {
         ],
       },
       {
+        version: "2.1.8 - 2 Dec, 2026",
+        type: "fix",
+        list: [
+          "<strong>Tweak:</strong> Black Friday sale page and promotion banner (removed in 2.1.9).",
+        ],
+      },
+      {
         version: "2.1.7 - 25 Nov, 2026",
         type: "fix",
         list: [
           "<strong>Fix:</strong> Fixed the [ytp] shortcode's YouTube URL/ID parser so video IDs containing a lowercase \"s\" are no longer rejected, which previously caused the player to render with an empty video ID.",
+        ],
+      },
+      {
+        version: "2.1.6 - 17 Nov, 2026",
+        type: "fix",
+        list: [
+          "<strong>Tweak:</strong> Black Friday promotional banner and campaign notices (removed in 2.1.9).",
         ],
       },
       {
@@ -110,12 +133,12 @@ export const dashboardInfo = (info) => {
         type: "fix",
         list: [
           "<strong>Security:</strong> Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.",
-          "<strong>Fix:</strong> Aligned Gutenberg Preset modal controls with Admin Settings — locked Pro controls (Restart, Rewind, Fast Forward, Play Large) in Free mode and displayed upgrade notices.",
+          "<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings. Restart, Rewind and Fast Forward controls are part of YT Player Pro.",
           "<strong>Fix:</strong> Cleaned up default player control schema to exclude Pro controls by default on Free player instances.",
           "<strong>Fix:</strong> Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping.",
           "<strong>Fix:</strong> Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.",
           "<strong>Fix:</strong> Separated preset overlay background color priority from global admin brand color for accurate custom background rendering.",
-          "<strong>Update:</strong> Enhanced dynamic license status checking to seamlessly unlock Pro controls upon activation without requiring page reloads.",
+          "<strong>Update:</strong> Pro controls appear when YT Player Pro is active, without a page reload.",
           "<strong>UI/UX:</strong> Reorganized Block Editor inspector sidebar panel titles with intuitive naming (\"Basic Settings\", \"Player Controls\", \"Preset Controls\").",
           "<strong>UI/UX:</strong> Standardized PRO badge styling and feature notice card layouts across settings panels and preset modals.",
           "<strong>Maintenance:</strong> Cleaned up default preset schemas and removed deprecated source files.",
@@ -124,11 +147,11 @@ export const dashboardInfo = (info) => {
     ],
 
     proFeatures: [
-      "Keep the video visible in a small floating player while visitors scroll down the page.",
       "Display your custom logo as an overlay on the video with adjustable position, size, and transparency.",
       "Replace the default YouTube preview with your own thumbnail image to better match your content.",
       "Automatically start video playback when the page loads, with the option to begin muted.",
-      "Customize the player’s appearance, including colors, controls, and layout, to match your website design.",
+      "Add Restart, Rewind and Fast Forward controls and set your own seek time.",
+      "Style the large play button: colour, icon size, padding and border radius.",
       "Hide the default YouTube interface and branding for a cleaner, distraction-free video experience.",
     ],
     startButton: {
@@ -321,6 +344,20 @@ export const demoInfo = {
 };
 
 // ─── Pricing page ─────────────────────────────────────────────────────────────
+// Texts for the Feature Comparison tab; they name what Pro adds and lock nothing.
+export const compareText = {
+  hero: {
+    eyebrow: __('Compare', 'yt-player'),
+    title: __('Free vs Pro at a glance', 'yt-player'),
+    description: __('Everything in the Free column works in this plugin. The Pro column lists what YT Player Pro adds.', 'yt-player'),
+  },
+  ctaBanner: {
+    title: __('Want the Pro features?', 'yt-player'),
+    description: __('YT Player Pro is a separate plugin with every feature in the Pro column, updates and priority support, with a 14-day money-back guarantee.', 'yt-player'),
+    ctaLabel: __('See Pro plans', 'yt-player'),
+  },
+};
+
 export const pricingInfo = {
   logo: logoImg, // Optional
   pluginId: 5836,
@@ -376,6 +413,12 @@ export const productInfo = {
                 },
                 {
                     "title": "Keyboard &amp; Accessibility Support"
+                },
+                {
+                    "title": "Floating Mini Player While Scrolling"
+                },
+                {
+                    "title": "Save Preset Design"
                 }
             ]
         },
@@ -454,7 +497,7 @@ export const productInfo = {
                     "title": "Save Preset Design"
                 },
                 {
-                    "title": "Customize the Player&rsquo;s Look"
+                    "title": "Style the Large Play Button"
                 }
             ]
         }

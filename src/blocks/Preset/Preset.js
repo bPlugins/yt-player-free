@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { Button, Modal, TextControl } from "@wordpress/components";
 import { useState, useMemo } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
@@ -11,14 +10,14 @@ import Preview from "./Preview";
 import "./style.scss";
 import { useEffect } from "@wordpress/element";
 import presetSchema from "./presetSchema.json";
-import { useWPAjaxMutation, useWPAjaxQuery } from "../../../../wp-utils/v1";
+import { useWPAjaxMutation, useWPAjaxQuery } from "../../lib/wp-utils";
 
 
 const Preset = ({ attributes, setAttributes }) => {
   const { uniqueId, presetOpened, editingPresetID, presets: myPresets } = attributes;
   // eslint-disable-next-line no-unused-vars
 
-  const {saveData,data,isLoading: isSaving} = useWPAjaxMutation(ytpPlayer?.ajaxURL, { nonce: ytpPlayer?.nonce, method: "createOrUpdate", action: "ytp_ajax", model: "Presets" });
+  const { saveData, isLoading: isSaving } = useWPAjaxMutation(ytpPlayer?.ajaxURL, { nonce: ytpPlayer?.nonce, method: "createOrUpdate", action: "ytp_ajax", model: "Presets" });
 
   const { data: presets, isLoading } = useWPAjaxQuery(ytpPlayer?.ajaxURL, { nonce: ytpPlayer?.nonce, method: "fetchPresets", action: "ytp_ajax", model: "Presets" });
 
@@ -46,10 +45,6 @@ const Preset = ({ attributes, setAttributes }) => {
       setAttributes({ presetsLoaded: true });
     }
   }, [isLoading, presets]);
-
-  useEffect(() => {
-    console.log(data);
-  }, [isSaving]);
 
   useEffect(() => {
     const presetData = myPresets?.find((item) => item.id == editingPresetID) || { preset: schema };

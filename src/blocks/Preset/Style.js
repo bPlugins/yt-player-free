@@ -1,6 +1,6 @@
 import { useState, useEffect } from "@wordpress/element";
 
-import { blockStyleGenerator } from "../../../../wp-utils/v1";
+import { blockStyleGenerator } from "../../lib/wp-utils";
 
 const Style = ({ attributes }) => {
   const { preset, uniqueId } = attributes;

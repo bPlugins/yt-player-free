@@ -1,5 +1,6 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const path = require('path');
 
 const plugins = defaultConfig.plugins.filter(p => {
   if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
@@ -27,8 +28,20 @@ class StripRemoteFontImports {
   }
 }
 
+// Plain texts instead of "unlock" wording in this plugin's copy of bpl-tools (see bin/free-text-loader.js).
+const freeTextRule = {
+  test: /\.js$/,
+  include: path.resolve(__dirname, "../bpl-tools"),
+  enforce: "pre",
+  use: [require.resolve("./bin/free-text-loader.js")],
+};
+
 module.exports = {
   ...defaultConfig,
+  module: {
+    ...defaultConfig.module,
+    rules: [freeTextRule, ...defaultConfig.module.rules],
+  },
   entry: {
     ...defaultConfig.entry(),
     dashboard: './src/admin-dashboard/admin.js',

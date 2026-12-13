@@ -234,20 +234,19 @@
   },
   "viewScript": [
     "file:./view.js",
-    "style.scss",
-    "plyrIoJS"
+    "ytp-plyr"
   ],
   "style": [
     "file:./view.css",
-    "plyrIoCSS"
+    "ytp-plyr-style"
   ],
   "editorScript": [
     "file:./index.js",
-    "plyrIoJS"
+    "ytp-plyr"
   ],
   "render": "file:./render.php",
   "editorStyle": [
     "file:./index.css",
-    "plyrIoCSS"
+    "ytp-plyr-style"
   ]
 }

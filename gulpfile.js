@@ -27,6 +27,12 @@ exports.bundle = () => {
       "!readme.md",
       "!webpack.config copy.js",
       "!webpack.config.js",
+      "!babel.config.js",
+      "!bin/**",
+      // Inlined into build/dashboard.js at build time.
+      "!assets/img/banner.svg",
+      // English (en_US) translations of the English strings: not needed; languages/yt-player.pot ships.
+      "!languages/yt-player-en_US*",
     ], { encoding: false })
     .pipe(gulp.dest("bundled/yt-player"));
 };

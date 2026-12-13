@@ -1,7 +1,7 @@
 import { FormToggle, PanelBody, PanelRow, RangeControl, SelectControl, TextControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import React from "react";
-import BColor from "../../../../wp-utils/v1/components/BColor/BColor";
+import BColor from "../../lib/wp-utils/components/BColor/BColor";
 
 const Watermark = ({ setWatermark, watermark }) => {
   const { enabled, text, position, color, backgroundColor, opacity } = watermark;

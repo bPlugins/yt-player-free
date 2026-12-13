@@ -70,10 +70,11 @@ class Presets {
             return [];
         }
         
-        $tempItem = [];
-       foreach($result as $key => $value){
-        $tempItem[$key] = maybe_unserialize( $value );
-       }
+        // Only the preset column holds serialized data.
+        $tempItem = (array) $result;
+        if ( isset( $tempItem['preset'] ) ) {
+            $tempItem['preset'] = maybe_unserialize( $tempItem['preset'] );
+        }
 
        // Presets saved before the createOrUpdate() decode fix were stored as a
        // raw (slashed) JSON string rather than a proper serialized array, so
@@ -102,7 +103,7 @@ class Presets {
 
         global $wpdb;
         $table_name = $wpdb->prefix.$this->table_name;
-        return $wpdb->delete($table_name, ['id' => $args['id']]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return $wpdb->delete($table_name, ['id' => absint($args['id'] ?? 0)]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     function fetchPresets(){
@@ -114,8 +115,9 @@ class Presets {
         $table_name =  $wpdb->prefix.$this->table_name;
         $data = $wpdb->get_results("SELECT * FROM $table_name", 'ARRAY_A'); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         foreach($data as $index => $item){
-            foreach($item as $key => $value ){
-                $data[$index][$key] = maybe_unserialize( $data[$index][$key] );
+            // Only the preset column holds serialized data.
+            if ( isset( $data[$index]['preset'] ) ) {
+                $data[$index]['preset'] = maybe_unserialize( $data[$index]['preset'] );
             }
 
             // See get(): presets saved before the createOrUpdate() decode fix
@@ -128,26 +130,5 @@ class Presets {
             }
         }
         return $data;
-    }
-
-    function get_client_ip() {
-        $ipaddress = '';
-        if(getenv('REMOTE_ADDR'))
-            $ipaddress = getenv('REMOTE_ADDR');
-        else if(getenv('SERVER_ADDR'))
-            $ipaddress = getenv('SERVER_ADDR');
-        else if (getenv('HTTP_CLIENT_IP'))
-            $ipaddress = getenv('HTTP_CLIENT_IP');
-        else if(getenv('HTTP_X_FORWARDED_FOR'))
-            $ipaddress = getenv('HTTP_X_FORWARDED_FOR');
-        else if(getenv('HTTP_X_FORWARDED'))
-            $ipaddress = getenv('HTTP_X_FORWARDED');
-        else if(getenv('HTTP_FORWARDED_FOR'))
-            $ipaddress = getenv('HTTP_FORWARDED_FOR');
-        else if(getenv('HTTP_FORWARDED'))
-           $ipaddress = getenv('HTTP_FORWARDED');
-        else
-            $ipaddress = 'UNKNOWN';
-        return $ipaddress;
     }
 }

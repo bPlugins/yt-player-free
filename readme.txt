@@ -3,10 +3,10 @@ Contributors: bplugins, abuhayat, freemius, shamim10
 Tags: plyr, Youtube video player, youtube embed, video player, YouTube
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.1.9
+Stable tag: 2.1.10
 Requires PHP: 7.1
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 A modern, accessible, fully customizable & user-friendly YouTube Video Player for WordPress.
 
@@ -27,6 +27,9 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 - **Fullscreen & Keyboard Navigation** - Viewers can switch to full-screen mode and navigate easily using keyboard shortcuts.
 - **Fast & Lightweight** - Built with modern HTML5 standard and Plyr framework for optimal page loading performance.
 - **Control Customization** - Choose which controls to show or hide for basic playback.
+- **Presets** - Create, edit and save player presets in the block and reuse them on other videos.
+- **Floating Mini Player** - A playing video keeps playing in a small corner window while visitors scroll down the page.
+- **Brand Colour** - Set the colour of the player controls for your site.
 
 === YT Player Pro ===
 
@@ -35,16 +38,16 @@ The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advan
 - **Auto Play & Muted Playback** - Automatically start video playback when page loads, with option to start muted by default.
 - **Add a Brand Logo on Videos** - Display your custom logo as an overlay on videos with adjustable position, size, and transparency.
 - **Upload Custom Banner Thumbnails** - Replace default YouTube video previews with your own custom branded cover image.
-- **Floating Mini Player While Scrolling** - Keep the video playing in a sleek floating corner window as visitors scroll down the page.
 - **Custom Seek Time Interval** - Set custom seek time jump intervals (in seconds) for forward and rewind buttons.
 - **Hide Controls on Pause** - Keep the player ultra-clean by hiding control bars when the video is paused.
 - **Hide YouTube UI & Branding** - Hide native YouTube interface elements and branding for a distraction-free experience.
-- **Create & Save Custom Presets** - Save customized player designs and options as presets for instant one-click reuse across your site.
+- **Restart, Rewind & Fast Forward** - More buttons for the control bar.
+- **Large Play Button Styling** - Colour, icon size, padding and border radius of the large play button.
 
 See the [Pro version](https://bplugins.com/products/yt-player/pricing/) for details and pricing.
 
 
-===How to Use YT Player – Quick Start Guide===
+=== How to Use YT Player – Quick Start Guide ===
 
 Getting started is easy!
 
@@ -73,26 +76,27 @@ https://youtu.be/NGvVtSXcZK4
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.9`: https://github.com/bPlugins/yt-player-free/tree/v2.1.9).
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.10`: https://github.com/bPlugins/yt-player-free/tree/v2.1.10).
 
 How to build it:
 
-1. The plugin uses the shared library bpl-tools 2.3.0 (https://github.com/bPlugins/bpl-tools/tree/v2.3.0) and the bPlugins `wp-utils` package. Place `bpl-tools` in the `wp-content/plugins/bpl-tools` folder, next to this plugin.
-2. In the plugin folder run `npm install`, then `npm run build`. This compiles `src/` into `build/`.
+1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0). Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/yt-player`). The small parts of the bPlugins `wp-utils` library the block uses are included in this repository (`src/lib/wp-utils`, under the plugin's licence), so nothing else is needed.
+2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/`.
 3. `public/js/plyr.js` and `public/css/plyr.css` are the unmodified Plyr release files (see "Third-Party Libraries").
 
 == External Services ==
 
 = YouTube, YouTube thumbnails and noembed.com =
 The player shows the YouTube video you choose. When a visitor opens a page with a player, the video loads from YouTube in a frame (youtube-nocookie.com, the privacy-enhanced mode, and the YouTube player API from youtube.com). The video thumbnail is loaded from img.youtube.com / i.ytimg.com, and the Plyr player asks noembed.com for the video title. These services receive the visitor's IP address and browser details, and the video ID. The plugin has no consent banner of its own; if your site needs consent for YouTube, use a consent plugin. The block editor and the dashboard page (which shows a tutorial video) also load YouTube when you open them.
-Terms: https://www.youtube.com/t/terms – Privacy Policy: https://policies.google.com/privacy – noembed.com: https://noembed.com/
+YouTube: Terms https://www.youtube.com/t/terms – Privacy Policy https://policies.google.com/privacy
+noembed.com (https://noembed.com/) is an open oEmbed service. The Plyr player sends it the YouTube video URL to read the video title, and it receives the visitor's IP address. noembed.com publishes no terms of service or privacy policy.
 
 = Live demos on the dashboard page =
 The Demos page of the admin-only dashboard links to live player demos on bblockswp.com. Nothing is loaded from the demo site inside WordPress; a demo opens in a new tab only when you click its link, and the demo site then receives your IP address and browser details. bblockswp.com is run by bPlugins.
 Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
 
 = Freemius =
-Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version (including its pricing/checkout page, wp.freemius.com). Data is sent only if you opt in, or when you open the checkout or activate a license.
+Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version. The "Buy Now" buttons on the dashboard Pricing and Feature Comparison tabs open the Freemius checkout (checkout.freemius.com) in a new tab. Data is sent only if you opt in, or when you open the checkout or activate a license.
 Terms: https://freemius.com/terms/ – Privacy Policy: https://freemius.com/privacy/
 
 The pricing, feature-compare and "Our Plugins" screens in the dashboard are bundled with the plugin; they make no request to bPlugins. Dashboard images (logo and banner) are local files.
@@ -113,38 +117,34 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **License:** MIT
 * **Purpose:** Confirmation dialogs in the block editor.
 
-= Codestar Framework 2.3.1 =
+= Codestar Framework Premium 2.3.1 =
 
 * **Source:** [http://codestarframework.com/](http://codestarframework.com/)
-* **GitHub:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
-* **License:** GPLv2 or later – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
-* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed).
+* **License:** GPLv2 or later (the Premium edition has the same licence as the free edition on GitHub: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework))
+* **Purpose:** The options framework for the plugin's settings and player screens (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed, and permission checks were added, marked "bPlugins").
+* **Includes:** flatpickr 4.6.9 (MIT, https://github.com/flatpickr/flatpickr) and Font Awesome Free 5.15.4 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – https://fontawesome.com/license/free), used on the settings screens and bundled locally.
 
-= Freemius SDK =
+= Freemius SDK 2.13.5 =
 
 * **Source:** [https://freemius.com/](https://freemius.com/)
 * **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 * **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
-* **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
-
-= Font Awesome 5.15.4 =
-
-* **GitHub:** [https://github.com/FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome)
-* **License:** Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – https://fontawesome.com/license/free
-* **Purpose:** Icons in the plugin settings screens (bundled locally).
+* **Purpose:** Optional usage-data opt-in, licences and the Pro checkout.
 
 = Other JavaScript libraries (compiled into build/) =
 
-* **flatpickr** (MIT) – https://github.com/flatpickr/flatpickr
-* **Immer** (MIT) – https://github.com/immerjs/immer
-* **React Router** (MIT) – https://github.com/remix-run/react-router
-* **react-hot-toast** (MIT) – https://github.com/timolins/react-hot-toast
+* **Immer 10.1.1** (MIT) – https://github.com/immerjs/immer
+* **React Router 7.2.0** (MIT) – https://github.com/remix-run/react-router
 
-= bpl-tools =
-* **Source / GitHub**: https://github.com/bPlugins/bpl-tools (version 2.3.0)
+= bpl-tools 2.3.0 =
+* **Source / GitHub**: https://github.com/bPlugins/bpl-tools (tag v2.3.0)
 * **License**: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose**: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services**: In this plugin the library makes no request: pricing and feature data are bundled. Freemius is described under External Services.
+* **Purpose**: Shared library with the admin dashboard components and common block editor controls. In this plugin it makes no request: pricing and feature data are bundled. Freemius is described under External Services.
+
+= wp-utils (bPlugins) =
+* **Source**: included in this plugin's repository, `src/lib/wp-utils` (see Source Code)
+* **License**: bPlugins' own code, distributed with this plugin under the plugin's licence (GPLv3 or later)
+* **Purpose**: Small helpers for the block: preset requests, colour and size controls and CSS generation.
 
 
 == Frequently Asked Questions ==
@@ -184,6 +184,21 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
+= 2.1.10 - 13 Dec, 2026 =
+- **Security**: The block accepts only YouTube video links or 11-character video ids. Any other value shows no player, so the player frame always points to youtube-nocookie.com. The [ytp] and [ytplayer] shortcodes check the video id the same way.
+- **Security**: The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.
+- **Security**: Colours, sizes and generated CSS of the block are checked before they are written into the page; the unused block "CSS" attribute is no longer printed.
+- **Security**: The Settings page texts are escaped, and the AJAX save check sanitizes the request action.
+- **Fix**: The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are free features and are listed as free; the "Branding" tab with a PRO badge on the player screen is replaced by a line in the Pro box.
+- **Fix**: The dashboard and the block settings no longer use "unlock" wording, and the free build has no premium-only code paths.
+- **Fix**: Plyr loads once in the block editor, the block files reference only files that exist, and players on the same page no longer share the HTML id "player".
+- **Fix**: The one-time update of old players runs on an admin request only, instead of a database query on every page load.
+- **Fix**: The Pricing link in the block works on sites installed in a subfolder.
+- **Removed**: The "Import" link on the Plugins screen (old players are updated automatically), the unused [youtube_player] shortcode, the empty "Additional" block panel, and unused files and code.
+- **Tweak**: Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix. The asset version is always the plugin version.
+- **Tweak**: Freemius uses an icon shipped with the plugin, so it never downloads one.
+- **Update**: The readme lists every bundled library with its version, names noembed.com and the Freemius checkout, and explains how to build the plugin from its repository.
+
 = 2.1.9 - 12 Dec, 2026 =
 - **Security**: The [ytplayer] shortcode now shows only published YT Player posts (not any post or page), skips password-protected ones and renders only YT Player blocks. Editors can still preview drafts.
 - **Security**: Added permission checks to the Codestar options framework (saving settings and player options). The Settings page also refuses saves from users who cannot manage options when another plugin loads its own copy of the framework.
@@ -211,8 +226,14 @@ Please report security bugs found in the source code of the Video Player for You
 - **Removed**: The Freemius "Upgrade" submenu, which opened Freemius's hosted pricing page with remote scripts. The dashboard's own Pricing tab is unchanged.
 - **Tweak**: The Welcome page and the Pro notes on the settings screens now say "What YT Player Pro adds" and "Available in YT Player Pro".
 
+= 2.1.8 - 2 Dec, 2026 =
+- **Tweak**: Black Friday sale page and promotion banner (removed in 2.1.9).
+
 = 2.1.7 - 25 Nov, 2026 =
 - **Fix**: Fixed the `[ytp]` shortcode's YouTube URL/ID parser so video IDs containing a lowercase "s" are no longer rejected (e.g. `DiRznsCByrA`), which previously caused the player to render with an empty video ID.
+
+= 2.1.6 - 17 Nov, 2026 =
+- **Tweak**: Black Friday promotional banner and campaign notices (removed in 2.1.9).
 
 = 2.1.5 - 12 Nov, 2026 =
 - **Fix**: Resolved an issue where "Hide YouTube UI" and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.
@@ -230,12 +251,12 @@ Please report security bugs found in the source code of the Video Player for You
 
 = 2.1.1 - 6 Sep, 2026 =
 - **Security**: Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.
-- **Fix**: Aligned Gutenberg Preset modal controls with Admin Settings — locked Pro controls (Restart, Rewind, Fast Forward, Play Large) in Free mode and displayed upgrade notices.
+- **Fix**: Aligned the Gutenberg Preset modal controls with the admin settings. Restart, Rewind and Fast Forward controls are part of YT Player Pro.
 - **Fix**: Cleaned up default player control schema to exclude Pro controls by default on Free player instances.
 - **Fix**: Resolved `hideYoutubeUI` boolean evaluation (`"false"` / `"0"` string handling) to prevent accidental YouTube UI hiding and iframe cropping.
 - **Fix**: Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.
 - **Fix**: Separated preset overlay background color priority from global admin brand color for accurate custom background rendering.
-- **Update**: Enhanced dynamic license status checking to seamlessly unlock Pro controls upon activation without requiring page reloads.
+- **Update**: Pro controls appear when YT Player Pro is active, without a page reload.
 - **UI/UX**: Reorganized Block Editor inspector sidebar panel titles with intuitive naming ("Basic Settings", "Player Controls", "Preset Controls").
 - **UI/UX**: Standardized PRO badge styling and feature notice card layouts across settings panels and preset modals.
 - **Maintenance**: Cleaned up default preset schemas and removed deprecated source files.

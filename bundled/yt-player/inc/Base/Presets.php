@@ -13,7 +13,9 @@ class Presets {
 
     function register(){
         $presetInserted = get_option($this->preset_key);
-        if(!$presetInserted){
+        // The default presets are saved by an administrator's request (the model checks manage_options),
+        // so the option is set only when they could be saved.
+        if(!$presetInserted && current_user_can('manage_options')){
             $presets = $this->getPresets();
             $presetModelObject = new PresetModel();
             foreach($presets as $preset){

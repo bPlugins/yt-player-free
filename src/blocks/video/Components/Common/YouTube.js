@@ -3,6 +3,46 @@ import { useEffect, useRef, useState } from "react";
 
 setAutoFreeze(false);
 
+// Hosts a video link can come from. Only the 11-character video id is used, so
+// the player iframe always points to youtube-nocookie.com.
+const YOUTUBE_HOSTS = ["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtu.be", "youtube-nocookie.com", "www.youtube-nocookie.com"];
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+export function parseYouTubeSource(input) {
+  const trimmed = (input || "").trim();
+  const none = { id: null, embedUrl: "" };
+  if (!trimmed) return none;
+
+  const embed = (id) => ({ id, embedUrl: `https://www.youtube-nocookie.com/embed/${id}` });
+
+  if (VIDEO_ID.test(trimmed)) return embed(trimmed);
+
+  // A link without a scheme, e.g. www.youtube.com/watch?v=ID, is read as https.
+  const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+  let url;
+  try {
+    url = new URL(hasScheme ? trimmed : `https://${trimmed.replace(/^\/\//, "")}`);
+  } catch (e) {
+    return none;
+  }
+  if (!["http:", "https:"].includes(url.protocol) || !YOUTUBE_HOSTS.includes(url.hostname.toLowerCase())) {
+    return none;
+  }
+
+  const parts = url.pathname.split("/").filter(Boolean);
+  let id = null;
+  if (url.hostname.toLowerCase().endsWith("youtu.be")) {
+    id = parts[0];
+  } else if (url.searchParams.get("v")) {
+    id = url.searchParams.get("v");
+  } else if (parts.length) {
+    // /embed/ID, /shorts/ID, /live/ID, /v/ID
+    id = parts[parts.length - 1];
+  }
+
+  return id && VIDEO_ID.test(id) ? embed(id) : none;
+}
+
 const YouTube = ({ attributes, className, preset }) => {
   const {
     align = "",
@@ -28,59 +68,6 @@ const YouTube = ({ attributes, className, preset }) => {
 
   const containerRef = useRef(null);
   const playerRef = useRef(null);
-
-  // ----------------------------
-  // ✅ Helper to parse YouTube source (works for URL or ID)
-  // ----------------------------
-  function parseYouTubeSource(input) {
-    const trimmed = (input || "").trim();
-    if (!trimmed) return { id: null, embedUrl: "" };
-
-    // Try parse as URL
-    try {
-      const url = new URL(trimmed);
-      let id = null;
-
-      if (url.hostname.includes("youtu.be")) {
-        id = url.pathname.replace(/^\//, "");
-      } else if ((url.hostname.includes("youtube.com") || url.hostname.includes("youtube-nocookie.com"))) {
-        if (url.searchParams.get("v")) {
-          id = url.searchParams.get("v");
-        } else {
-          const parts = url.pathname.split("/").filter(Boolean);
-          if (parts.length) id = parts[parts.length - 1];
-        }
-      }
-
-      if (id) {
-        return { id, embedUrl: `https://www.youtube-nocookie.com/embed/${id}` };
-      }
-
-      const embedMatch = trimmed.match(/\/embed\/([0-9A-Za-z_-]{6,})/);
-      if (embedMatch) {
-        return {
-          id: embedMatch[1],
-          embedUrl: `https://www.youtube-nocookie.com/embed/${embedMatch[1]}`,
-        };
-      }
-
-      return { id: null, embedUrl: trimmed };
-    } catch (e) {
-      if (/^[0-9A-Za-z_-]{11}$/.test(trimmed)) {
-        return {
-          id: trimmed,
-          embedUrl: `https://www.youtube-nocookie.com/embed/${trimmed}`,
-        };
-      }
-      if (/^[0-9A-Za-z_-]{6,}$/.test(trimmed)) {
-        return {
-          id: trimmed,
-          embedUrl: `https://www.youtube-nocookie.com/embed/${trimmed}`,
-        };
-      }
-      return { id: null, embedUrl: trimmed };
-    }
-  }
 
   // ----------------------------
   // ✅ Compute videoId + embedUrl + thumbnail
@@ -140,6 +127,10 @@ const YouTube = ({ attributes, className, preset }) => {
       }
     }
 
+    // No player while the source is not a YouTube video; it starts once a valid link is entered.
+    const embedEl = containerRef.current?.querySelector(".plyr__video-embed");
+    if (!embedEl) return;
+
     const rawOptions = (hasSelectedPreset && preset?.preset?.options) || attributes?.options || {};
     const filteredControls = rawOptions.controls || [];
 
@@ -151,10 +142,7 @@ const YouTube = ({ attributes, className, preset }) => {
       youtube: { noCookie: true },
     };
 
-    const player = new Plyr(
-      containerRef.current?.querySelector("#player"),
-      options,
-    );
+    const player = new Plyr(embedEl, options);
     playerRef.current = player;
 
     window.allYTPlyrInstances = window.allYTPlyrInstances || [];
@@ -187,8 +175,11 @@ const YouTube = ({ attributes, className, preset }) => {
       window.allYTPlyrInstances = window.allYTPlyrInstances.filter(
         (p) => p !== player,
       );
+      if (playerRef.current === player) {
+        playerRef.current = null;
+      }
     };
-  }, [attributes?.options, preset?.preset?.options]);
+  }, [attributes?.options, preset?.preset?.options, Boolean(embedUrl)]);
 
   // ----------------------------
   // ✅ Poster show/hide on pause/play
@@ -307,7 +298,7 @@ const YouTube = ({ attributes, className, preset }) => {
   const rawHideYoutubeUI = (hasSelectedPreset && preset?.preset?.hideYoutubeUI !== undefined) ? preset.preset.hideYoutubeUI : attributes.hideYoutubeUI;
   const isHideYoutubeUI = (rawHideYoutubeUI === true || rawHideYoutubeUI === "true" || rawHideYoutubeUI == "1");
 
-  if (!source) return null;
+  if (!source || !embedUrl) return null;
 
   // ----------------------------
   // ✅ JSX Output
@@ -318,8 +309,6 @@ const YouTube = ({ attributes, className, preset }) => {
       id={uniqueId}
       className={`ytPlayer ${align} ${className}`}
     >
-      <style>{attributes.CSS}</style>
-
       <div
         className={`ytWrapper ${isFloating ? "floating-player" : ""} ${isHideYoutubeUI ? "hideYoutubeUI" : ""} ${(hasSelectedPreset && preset?.preset?.hideControlsWhenPause !== undefined ? (preset.preset.hideControlsWhenPause == "1" || preset.preset.hideControlsWhenPause === true) : attributes.hideControlsWhenPause)
             ? "hideControlsWhenPause"
@@ -334,7 +323,6 @@ const YouTube = ({ attributes, className, preset }) => {
         <div
           className="plyr__video-embed"
           data-unique-id={uniqueId}
-          id="player"
         >
           <iframe
             src={iframeSrc}

@@ -232,10 +232,6 @@ class YTPlayer{
         return $translation;
     }
 
-    private function get_pro_badge($text = 'PRO') {
-        return ' <span style="background:#00b2ff;color:#fff;padding:0px 5px;border-radius:4px;font-size:10px;font-weight:bold;margin-left:5px;vertical-align:middle;display:inline-block;line-height:1.4;">' . esc_html($text) . '</span>';
-    }
-
     public function pro_feature_html($features, $pricing_url = '') {
         if (empty($pricing_url)) {
             $pricing_url = admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing');
@@ -293,22 +289,10 @@ class YTPlayer{
                     'content' => $this->pro_feature_html(array(
                         'Video Loop & Auto Play'      => 'Automatically loop playback and auto-start video when loaded.',
                         'Default Muted & Seek Time'   => 'Mute audio output by default and customize rewind/fast-forward seek duration.',
-                        'Auto-Hide Controls & Click'  => 'Hide control bar automatically during playback and enable click-to-play.',
+                        'Auto-Hide & Click-to-Play Switches' => 'Turn off the automatic hiding of the control bar or click-to-play.',
                         'Hide YouTube UI'             => 'Hide default YouTube interface elements for a cleaner video presentation.',
-                    ))
-                )
-            )
-        ));
-
-        \CSF::createSection($prefix, array(
-            'title'  => 'Branding' . $this->get_pro_badge(),
-            'icon'   => 'fas fa-paint-brush',
-            'fields' => array(
-                array(
-                    'type'    => 'content',
-                    'content' => $this->pro_feature_html(array(
-                        'Custom Brand Logo Overlay' => 'Display your custom brand logo on top of the video with flexible positioning, width, and border radius.',
-                        'Custom Video Thumbnail'    => 'Replace default YouTube poster images with your own custom uploaded thumbnail banner.',
+                        'Custom Brand Logo Overlay'   => 'Display your brand logo on top of the video with flexible position, width and border radius.',
+                        'Custom Video Thumbnail'      => 'Replace the YouTube poster image with your own thumbnail banner.',
                     ))
                 )
             )
@@ -341,7 +325,7 @@ class YTPlayer{
                     'content' => $this->pro_feature_html(array(
                         'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
                         'Pause State Controls'                    => 'Display custom thumbnail image or hide control bar when video is paused.',
-                        'Custom Player & Button Styling'          => 'Set custom corner radius for the player and adjust play button color, icon size, padding, and border radius.',
+                        'Large Play Button Styling'               => 'Adjust the large play button colour, icon size, padding and border radius.',
                     ))
                 )
             )

@@ -5,7 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use YTP\Helper\Import;
 
 class Ajax{
 
@@ -19,7 +18,6 @@ class Ajax{
     private $model;
 
     public function register(){
-        add_action('wp_ajax_ytp_import_data', [$this, 'ytp_import_data']);
 
         add_action('wp_ajax_ytp_ajax', [$this, 'prepareAjax']);
     }
@@ -39,23 +37,65 @@ class Ajax{
     }
 
     public function prepareAjax(){
-        // wp_send_json_success('success');
-        if(isset($_GET['nonce'])){ // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            $this->params = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            $this->requestType = 'POST';
-        } else {
-            $this->params = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-            $this->requestType = 'GET';
+        // Presets are read with GET and saved or deleted with POST. Only the keys
+        // the preset model uses are read, each one sanitized; the nonce is checked
+        // in proceedRequest().
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+        $request = isset($_GET['nonce']) ? $_GET : $_POST;
+        $this->params = array();
+
+        foreach (array('nonce', 'model', 'method') as $key) {
+            if (isset($request[$key]) && is_scalar($request[$key])) {
+                $this->params[$key] = sanitize_text_field(wp_unslash($request[$key]));
+            }
         }
+        if (isset($request['id']) && is_scalar($request['id']) && absint($request['id']) > 0) {
+            $this->params['id'] = absint($request['id']);
+        }
+        if (isset($request['name']) && is_scalar($request['name'])) {
+            $this->params['name'] = sanitize_text_field(wp_unslash($request['name']));
+        }
+        if (isset($request['preset'])) {
+            $preset = wp_unslash($request['preset']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded and sanitized below.
+            if (is_string($preset)) {
+                $preset = json_decode($preset, true);
+            }
+            if (is_array($preset)) {
+                $this->params['preset'] = self::sanitizePreset($preset);
+            }
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+
         echo wp_kses_post(wp_json_encode($this->proceedRequest()));
         die();
+    }
+
+    /**
+     * Preset values are plain settings (colours, sizes, true/false, control names).
+     */
+    private static function sanitizePreset($preset, $depth = 0){
+        $clean = array();
+        if ($depth > 5) {
+            return $clean;
+        }
+        foreach ($preset as $key => $value) {
+            $key = is_int($key) ? $key : sanitize_text_field((string) $key);
+            if (is_array($value)) {
+                $clean[$key] = self::sanitizePreset($value, $depth + 1);
+            } elseif (is_bool($value) || is_int($value) || is_float($value)) {
+                $clean[$key] = $value;
+            } elseif (is_scalar($value)) {
+                $clean[$key] = sanitize_text_field((string) $value);
+            }
+        }
+        return $clean;
     }
 
     public function proceedRequest(){
         $data = $this->params;
         $nonce = $this->isset($data,'nonce');
 
-        if(!wp_verify_nonce( $nonce, 'wp_ajax' )){
+        if(!wp_verify_nonce( $nonce, 'ytp_ajax_nonce' )){
             return new \WP_Error('invalid', 'invalid nonce');
         }
 
@@ -100,27 +140,5 @@ class Ajax{
         }
 
         return new \WP_Error('invalid', 'Invalid Request');
-    }
-
-    public function invalid(){
-       return new \WP_REST_Response('invalid request', 400);
-    }
-
-    public function savePreset(){
-        global $wpdb;
-        return $this->params['preset'];
-
-    }
-
-    public function ytp_import_data(){
-        check_ajax_referer('ytp-nonce', 'nonce');
-
-        if(!current_user_can('manage_options')){
-            wp_send_json_error(['message' => 'permission denied'], 403);
-        }
-
-        Import::meta();
-        Import::option();
-        wp_send_json_success();
     }
 }

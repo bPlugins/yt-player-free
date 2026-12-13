@@ -17,4 +17,5 @@ export function convertBoolean(value) {
     return value; // Return original value if it's not a boolean string
 }
 
-export const pricingPage = `${location.origin}/wp-admin/edit.php?post_type=ytplayer&page=dashboard#/pricing`;
+// The Pricing tab of the YT Player dashboard; the URL comes from admin_url() in PHP.
+export const pricingPage = () => window.ytpPlayer?.pricingUrl || "https://bplugins.com/products/yt-player/pricing";

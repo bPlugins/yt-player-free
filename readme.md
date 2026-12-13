@@ -5,7 +5,7 @@
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/yt-player/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](./readme.txt)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](./readme.txt)
-[![Stable Version](https://img.shields.io/badge/Version-2.1.9-blue.svg?style=flat-square)](./readme.txt)
+[![Stable Version](https://img.shields.io/badge/Version-2.1.10-blue.svg?style=flat-square)](./readme.txt)
 
 **YT Player** is a modern, lightweight, and fully customizable YouTube video player plugin for WordPress. Powered by HTML5 and the Plyr framework, it lets you embed YouTube videos, video playlists, and timeline galleries seamlessly into posts, pages, widget areas, or custom templates using shortcodes or native Gutenberg blocks—no coding required!
 
@@ -36,12 +36,13 @@ Everything you need to build a high-performance YouTube video playback experienc
 - **Full Player Control Customization**: Selectively show or hide playback controls (Play, Pause, Progress Bar, Volume, Fullscreen, Mute).
 - **Responsive Layout**: Player automatically adjusts to fit desktops, tablets, and mobile screens seamlessly.
 - **Keyboard Navigation & Fullscreen**: Enables native full-screen mode and keyboard shortcut accessibility.
-- **Modern React Admin Dashboard**: Easy-to-use backend dashboard built with React and WP-Utils for fast setup.
+- **Floating Mini Player**: A playing video keeps playing in a small corner window while visitors scroll down the page.
+- **Brand Colour**: Set the colour of the player controls for your site.
+- **Modern React Admin Dashboard**: Easy-to-use backend dashboard built with React for fast setup.
 - **Fast & Lightweight Performance**: High-efficiency loading powered by the Plyr.io library.
 
 ### 👑 Premium Power (Pro)
 The Pro version adds advanced video player customization, custom branding, and interactive layouts:
-- **Floating Mini Player (Sticky Video)**: Keeps videos playing in a customizable floating corner window as visitors scroll down the page.
 - **Custom Brand Overlay Logo**: Add your company logo as an overlay on the video with position, size, radius, and opacity settings.
 - **Custom Video Cover Thumbnails**: Replace default YouTube cover images with custom high-resolution banner thumbnails.
 - **Auto Play & Muted Playback**: Automatically start video playback when the page loads, with automatic muted start options to comply with browser autoplay policies.
@@ -49,7 +50,9 @@ The Pro version adds advanced video player customization, custom branding, and i
 - **Distraction-Free YouTube UI**: Hide native YouTube interface elements, titles, and branding.
 - **Timeline Video Block & Gallery**: Build multi-video timeline showcases with interactive video item navigation.
 - **Custom Seek Time Intervals**: Customize forward and rewind skip durations in seconds.
-- **Unlimited Presets & Direct Support**: Access unlimited saved preset configurations and priority customer support.
+- **Restart, Rewind & Fast Forward**: More buttons for the control bar.
+- **Large Play Button Styling**: Colour, icon size, padding and border radius of the large play button.
+- **Priority Support**: Direct help from the bPlugins team.
 
 ---
 
@@ -62,7 +65,7 @@ Easily insert YouTube video players using the native Gutenberg block editor. Con
 Fully compatible with Chrome, Firefox, Safari, Edge, and optimized for modern iOS (iPhone/iPad) and Android mobile browsers.
 
 ### Sleek Floating Mini Player
-Keep your audience engaged! The Pro floating player seamlessly transitions into a docked corner player when users scroll down long articles.
+Keep your audience engaged! The floating player (free) seamlessly transitions into a docked corner player when users scroll down long articles.
 
 ---
 
@@ -87,6 +90,9 @@ YT Player incorporates the following open-source and third-party libraries:
 - **[React](https://reactjs.org/)** (MIT License): Interactive Gutenberg blocks and admin dashboard UI.
 - **[SweetAlert2](https://github.com/sweetalert2/sweetalert2)** (MIT License): Beautiful modal alerts and confirm dialogs.
 - **[Freemius SDK](https://freemius.com/)**: Plugin licensing and update management framework.
+- **[Codestar Framework Premium 2.3.1](http://codestarframework.com/)** (GPLv2 or later): Settings and player screens.
+- **[bpl-tools 2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)** (GPL-2.0-or-later): Shared dashboard and editor components.
+- **wp-utils** (bPlugins): The parts the block uses are in `src/lib/wp-utils`.
 
 ---
 
@@ -97,19 +103,21 @@ YT Player incorporates the following open-source and third-party libraries:
   - **`/blocks`**: Block definitions (`video`, `timeline`, `Preset`, `parent`).
   - **`/admin-dashboard`**: React application source code for the plugin dashboard.
 - **`/inc`**: PHP core logic, REST controllers, database tables, and model classes.
-- **`/public`**: Enqueued frontend CSS and JS assets (`plyr.js`, `player-style.css`).
+- **`/public`**: Enqueued frontend CSS and JS assets (`plyr.js`, `plyr.css`).
 - **`/build`**: Compiled assets (generated automatically via Webpack build pipeline).
 - **`yt-player.php`**: Primary WordPress plugin entry file.
 - **`youtube-player.php`**: Core block registration and localized script bindings.
 
 ### Development Workflow
-1. **Clone the repository** into your local WordPress `wp-content/plugins/` directory:
+1. **Clone the repository and bpl-tools** into your local WordPress `wp-content/plugins/` directory (bpl-tools sits next to the plugin):
    ```bash
-   git clone https://github.com/bPlugins/yt-player.php.git yt-player
+   git clone https://github.com/bPlugins/yt-player-free.git yt-player
+   git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools
    ```
 2. **Install node dependencies**:
    ```bash
-   npm install
+   cd yt-player
+   npm ci
    ```
 3. **Start watch compiler**:
    ```bash

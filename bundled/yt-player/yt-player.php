@@ -3,7 +3,7 @@
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
  * Plugin URI:  http://bplugins.com
  * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
- * Version: 2.1.9
+ * Version: 2.1.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3 or later
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if (function_exists('ytp_fs')) {
-    ytp_fs()->set_basename(true, __FILE__);
+    ytp_fs()->set_basename(false, __FILE__);
 } else {
     /*Some Set-up*/
     if (!defined('YTP_PLUGIN_DIR')) {
@@ -29,7 +29,7 @@ if (function_exists('ytp_fs')) {
         define('YTP_DIR_PATH', plugin_dir_path(__FILE__));
     }
     if (!defined('YTP_PLUGIN_VERSION')) {
-        define('YTP_PLUGIN_VERSION', (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? time() : '2.1.9');
+        define('YTP_PLUGIN_VERSION', '2.1.10');
     }
     if (!defined('YTP_IMPORT_VER')) {
         define('YTP_IMPORT_VER', '1.0.0');
@@ -85,6 +85,10 @@ if (function_exists('ytp_fs')) {
 
         if (file_exists(dirname(__FILE__) . '/vendor/freemius/wordpress-sdk/start.php') || file_exists(dirname(__FILE__) . '/vendor/freemius/start.php')) {
             ytp_fs();
+            // The opt-in screen uses this local icon, so Freemius does not download one from WordPress.org.
+            ytp_fs()->add_filter('plugin_icon', function () {
+                return dirname(__FILE__) . '/assets/img/freemius-icon.png';
+            });
             // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
             do_action('ytp_fs_loaded');
         }
@@ -105,33 +109,3 @@ add_action('plugins_loaded', function () {
         YTP\Init::register_services();
     }
 });
-
-add_action('init', function () {
-    // import data
-    if (get_option('ytp_import_ver', '0') < YTP_IMPORT_VER) {
-        $players = new WP_Query(array(
-            'post_type' => 'ytplayer',
-            'post_status' => 'any',
-            'posts_per_page' => -1
-        ));
-
-        while ($players->have_posts()) {
-            $players->the_post();
-            $id = get_the_ID();
-            if (!get_post_meta($id, 'isGutenberg', true)) {
-                update_post_meta($id, 'isGutenberg', true);
-            }
-        };
-    }
-});
-
-if (!function_exists('ytp_import_btn')) {
-    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
-    function ytp_import_btn($links) {
-        array_unshift($links, '<a id="ytp_import_btn" href="#">Import</a>');
-        return $links;
-    }
-}
-
-$plugin = plugin_basename(__FILE__);
-add_filter("plugin_action_links_$plugin", 'ytp_import_btn');

@@ -16,14 +16,30 @@ class Utils{
     }
 
     /**
-     * Plain CSS colour (hex, rgb(a), hsl(a) or a keyword); anything else returns the fallback.
+     * Plain CSS colour: hex, rgb(a), hsl(a), a theme colour variable or a colour keyword.
+     * Anything else returns the fallback.
      */
     public static function safeColor($value, $fallback = '#00affa'){
         $value = is_scalar($value) ? trim((string) $value) : '';
-        if (preg_match('/^(#[0-9a-f]{3,8}|(?:rgb|hsl)a?\(\s*[0-9.%,\s\/-]+\)|[a-z]{3,20})$/i', $value)) {
+        if (preg_match('/^(#[0-9a-f]{3,8}|(?:rgb|hsl)a?\(\s*[0-9.%,\s\/-]+\)|var\(\s*--[a-z0-9_-]+\s*\)|[a-z]{3,20})$/i', $value)) {
             return $value;
         }
         return $fallback;
+    }
+
+    /**
+     * The 11-character YouTube video id from a YouTube URL (youtube.com, youtu.be,
+     * youtube-nocookie.com) or from a bare id. Anything else returns ''.
+     */
+    public static function youtubeId($value){
+        $value = is_scalar($value) ? trim(wp_strip_all_tags((string) $value)) : '';
+        if (preg_match('/^[A-Za-z0-9_-]{11}$/', $value)) {
+            return $value;
+        }
+        if (preg_match('/(?:youtube(?:-nocookie)?\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/i', $value, $matches)) {
+            return $matches[1];
+        }
+        return '';
     }
 
     /**

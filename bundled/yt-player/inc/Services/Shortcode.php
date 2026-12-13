@@ -32,18 +32,17 @@ class Shortcode {
         ), $atts );
         $autoplay = $atts['autoplay'];
 
-        wp_enqueue_style('ytp-style');
+        wp_enqueue_style('ytp-plyr-style');
         wp_enqueue_script('ytp-frontend');
         self::addHideYoutubeUiStyle();
 
-        Ob_start(); 
+        ob_start(); 
     
-        $raw_content = trim(wp_strip_all_tags($content));
-        $video_id = '';
-        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/', $raw_content, $matches)) {
-            $video_id = $matches[1];
-        } else if (preg_match('/^[a-zA-Z0-9_-]{11}$/', $raw_content)) {
-            $video_id = $raw_content;
+        // Only a YouTube video id (11 characters) goes into the embed URL.
+        $video_id = Utils::youtubeId($content);
+        if ('' === $video_id) {
+            ob_end_clean();
+            return '';
         }
 
         $selector = uniqid();
@@ -60,9 +59,9 @@ class Shortcode {
         ?>
         <div>
             <div id="player<?php echo esc_attr($selector); ?>" class="ytp-player<?php echo $hideYoutubeUI ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;" data-options="<?php echo esc_attr(wp_json_encode($data_options)); ?>">
-                <div class="plyr__video-embed embed-container" id="player">
+                <div class="plyr__video-embed embed-container">
                     <iframe
-                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($video_id); ?>"
+                        src="<?php echo esc_url('https://www.youtube-nocookie.com/embed/' . $video_id); ?>"
                         allowfullscreen
                         allowtransparency
                         allow="autoplay"
@@ -112,11 +111,15 @@ class Shortcode {
         if (!is_array($option) || empty($option['source'])) {
             return false;
         }
+        $video_id = Utils::youtubeId($option['source']);
+        if ('' === $video_id) {
+            return false;
+        }
         
-        Ob_start(); 
+        ob_start(); 
         $width = Utils::safeWidth(isset($option['width']) ? $option['width'] : []);
        
-        wp_enqueue_style('ytp-style');
+        wp_enqueue_style('ytp-plyr-style');
         wp_enqueue_script('ytp-frontend');
         self::addHideYoutubeUiStyle();
         ?>
@@ -134,9 +137,9 @@ class Shortcode {
                 ];
             ?>
             <div id="player<?php echo esc_attr(absint($id)); ?>" class="ytp-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
-                <div class="plyr__video-embed embed-container" id="player">
+                <div class="plyr__video-embed embed-container">
                     <iframe
-                        src="https://www.youtube-nocookie.com/embed/<?php echo esc_attr($option['source']); ?>"
+                        src="<?php echo esc_url('https://www.youtube-nocookie.com/embed/' . $video_id); ?>"
                         allowfullscreen
                         allowtransparency
                         allow="autoplay"
