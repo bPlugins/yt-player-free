@@ -186,53 +186,15 @@ Please report security bugs found in the source code of the Video Player for You
 == Changelog ==
 
 = 2.1.9 - 14 Dec, 2026 =
-- **Security**: The block accepts only YouTube video links or 11-character video ids. Any other value shows no player, so the player frame always points to youtube-nocookie.com. The [ytp] and [ytplayer] shortcodes check the video id the same way.
-- **Security**: The preset AJAX endpoint reads only the fields it uses and sanitizes each one; preset names are never unserialized.
-- **Security**: Colours, sizes and generated CSS of the block are checked before they are written into the page; the unused block "CSS" attribute is no longer printed.
-- **Security**: The Settings page texts are escaped, and the AJAX save check sanitizes the request action.
-- **Security**: The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin's own settings panels.
-- **Fix**: The Pro lists name only what YT Player Pro adds. Presets and the floating mini player are free features and are listed as free; the "Branding" tab with a PRO badge on the player screen is replaced by a line in the Pro box.
-- **Fix**: The dashboard and the block settings no longer use "unlock" wording, and the free build has no premium-only code paths.
-- **Fix**: Plyr loads once in the block editor, the block files reference only files that exist, and players on the same page no longer share the HTML id "player".
-- **Fix**: On iPhone, videos from the [ytp] and [ytplayer] shortcodes play inside the page instead of switching to fullscreen on their own, so the player's fullscreen button can be used.
-- **Fix**: A new YouTube block starts without a video, so nothing loads from YouTube until you enter a video link; the editor shows where to enter it. Blocks saved by earlier versions keep their video.
-- **Fix**: The one-time update of old players runs on an admin request only, instead of a database query on every page load.
-- **Fix**: The Pricing link in the block works on sites installed in a subfolder.
-- **Removed**: The "Import" link on the Plugins screen (old players are updated automatically), the unused [youtube_player] shortcode, the empty "Additional" block panel, and unused files and code.
-- **Security**: The block style generator also skips values that contain ";", url(), expression() or @import, and property names that are not plain CSS names.
-- **Tweak**: The PHP namespace, constants, script and style handles, AJAX action, Freemius hook and JavaScript data use the "YTPlayer" / "yt-player" prefix instead of "ytp". Stored names (settings, player data, shortcodes) are unchanged, and the old AJAX action and hook still work.
-- **Fix**: The block's front-end styles apply only inside its own player, so other Plyr players on the page keep their poster image. The editor styles no longer change WordPress's own editor layout outside YT Player blocks.
-- **Fix**: On a player's block editor screen only the plugin's own options box is hidden; other plugins' boxes stay. The "Save" button text can be translated, and two copies of the same [ytplayer] on one page get different HTML ids.
-- **Tweak**: The three Pro demos on the dashboard are marked "(Pro)", and the readme lists [ytp autoplay] as a free feature.
-- **Update**: React Router 7.18.7 and Immer 11.2.14.
-- **Removed**: An unused PHP file, unused methods and unused admin styles.
-- **Tweak**: Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix. The asset version is always the plugin version.
-- **Tweak**: Freemius uses an icon shipped with the plugin, so it never downloads one.
-- **Update**: The readme lists every bundled library with its version, names noembed.com and the Freemius checkout, and explains how to build the plugin from its repository.
-- **Security**: The [ytplayer] shortcode now shows only published YT Player posts (not any post or page), skips password-protected ones and renders only YT Player blocks. Editors can still preview drafts.
-- **Security**: Added permission checks to the Codestar options framework (saving settings and player options). The Settings page also refuses saves from users who cannot manage options when another plugin loads its own copy of the framework.
-- **Security**: Width and colour values are checked before they are written into CSS.
-- **Privacy**: YouTube is embedded in privacy-enhanced mode (youtube-nocookie.com). The readme now lists every service the player contacts (YouTube, img.youtube.com, noembed.com).
-- **Privacy**: The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin, so the dashboard makes no request to api.bplugins.com. Dashboard images are local files.
-- **Removed**: The Black Friday sale page, the admin promo notice and its AJAX action, and the code that deactivated the Pro plugin when this one was activated.
-- **Fix**: Player scripts and styles load only on pages with a player. The plugin no longer hides other plugins' admin notices.
-- **Fix**: Text domain is "yt-player" for every string, including the Codestar framework and shared library strings. Admin menu position moved to 81, and the player post type no longer locks the editor to the YT Player block.
-- **Tweak**: Added the missing direct-access guards, the license URI, and Tested up to 7.2.
-- **Fix**: The [ytplayer] shortcode, the block and the frontend show the player controls saved in the player settings. The premium license check that removed the Restart, Rewind and Fast Forward controls is gone, and the Pro-only settings were removed from the free block editor.
-- **Security**: Updated SweetAlert2 to 11.26.26. Older versions could play a remote audio file on some sites.
-- **Update**: Updated Plyr to 3.8.5 and removed the old and unused copies (Plyr 3.6.2 and 3.7.8, hls.js and dash.js).
-- **Update**: Updated Codestar Framework to 2.3.1. Font Awesome for the settings screen is now part of the plugin instead of loading from a CDN.
-- **Fix**: The player icons load from the plugin instead of a CDN, and the block code no longer contains remote script and image addresses.
-- **Tweak**: Player width, the Hide YouTube UI style, the brand colour and the editor screen style are added with wp_add_inline_style() or an inline style attribute instead of printed <style> tags. Shortcode code no longer uses extract(), and an unused block class was removed.
-- **Tweak**: The copy buttons on the players list and the Settings page work from the admin script instead of inline onclick attributes.
-- **Fix**: The brand colour now shows on shortcode players even when another plugin sets its own colour for every Plyr player on the page.
-- **Fix**: The plugin dashboard no longer loads Google Fonts.
-- **Security**: The Video block keeps only safe characters in its HTML id.
-- **Security**: The preset AJAX endpoint accepts only its own actions (create, delete and list presets).
-- **Fix**: The plugin dashboard caused a fatal error on PHP 7.1 to 7.4 (str_contains).
-- **Update**: The readme lists the external services the plugin uses, and the plugin header states the required PHP and WordPress versions.
-- **Removed**: The Freemius "Upgrade" submenu, which opened Freemius's hosted pricing page with remote scripts. The dashboard's own Pricing tab is unchanged.
-- **Tweak**: The Welcome page and the Pro notes on the settings screens now say "What YT Player Pro adds" and "Available in YT Player Pro".
+- **Security**: The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field.
+- **Security**: The [ytplayer] shortcode shows only published YT Player posts, the settings framework checks permissions, and SweetAlert2 is updated to 11.26.26.
+- **Privacy**: YouTube uses privacy-enhanced mode (youtube-nocookie.com). The dashboard loads nothing from bPlugins or Google Fonts, and player icons load from the plugin.
+- **Fix**: The player shows the controls saved in its settings. The free plugin has no premium checks or locked settings.
+- **Fix**: Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.
+- **Fix**: Player files load only on pages with a player, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.
+- **Update**: Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.
+- **Tweak**: Code names use the "YTPlayer" / "yt-player" prefix; stored settings and shortcodes are unchanged. Pro notes say "Available in YT Player Pro".
+- **Removed**: The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.
 
 = 2.1.8 - 2 Dec, 2026 =
 - **Tweak**: Black Friday sale page and promotion banner (removed in 2.1.9).
