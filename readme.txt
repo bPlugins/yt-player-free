@@ -191,7 +191,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Privacy**: YouTube uses privacy-enhanced mode (youtube-nocookie.com). The dashboard loads nothing from bPlugins or Google Fonts, and player icons load from the plugin.
 - **Fix**: The player shows the controls saved in its settings. The free plugin has no premium checks or locked settings.
 - **Fix**: Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.
-- **Fix**: Player files load only on pages with a player, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.
+- **Fix**: Player files load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.
 - **Update**: Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.
 - **Tweak**: Code names use the "YTPlayer" / "yt-player" prefix; stored settings and shortcodes are unchanged. Pro notes say "Available in YT Player Pro".
 - **Removed**: The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.

@@ -43,6 +43,34 @@ export function parseYouTubeSource(input) {
   return id && VIDEO_ID.test(id) ? embed(id) : none;
 }
 
+// Calls cb once the YouTube IFrame API is fully loaded, loading it if no other script has. Any Plyr copy
+// on the page (from this or another plugin) may own window.onYouTubeIframeAPIReady, so this checks
+// window.YT instead of chaining that callback. Returns a function that stops waiting.
+const whenYouTubeApiReady = (cb) => {
+  const isReady = () => window.YT && window.YT.loaded === 1 && typeof window.YT.Player === "function";
+  if (isReady()) {
+    cb();
+    return () => { };
+  }
+  if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    document.head.appendChild(tag);
+  }
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries += 1;
+    if (isReady()) {
+      clearInterval(timer);
+      cb();
+    } else if (tries > 300) {
+      clearInterval(timer);
+    }
+  }, 100);
+  return () => clearInterval(timer);
+};
+
 const YouTube = ({ attributes, className, preset }) => {
   const {
     align = "",
@@ -142,37 +170,51 @@ const YouTube = ({ attributes, className, preset }) => {
       youtube: { noCookie: true },
     };
 
-    const player = new Plyr(embedEl, options);
-    playerRef.current = player;
+    // The player is created only once the YouTube API is ready. If this effect is cleaned up first
+    // (the block re-renders while its preset loads, or is removed), no player is created, so the
+    // YouTube API never calls back into a player whose element is gone.
+    let cancelled = false;
+    let player = null;
 
-    window.allYTPlyrInstances = window.allYTPlyrInstances || [];
-    window.allYTPlyrInstances.push(player);
+    const start = () => {
+      if (cancelled || !embedEl.isConnected) return;
+      player = new Plyr(embedEl, options);
+      playerRef.current = player;
 
-    player.on("play", () => {
-      window.allYTPlyrInstances.forEach((p) => {
-        if (p !== player && p.playing) {
-          try {
-            p.pause();
-          } catch (e) {
-            // ignore
+      window.allYTPlyrInstances = window.allYTPlyrInstances || [];
+      window.allYTPlyrInstances.push(player);
+
+      player.on("play", () => {
+        window.allYTPlyrInstances.forEach((p) => {
+          if (p !== player && p.playing) {
+            try {
+              p.pause();
+            } catch (e) {
+              // ignore
+            }
           }
-        }
+        });
       });
-    });
 
-    player.on("ready", () => {
-      player.currentTime = attributes.startTime || 0;
-      const speed = rawOptions?.speed?.selected || 1;
-      player.speed = speed;
-    });
+      player.on("ready", () => {
+        player.currentTime = attributes.startTime || 0;
+        const speed = rawOptions?.speed?.selected || 1;
+        player.speed = speed;
+      });
+    };
+
+    const stopWaiting = whenYouTubeApiReady(start);
 
     return () => {
+      cancelled = true;
+      stopWaiting();
+      if (!player) return;
       try {
         player.destroy();
       } catch (e) {
         /* ignore */
       }
-      window.allYTPlyrInstances = window.allYTPlyrInstances.filter(
+      window.allYTPlyrInstances = (window.allYTPlyrInstances || []).filter(
         (p) => p !== player,
       );
       if (playerRef.current === player) {
