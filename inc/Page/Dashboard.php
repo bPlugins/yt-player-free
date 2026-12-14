@@ -1,5 +1,5 @@
 <?php
-namespace YTP\Page; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Page; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -14,9 +14,9 @@ class Dashboard{
   function dashboardEnqueueScripts( $hook ) {
   
     if( false !== strpos( (string) $hook, 'ytplayer' ) ){
-      wp_enqueue_style( 'yt-player-dashboard-style', YTP_PLUGIN_DIR . 'build/dashboard.css', [], YTP_PLUGIN_VERSION );
+      wp_enqueue_style( 'yt-player-dashboard-style', YTPLAYER_PLUGIN_DIR . 'build/dashboard.css', [], YTPLAYER_PLUGIN_VERSION );
 
-      wp_enqueue_script( 'yt-player-dashboard-script', YTP_PLUGIN_DIR . 'build/dashboard.js', [ 'react', 'react-dom',  'wp-components', 'wp-i18n', 'wp-api', 'wp-util' ,'lodash', 'wp-media-utils' ,'wp-data','wp-core-data','wp-api-request' ], YTP_PLUGIN_VERSION, true );
+      wp_enqueue_script( 'yt-player-dashboard-script', YTPLAYER_PLUGIN_DIR . 'build/dashboard.js', [ 'react', 'react-dom',  'wp-components', 'wp-i18n', 'wp-api', 'wp-util' ,'lodash', 'wp-media-utils' ,'wp-data','wp-core-data','wp-api-request' ], YTPLAYER_PLUGIN_VERSION, true );
     }
   }
 
@@ -29,7 +29,7 @@ class Dashboard{
       ?>
           <div id="ytPlayerDashboard"
                 data-info="<?php echo esc_attr(wp_json_encode([
-                'version'=>YTP_PLUGIN_VERSION,
+                'version'=>YTPLAYER_PLUGIN_VERSION,
                 'adminUrl'             => admin_url(),
               ]))?>"></div>
       <?php }

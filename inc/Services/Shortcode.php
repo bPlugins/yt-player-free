@@ -1,11 +1,11 @@
 <?php
-namespace YTP\Services; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Services; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use YTP\Helper\Utils;
+use YTPlayer\Helper\Utils;
 
 
 class Shortcode {
@@ -32,8 +32,8 @@ class Shortcode {
         ), $atts );
         $autoplay = $atts['autoplay'];
 
-        wp_enqueue_style('ytp-plyr-style');
-        wp_enqueue_script('ytp-frontend');
+        wp_enqueue_style('yt-player-plyr-style');
+        wp_enqueue_script('yt-player-frontend');
         self::addHideYoutubeUiStyle();
 
         ob_start(); 
@@ -116,11 +116,16 @@ class Shortcode {
             return false;
         }
         
+        // The first copy of a player keeps id="player{ID}"; a second copy on the same page gets a suffix, so ids stay unique.
+        static $rendered = array();
+        $rendered[$id] = isset($rendered[$id]) ? $rendered[$id] + 1 : 1;
+        $element_id = 'player' . $id . ($rendered[$id] > 1 ? '-' . $rendered[$id] : '');
+
         ob_start(); 
         $width = Utils::safeWidth(isset($option['width']) ? $option['width'] : []);
        
-        wp_enqueue_style('ytp-plyr-style');
-        wp_enqueue_script('ytp-frontend');
+        wp_enqueue_style('yt-player-plyr-style');
+        wp_enqueue_script('yt-player-frontend');
         self::addHideYoutubeUiStyle();
         ?>
         <div>
@@ -136,7 +141,7 @@ class Shortcode {
                     'loop' => ['active' => isset($option['loop']) ? (bool) $option['loop'] : false]
                 ];
             ?>
-            <div id="player<?php echo esc_attr(absint($id)); ?>" class="ytp-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytp-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
                 <div class="plyr__video-embed embed-container">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"

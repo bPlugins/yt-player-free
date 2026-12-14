@@ -32,10 +32,10 @@ const Settings = ({ setAttributes, attributes }) => {
 
   const [copied, setCopied] = useState(false);
 
-  const { saveData: deletePreset, isLoading: isDeleting } = useWPAjaxMutation(ytpPlayer?.ajaxURL, {
-    nonce: ytpPlayer?.nonce,
+  const { saveData: deletePreset, isLoading: isDeleting } = useWPAjaxMutation(ytplayerData?.ajaxURL, {
+    nonce: ytplayerData?.nonce,
     method: "deletePreset",
-    action: "ytp_ajax",
+    action: "ytplayer_ajax",
     model: "Presets",
   });
 

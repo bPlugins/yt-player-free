@@ -47,7 +47,7 @@ const Styles = ({ attributes, preset }) => {
     || attributes?.presetData?.preset?.plyrStyle?.["plyr__control--overlaid"]?.background
     || attributes?.presetData?.plyrStyle?.["plyr__control--overlaid"]?.background);
 
-  const brandColor = safeColor(attributes?.brandColor || (typeof ytpPlayer !== "undefined" && ytpPlayer?.brandColor));
+  const brandColor = safeColor(attributes?.brandColor || (typeof ytplayerData !== "undefined" && ytplayerData?.brandColor));
 
   const overlayBgOverride = overlayBg ? `
         #${uniqueId} .plyr .plyr__control--overlaid,

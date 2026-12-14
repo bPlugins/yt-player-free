@@ -28,6 +28,41 @@ class StripRemoteFontImports {
   }
 }
 
+// The bpl-tools editor styles bundled into the blocks use generic names (spacing helpers such as .mt10 and .gap5)
+// and a few rules for WordPress's own editor. In this plugin's copy they are limited to the block settings
+// sidebar, popovers and dialogs, and the editor rules to YT Player blocks. bpl-tools itself is not changed.
+const YT_PLAYER_BLOCK_TYPES = '[data-type^="yt-player/"]';
+const EDITOR_PANELS = ".block-editor-block-inspector,.components-popover,.components-modal__frame,.bPlPanelBody,.bPlDropdownPopover";
+const scopeSharedSelector = (selector) => {
+  const s = selector.trim();
+  if (/^\.(gap|m[tblr])\d+$/.test(s) || s === ".components-button.has-icon .dashicon") {
+    return `:where(${EDITOR_PANELS}) ${s}`;
+  }
+  if (s === ".edit-post-visual-editor .editor-styles-wrapper") {
+    return `${s}:has(${YT_PLAYER_BLOCK_TYPES})`;
+  }
+  if (s === ".block-editor-block-list__block[data-align=full]" || s === ".wp-block[data-align=full]") {
+    return `${s}:is(${YT_PLAYER_BLOCK_TYPES})`;
+  }
+  return selector;
+};
+class ScopeSharedEditorCss {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap("ScopeSharedEditorCss", (compilation) => {
+      const { Compilation, sources } = compiler.webpack;
+      compilation.hooks.processAssets.tap({ name: "ScopeSharedEditorCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
+        Object.keys(assets).filter((name) => /^blocks[\\/].+\.css$/.test(name)).forEach((name) => {
+          const css = assets[name].source().toString();
+          const scoped = css.replace(/(^|[{};])([^{};@]+)\{/g, (match, before, selectors) => before + selectors.split(",").map(scopeSharedSelector).join(",") + "{");
+          if (scoped !== css) {
+            compilation.updateAsset(name, new sources.RawSource(scoped));
+          }
+        });
+      });
+    });
+  }
+}
+
 // Plain texts instead of "unlock" wording in this plugin's copy of bpl-tools (see bin/free-text-loader.js).
 const freeTextRule = {
   test: /\.js$/,
@@ -51,7 +86,8 @@ module.exports = {
   plugins: [
     ...plugins,
     new ESLintPlugin(),
-    new StripRemoteFontImports()
+    new StripRemoteFontImports(),
+    new ScopeSharedEditorCss()
   ],
   optimization: {}
 };

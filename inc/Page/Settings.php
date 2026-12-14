@@ -1,6 +1,6 @@
 <?php 
 
-namespace YTP\Page; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Page; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -12,40 +12,9 @@ class Settings {
     
     public function register(){
         add_action('init', [ $this, 'action_init' ],0 );
-        add_action('admin_head', [ $this, 'admin_head_css' ]);
     }
 
-    public function admin_head_css() {
-    }
 
-    public function pro_feature_html($features, $pricing_url = '') {
-        if (empty($pricing_url)) {
-            $pricing_url = admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing');
-        }
-        $html = '
-        <div class="ytp-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <h4 class="ytp-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
-                <span>🚀</span> ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
-            </h4>
-            <ul class="ytp-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
-        foreach ($features as $title => $desc) {
-            $html .= '
-                <li style="font-size: 14px; line-height: 1.5; color: #4a5568; display: flex; align-items: baseline; gap: 10px;">
-                    <span style="color: #00b2ff; font-weight: bold; font-size: 12px;">✔</span>
-                    <div>
-                        <strong style="color: #2d3748;">' . esc_html($title) . ':</strong> 
-                        <span style="color: #718096; font-size: 13px;">' . esc_html($desc) . '</span>
-                    </div>
-                </li>';
-        }
-        $html .= '
-            </ul>
-            <div style="display: flex; align-items: center; gap: 15px; border-top: 1px solid #edf2f7; padding-top: 20px;">
-                <a href="' . esc_url($pricing_url) . '" style="background: #00b2ff; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">' . esc_html__('See Pro plans', 'yt-player') . '</a>
-            </div>
-        </div>';
-        return $html;
-    }
 
     // Only users who can manage options may save these settings, whichever copy of
     // the Codestar framework another plugin loads first.
@@ -139,7 +108,7 @@ class Settings {
                 ),
                 array(
                     'type'    => 'content',
-                    'content' => $this->pro_feature_html(array(
+                    'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
                         'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
                         'Custom Seek Time'    => 'Set custom seek duration in seconds when rewinding or fast forwarding.',
                         'Auto-Hide Switch'    => 'Turn off the automatic hiding of the control bar.',

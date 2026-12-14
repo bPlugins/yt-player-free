@@ -11,7 +11,7 @@ const Preview = ({ uniqueId, preset }) => {
   useEffect(() => {
     if (domRef.current) {
       const targetDoc = domRef.current.ownerDocument || document;
-      const plyrIcons = window.ytpPlayer?.plyrIcons || window.Plyr?.defaults?.iconUrl;
+      const plyrIcons = window.ytplayerData?.plyrIcons || window.Plyr?.defaults?.iconUrl;
       if (plyrIcons && !targetDoc.querySelector("#plyr-sprite-container")) {
         fetch(plyrIcons)
           .then((res) => res.text())

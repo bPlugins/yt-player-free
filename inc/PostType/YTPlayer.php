@@ -1,5 +1,5 @@
 <?php
-namespace YTP\PostType; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\PostType; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -23,9 +23,9 @@ class YTPlayer{
             add_filter('post_updated_messages', [$this, 'updated_messages']);
 
             add_action('admin_enqueue_scripts', [$this, 'hide_publish_actions']);
-            add_filter( 'gettext', [$this, 'pdfp_change_publish_button'], 10, 2 );
+            add_filter( 'gettext', [$this, 'change_publish_button'], 10, 3 );
 
-            add_filter( 'admin_footer_text',[$this, 'ytp_admin_footer']);
+            add_filter( 'admin_footer_text',[$this, 'admin_footer_text']);
 
             
             add_filter( 'filter_block_editor_meta_boxes', [$this, 'remove_metabox'] );
@@ -41,10 +41,10 @@ class YTPlayer{
         global $typenow;
         if ($typenow === 'ytplayer') { 
             wp_enqueue_script(
-                'ytp-admin-copy',
-                YTP_PLUGIN_DIR . 'build/post.js',
+                'yt-player-admin-copy',
+                YTPLAYER_PLUGIN_DIR . 'build/post.js',
                 ['jquery'],
-                '1.0',
+                YTPLAYER_PLUGIN_VERSION,
                 true
             );
         }
@@ -71,7 +71,7 @@ class YTPlayer{
     }
 
 
-    function ytp_admin_footer( $text ) {
+    function admin_footer_text( $text ) {
         if ( 'ytplayer' == get_post_type() ) {
             $url = 'https://wordpress.org/support/plugin/yt-player/reviews/#new-post';
             /* translators: 1: Review URL */
@@ -106,7 +106,7 @@ class YTPlayer{
                 'publicly_queryable' => true,
                 'exclude_from_search' => true,
                 'menu_position' => 81,
-                'menu_icon' => set_url_scheme( YTP_PLUGIN_DIR . 'assets/img/icon.png' ),
+                'menu_icon' => set_url_scheme( YTPLAYER_PLUGIN_DIR . 'assets/img/icon.png' ),
                 'has_archive' => false,
                 'hierarchical' => false,
                 'capability_type' => 'page',
@@ -198,24 +198,39 @@ class YTPlayer{
         if (!$screen || $this->post_type !== $screen->post_type) {
             return;
         }
-        wp_register_style('ytp-edit-screen', false, [], YTP_PLUGIN_VERSION);
-        wp_enqueue_style('ytp-edit-screen');
-        wp_add_inline_style('ytp-edit-screen', '#misc-publishing-actions,#minor-publishing-actions{display:none;}.csf-field-button_set .csf-fieldset > div,.csf-field-button_set ul{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}.csf-field-button_set label{margin:0 !important;border-radius:4px !important;}');
+        wp_register_style('yt-player-edit-screen', false, [], YTPLAYER_PLUGIN_VERSION);
+        wp_enqueue_style('yt-player-edit-screen');
+        wp_add_inline_style('yt-player-edit-screen', '#misc-publishing-actions,#minor-publishing-actions{display:none;}.csf-field-button_set .csf-fieldset > div,.csf-field-button_set ul{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}.csf-field-button_set label{margin:0 !important;border-radius:4px !important;}');
     }
 
+    // In the block editor a player is edited with the block, so only this plugin's own
+    // "YouTube Player Options" box (_ytp) is taken out; other plugins' boxes stay.
     function remove_metabox($metaboxs) {
-        global $post;
-        $screen = get_current_screen();
-
-        if($screen->post_type === $this->post_type){
-            return false;
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || $screen->post_type !== $this->post_type || !is_array($metaboxs)) {
+            return $metaboxs;
+        }
+        foreach ($metaboxs as $screen_id => $contexts) {
+            if (!is_array($contexts)) {
+                continue;
+            }
+            foreach ($contexts as $context => $priorities) {
+                if (!is_array($priorities)) {
+                    continue;
+                }
+                foreach ($priorities as $priority => $boxes) {
+                    if (is_array($boxes) && isset($boxes['_ytp'])) {
+                        unset($metaboxs[$screen_id][$context][$priority]['_ytp']);
+                    }
+                }
+            }
         }
         return $metaboxs;
     }
 
     public function forceGutenberg($use, $post) {
         if ($this->post_type === $post->post_type) {
-            $gutenberg = (bool) \YTP\Helper\Utils::getOptionDeep('ytp_option', 'gutenbergEnabled', false);
+            $gutenberg = (bool) \YTPlayer\Helper\Utils::getOptionDeep('ytp_option', 'gutenbergEnabled', false);
             if (!$gutenberg) {
                 remove_post_type_support($this->post_type, 'editor');
                 return false;
@@ -225,41 +240,14 @@ class YTPlayer{
         return $use;
     }
 
-    function pdfp_change_publish_button( $translation, $text ) {
-        if ( $this->post_type == get_post_type())
-        if ( $text == 'Publish' )
-            return 'Save';
-        return $translation;
+    // On a player's edit screen the "Publish" button says "Save" (translatable).
+    function change_publish_button( $translation, $text, $domain = 'default' ) {
+        if ( 'Publish' !== $text || 'default' !== $domain || $this->post_type !== get_post_type() ) {
+            return $translation;
+        }
+        return __( 'Save', 'yt-player' );
     }
 
-    public function pro_feature_html($features, $pricing_url = '') {
-        if (empty($pricing_url)) {
-            $pricing_url = admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing');
-        }
-        $html = '
-        <div class="ytp-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <h4 class="ytp-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
-                <span>🚀</span> ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
-            </h4>
-            <ul class="ytp-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
-        foreach ($features as $title => $desc) {
-            $html .= '
-                <li style="font-size: 14px; line-height: 1.5; color: #4a5568; display: flex; align-items: baseline; gap: 10px;">
-                    <span style="color: #00b2ff; font-weight: bold; font-size: 12px;">✔</span>
-                    <div>
-                        <strong style="color: #2d3748;">' . esc_html($title) . ':</strong> 
-                        <span style="color: #718096; font-size: 13px;">' . esc_html($desc) . '</span>
-                    </div>
-                </li>';
-        }
-        $html .= '
-            </ul>
-            <div style="display: flex; align-items: center; gap: 15px; border-top: 1px solid #edf2f7; padding-top: 20px;">
-                <a href="' . esc_url($pricing_url) . '" style="background: #00b2ff; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">' . esc_html__('See Pro plans', 'yt-player') . '</a>
-            </div>
-        </div>';
-        return $html;
-    }
 
     public function configure($prefix){
 
@@ -286,7 +274,7 @@ class YTPlayer{
                 ),
                 array(
                     'type'    => 'content',
-                    'content' => $this->pro_feature_html(array(
+                    'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
                         'Video Loop & Auto Play'      => 'Automatically loop playback and auto-start video when loaded.',
                         'Default Muted & Seek Time'   => 'Mute audio output by default and customize rewind/fast-forward seek duration.',
                         'Auto-Hide & Click-to-Play Switches' => 'Turn off the automatic hiding of the control bar or click-to-play.',
@@ -322,7 +310,7 @@ class YTPlayer{
                 ),
                 array(
                     'type'    => 'content',
-                    'content' => $this->pro_feature_html(array(
+                    'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
                         'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
                         'Pause State Controls'                    => 'Display custom thumbnail image or hide control bar when video is paused.',
                         'Large Play Button Styling'               => 'Adjust the large play button colour, icon size, padding and border radius.',

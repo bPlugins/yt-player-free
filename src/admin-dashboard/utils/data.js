@@ -55,6 +55,11 @@ export const dashboardInfo = (info) => {
           "<strong>Fix:</strong> The one-time update of old players runs on an admin request only, not on every page load.",
           "<strong>Fix:</strong> The Pricing link in the block works on sites installed in a subfolder.",
           "<strong>Removed:</strong> The Import link on the Plugins screen, the unused [youtube_player] shortcode, the empty Additional block panel and unused files.",
+          "<strong>Security:</strong> The block style generator also skips values with \";\", url(), expression() or @import, and property names that are not plain CSS names.",
+          "<strong>Tweak:</strong> The PHP namespace, constants, handles, AJAX action, hook and JavaScript data use the YTPlayer / yt-player prefix. Stored settings, player data and shortcodes are unchanged.",
+          "<strong>Fix:</strong> The block's styles apply only inside its own player, so other Plyr players keep their poster; the editor styles no longer change WordPress's editor layout outside YT Player blocks.",
+          "<strong>Fix:</strong> Only the plugin's own options box is hidden in the player's block editor, the Save button text can be translated, and two copies of one [ytplayer] get different ids.",
+          "<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14. The three Pro demos are marked (Pro).",
           "<strong>Tweak:</strong> Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix; Freemius uses an icon shipped with the plugin.",
           "<strong>Security:</strong> The [ytplayer] shortcode shows only published YT Player posts and renders only YT Player blocks; permission checks were added to the Codestar options framework; width and colour values are checked before use in CSS.",
           "<strong>Privacy:</strong> YouTube is embedded in privacy-enhanced mode. Pricing and feature-compare screens are bundled, so the dashboard makes no request to api.bplugins.com.",
@@ -146,7 +151,7 @@ export const dashboardInfo = (info) => {
     proFeatures: [
       "Display your custom logo as an overlay on the video with adjustable position, size, and transparency.",
       "Replace the default YouTube preview with your own thumbnail image to better match your content.",
-      "Automatically start video playback when the page loads, with the option to begin muted.",
+      "Auto play and muted-start settings in the block and on the player screen.",
       "Add Restart, Rewind and Fast Forward controls and set your own seek time.",
       "Style the large play button: colour, icon size, padding and border radius.",
       "Hide the default YouTube interface and branding for a cleaner, distraction-free video experience.",
@@ -298,7 +303,7 @@ export const demoInfo = {
       type: "iframe",
     },
     {
-      title: "Custom Logo and Thumbnail",
+      title: "Custom Logo and Thumbnail (Pro)",
       url: "https://bblockswp.com/demo/custom-logo-and-thumbnail/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -318,7 +323,7 @@ export const demoInfo = {
       type: "iframe",
     },
     {
-      title: "Youtube UI Open",
+      title: "Hide YouTube UI (Pro)",
       url: "https://bblockswp.com/demo/youtube-ui-open-hide/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -328,7 +333,7 @@ export const demoInfo = {
       type: "iframe",
     },
     {
-      title: "Timeline Video Preview",
+      title: "Timeline Video Preview (Pro)",
       url: "https://bblockswp.com/demo/timeline-video-player-preview/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">

@@ -1,11 +1,11 @@
 <?php
-namespace YTP\Database; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Database; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use YTP\Database\Table;
+use YTPlayer\Database\Table;
 
 class Init{
    
@@ -24,15 +24,6 @@ class Init{
         }
     }
 
-    public static function drop(){
-        foreach(self::get_tables() as $class){
-            $table = self::instantiate($class);
-            if(method_exists($table, 'uninstall')){
-                $table->uninstall();
-            }
-        }
-        return true;
-    }
 
 
     private static function instantiate($class){

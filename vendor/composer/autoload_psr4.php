@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'YTP\\' => array($baseDir . '/inc'),
+    'YTPlayer\\' => array($baseDir . '/inc'),
 );

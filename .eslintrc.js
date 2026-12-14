@@ -24,7 +24,7 @@ module.exports = {
     argument: "readonly",
     debugger: "readonly",
     h5vpData: "readonly",
-    ytpPlayer: "readonly",
+    ytplayerData: "readonly",
     ReactDom: "readonly",
   },
   parserOptions: {

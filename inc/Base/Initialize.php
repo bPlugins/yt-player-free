@@ -1,13 +1,13 @@
 <?php
 
-namespace YTP\Base; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Base; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use YTP\Helper\Utils;
-use YTP\Helper\Import;
+use YTPlayer\Helper\Utils;
+use YTPlayer\Helper\Import;
 
 class Initialize
 {
@@ -30,7 +30,7 @@ class Initialize
             }
         } else {
             $has_player = false;
-            foreach (array('ytp-frontend', 'ytp-plyr', 'yt-player-video-view-script') as $handle) {
+            foreach (array('yt-player-frontend', 'yt-player-plyr', 'yt-player-video-view-script') as $handle) {
                 if (wp_script_is($handle, 'enqueued') || wp_script_is($handle, 'done')) {
                     $has_player = true;
                     break;
@@ -55,6 +55,7 @@ class Initialize
             Import::meta();
 
             // Mark every player as made with the block editor, as earlier versions did on init.
+            // "isGutenberg" is a stored meta key that YT Player Pro reads, so its name stays as it is.
             $player_ids = get_posts(array(
                 'post_type' => 'ytplayer',
                 'post_status' => 'any',

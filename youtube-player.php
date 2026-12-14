@@ -17,9 +17,9 @@ class YTPlayer_Free_Blocks
 
     public function registerPlyr()
     {
-        wp_register_script('ytp-plyr', YTP_PLUGIN_DIR . 'public/js/plyr.js', [], YTP_PLUGIN_VERSION, true);
-        wp_add_inline_script('ytp-plyr', \YTP\Helper\Utils::plyrDefaultsScript());
-        wp_register_style('ytp-plyr-style', YTP_PLUGIN_DIR . 'public/css/plyr.css', [], YTP_PLUGIN_VERSION);
+        wp_register_script('yt-player-plyr', YTPLAYER_PLUGIN_DIR . 'public/js/plyr.js', [], YTPLAYER_PLUGIN_VERSION, true);
+        wp_add_inline_script('yt-player-plyr', \YTPlayer\Helper\Utils::plyrDefaultsScript());
+        wp_register_style('yt-player-plyr-style', YTPLAYER_PLUGIN_DIR . 'public/css/plyr.css', [], YTPLAYER_PLUGIN_VERSION);
     }
 
     public function onInit()
@@ -28,22 +28,22 @@ class YTPlayer_Free_Blocks
         register_block_type(__DIR__ . '/build/blocks/parent');
 
         $player_data = [
-            'plyrIcons' => YTP_PLUGIN_DIR . 'public/images/plyr.svg',
-            'brandColor' => \YTP\Helper\Utils::safeColor(\YTP\Helper\Utils::getOptionDeep('ytp_option', 'brandColor', '#00AFFA')),
+            'plyrIcons' => YTPLAYER_PLUGIN_DIR . 'public/images/plyr.svg',
+            'brandColor' => \YTPlayer\Helper\Utils::safeColor(\YTPlayer\Helper\Utils::getOptionDeep('ytp_option', 'brandColor', '#00AFFA')),
         ];
 
         // The editor also needs the preset AJAX details and the Pricing link.
         $editor_data = array_merge($player_data, [
             'ajaxURL' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('ytp_ajax_nonce'),
+            'nonce' => wp_create_nonce('ytplayer_ajax_nonce'),
             'pricingUrl' => admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing'),
         ]);
 
-        wp_localize_script('yt-player-video-editor-script', 'ytpPlayer', $editor_data);
-        wp_localize_script('yt-player-parent-editor-script', 'ytpPlayer', $editor_data);
+        wp_localize_script('yt-player-video-editor-script', 'ytplayerData', $editor_data);
+        wp_localize_script('yt-player-parent-editor-script', 'ytplayerData', $editor_data);
 
         // The front-end view script reads only the icon sprite and the brand colour.
-        wp_localize_script('yt-player-video-view-script', 'ytpPlayer', $player_data);
+        wp_localize_script('yt-player-video-view-script', 'ytplayerData', $player_data);
     }
 }
 new YTPlayer_Free_Blocks();

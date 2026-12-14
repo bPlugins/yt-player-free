@@ -64,102 +64,104 @@
   }
 }
 
-.hideYoutubeUI {
-  // The oversized/shifted iframe below only hides YouTube's UI (title bar,
-  // Share button, etc.) if its overflow is clipped - without this the iframe
-  // just renders past the wrapper's edges and that UI stays visible.
-  overflow: hidden;
+// Everything below applies only inside this plugin's own player (.ytPlayer), so other
+// Plyr players on the page (including the [ytp] shortcode players) are not affected.
+.ytPlayer {
+  .hideYoutubeUI {
+    // The oversized/shifted iframe below only hides YouTube's UI (title bar,
+    // Share button, etc.) if its overflow is clipped - without this the iframe
+    // just renders past the wrapper's edges and that UI stays visible.
+    overflow: hidden;
 
-  .plyr {
-    iframe {
-      height: 200% !important;
-      top: -50% !important;
+    .plyr {
+      iframe {
+        height: 200% !important;
+        top: -50% !important;
+      }
     }
   }
-}
 
-.custom-overlay img {
-  height: auto;
-}
-
-.hideControlsWhenPause .plyr--paused:not(.plyr--loading) .plyr__controls {
-  opacity: 0;
-  transition: opacity 0.5s;
-}
-
-.plyr__poster {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover !important;
-  background-position: center;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  transform: scale(1.02);
-}
-
-.plyr__poster.show {
-  opacity: 1;
-  display: block !important;
-}
-
-.components-base-control.ej5x27r4 {
-  margin-bottom: 0 !important;
-}
-
-.ytPlayer .ytWrapper.floating-player {
-  position: fixed !important;
-  bottom: 20px !important;
-  right: 20px !important;
-  width: 300px !important;
-  max-width: calc(100vw - 40px) !important;
-  height: auto !important;
-  aspect-ratio: 16 / 9 !important;
-  z-index: 9999 !important;
-  background: transparent !important;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
-  overflow: hidden !important;
-}
-
-.floating-player .ytWrapper {
-  width: 100%;
-  height: 100%;
-}
-
-.floating-player {
-  .plyr__time--duration,
-  .custom-overlay,
-  [data-plyr="rewind"],
-  [data-plyr="restart"],
-  [data-plyr="download"],
-  [data-plyr="fast-forward"] {
-    display: none;
+  .custom-overlay img {
+    height: auto;
   }
 
-  .plyr__volume input[type="range"] {
-    width: 50px;
+  // The preset preview puts both classes on the same element.
+  .hideControlsWhenPause .plyr--paused:not(.plyr--loading) .plyr__controls,
+  &.hideControlsWhenPause .plyr--paused:not(.plyr--loading) .plyr__controls {
+    opacity: 0;
+    transition: opacity 0.5s;
   }
-}
 
-.close-mini-player {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  color: rgb(12, 9, 9);
-  background: white;
-  border: none;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  cursor: pointer;
-  border-radius: 50%;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-  z-index: 1000;
+  .plyr__poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover !important;
+    background-position: center;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    transform: scale(1.02);
+  }
+
+  .plyr__poster.show {
+    opacity: 1;
+    display: block !important;
+  }
+
+  .ytWrapper.floating-player {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    width: 300px !important;
+    max-width: calc(100vw - 40px) !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    z-index: 9999 !important;
+    background: transparent !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+    overflow: hidden !important;
+  }
+
+  .floating-player .ytWrapper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .floating-player {
+    .plyr__time--duration,
+    .custom-overlay,
+    [data-plyr="rewind"],
+    [data-plyr="restart"],
+    [data-plyr="download"],
+    [data-plyr="fast-forward"] {
+      display: none;
+    }
+
+    .plyr__volume input[type="range"] {
+      width: 50px;
+    }
+  }
+
+  .close-mini-player {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: rgb(12, 9, 9);
+    background: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
 }

@@ -1,12 +1,12 @@
 <?php
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
-namespace YTP\Helper;
+namespace YTPlayer\Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use YTP\Helper\Utils;
+use YTPlayer\Helper\Utils;
 
 class Import{
 
@@ -40,10 +40,6 @@ class Import{
 
     }
 
-    public static function option(){
-        // The old global options were imported only by the Pro version.
-        return false;
-    }
 
     public static function getOldMeta($id){
         $data = [
@@ -80,7 +76,6 @@ class Import{
             }
         }
         return $controls;
-        return wp_parse_args( ['pipe', 'airplay'], $controls );
     }
 
     public static function getMeta($id, $meta, $default = false){

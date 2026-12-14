@@ -22,17 +22,17 @@ if (function_exists('ytp_fs')) {
     ytp_fs()->set_basename(false, __FILE__);
 } else {
     /*Some Set-up*/
-    if (!defined('YTP_PLUGIN_DIR')) {
-        define('YTP_PLUGIN_DIR', plugin_dir_url(__FILE__));
+    if (!defined('YTPLAYER_PLUGIN_DIR')) {
+        define('YTPLAYER_PLUGIN_DIR', plugin_dir_url(__FILE__));
     }
-    if (!defined('YTP_DIR_PATH')) {
-        define('YTP_DIR_PATH', plugin_dir_path(__FILE__));
+    if (!defined('YTPLAYER_DIR_PATH')) {
+        define('YTPLAYER_DIR_PATH', plugin_dir_path(__FILE__));
     }
-    if (!defined('YTP_PLUGIN_VERSION')) {
-        define('YTP_PLUGIN_VERSION', '2.1.9');
+    if (!defined('YTPLAYER_PLUGIN_VERSION')) {
+        define('YTPLAYER_PLUGIN_VERSION', '2.1.9');
     }
-    if (!defined('YTP_IMPORT_VER')) {
-        define('YTP_IMPORT_VER', '1.0.0');
+    if (!defined('YTPLAYER_IMPORT_VER')) {
+        define('YTPLAYER_IMPORT_VER', '1.0.0');
     }
 
     if (file_exists(dirname(__FILE__) . '/vendor/autoload.php')) {
@@ -89,23 +89,22 @@ if (function_exists('ytp_fs')) {
             ytp_fs()->add_filter('plugin_icon', function () {
                 return dirname(__FILE__) . '/assets/img/freemius-icon.png';
             });
-            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-            do_action('ytp_fs_loaded');
+            do_action('ytplayer_fs_loaded');
+            // Old name of the hook above, kept for code that still listens to it.
+            do_action_deprecated('ytp_fs_loaded', array(), '2.1.9', 'ytplayer_fs_loaded'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         }
     }
 
     require_once plugin_dir_path(__FILE__) . '/youtube-player.php';
+
+    // Runs only when this copy loads, so it never starts the services of another copy (such as Pro).
+    add_action('plugins_loaded', function () {
+        if (!class_exists('CSF')) {
+            require_once(__DIR__ . '/vendor/codestar-framework/codestar-framework.php');
+        }
+
+        if (class_exists('YTPlayer\\Init')) {
+            YTPlayer\Init::register_services();
+        }
+    });
 }
-
-
-add_action('plugins_loaded', function () {
-    // load_plugin_textdomain('yt-player', false, dirname(plugin_basename(__FILE__)) . '/languages'); // Removed because WP automatically loads translations since 4.6
-
-    if (!class_exists('CSF')) {
-        require_once(__DIR__ . '/vendor/codestar-framework/codestar-framework.php');
-    }
-
-    if (class_exists('YTP\\Init')) {
-        YTP\Init::register_services();
-    }
-});

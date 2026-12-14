@@ -13,12 +13,12 @@ class ComposerStaticInitaae13db3facb283c46f127c850316a37
     public static $prefixLengthsPsr4 = array (
         'Y' => 
         array (
-            'YTP\\' => 4,
+            'YTPlayer\\' => 9,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'YTP\\' => 
+        'YTPlayer\\' => 
         array (
             0 => __DIR__ . '/../..' . '/inc',
         ),

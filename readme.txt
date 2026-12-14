@@ -28,14 +28,15 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 - **Fast & Lightweight** - Built with modern HTML5 standard and Plyr framework for optimal page loading performance.
 - **Control Customization** - Choose which controls to show or hide for basic playback.
 - **Presets** - Create, edit and save player presets in the block and reuse them on other videos.
-- **Floating Mini Player** - A playing video keeps playing in a small corner window while visitors scroll down the page.
+- **Floating Mini Player** - A video in the YouTube Player block keeps playing in a small corner window while visitors scroll down the page.
+- **Auto Play in the Shortcode** - `[ytp autoplay="1"]https://youtu.be/VIDEO_ID[/ytp]` starts the video when the page loads (browsers may block sound until the visitor interacts).
 - **Brand Colour** - Set the colour of the player controls for your site.
 
 === YT Player Pro ===
 
 The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advanced control over video playback, branding, and layout:
 
-- **Auto Play & Muted Playback** - Automatically start video playback when page loads, with option to start muted by default.
+- **Auto Play & Muted Start Settings** - Turn on auto play and a muted start in the block and on the player screen.
 - **Add a Brand Logo on Videos** - Display your custom logo as an overlay on videos with adjustable position, size, and transparency.
 - **Upload Custom Banner Thumbnails** - Replace default YouTube video previews with your own custom branded cover image.
 - **Custom Seek Time Interval** - Set custom seek time jump intervals (in seconds) for forward and rewind buttons.
@@ -87,7 +88,7 @@ How to build it:
 == External Services ==
 
 = YouTube, YouTube thumbnails and noembed.com =
-The player shows the YouTube video you choose. When a visitor opens a page with a player, the video loads from YouTube in a frame (youtube-nocookie.com, the privacy-enhanced mode, and the YouTube player API from youtube.com). The video thumbnail is loaded from img.youtube.com / i.ytimg.com, and the Plyr player asks noembed.com for the video title. These services receive the visitor's IP address and browser details, and the video ID. The plugin has no consent banner of its own; if your site needs consent for YouTube, use a consent plugin. The block editor and the dashboard page (which shows a tutorial video) also load YouTube when you open them.
+The player shows the YouTube video you choose. When a visitor opens a page with a player, the video loads from YouTube in a frame (youtube-nocookie.com, the privacy-enhanced mode, and the YouTube player API from youtube.com). The video thumbnail is loaded from img.youtube.com / i.ytimg.com, and the Plyr player asks noembed.com for the video title. These services receive the visitor's IP address and browser details, and the video ID. The plugin has no consent banner of its own; if your site needs consent for YouTube, use a consent plugin. The block editor also loads YouTube when you edit a player. The embed address includes the page address (as "origin"), which YouTube uses to connect the player API. The dashboard page only links to a tutorial video on YouTube; nothing is loaded until you click it.
 YouTube: Terms https://www.youtube.com/t/terms – Privacy Policy https://policies.google.com/privacy
 noembed.com (https://noembed.com/) is an open oEmbed service. The Plyr player sends it the YouTube video URL to read the video title, and it receives the visitor's IP address. noembed.com publishes no terms of service or privacy policy.
 
@@ -133,8 +134,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 
 = Other JavaScript libraries (compiled into build/) =
 
-* **Immer 10.1.1** (MIT) – https://github.com/immerjs/immer
-* **React Router 7.2.0** (MIT) – https://github.com/remix-run/react-router
+* **Immer 11.2.14** (MIT) – https://github.com/immerjs/immer
+* **React Router 7.18.7** (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools 2.3.0 =
 * **Source / GitHub**: https://github.com/bPlugins/bpl-tools (tag v2.3.0)
@@ -198,6 +199,13 @@ Please report security bugs found in the source code of the Video Player for You
 - **Fix**: The one-time update of old players runs on an admin request only, instead of a database query on every page load.
 - **Fix**: The Pricing link in the block works on sites installed in a subfolder.
 - **Removed**: The "Import" link on the Plugins screen (old players are updated automatically), the unused [youtube_player] shortcode, the empty "Additional" block panel, and unused files and code.
+- **Security**: The block style generator also skips values that contain ";", url(), expression() or @import, and property names that are not plain CSS names.
+- **Tweak**: The PHP namespace, constants, script and style handles, AJAX action, Freemius hook and JavaScript data use the "YTPlayer" / "yt-player" prefix instead of "ytp". Stored names (settings, player data, shortcodes) are unchanged, and the old AJAX action and hook still work.
+- **Fix**: The block's front-end styles apply only inside its own player, so other Plyr players on the page keep their poster image. The editor styles no longer change WordPress's own editor layout outside YT Player blocks.
+- **Fix**: On a player's block editor screen only the plugin's own options box is hidden; other plugins' boxes stay. The "Save" button text can be translated, and two copies of the same [ytplayer] on one page get different HTML ids.
+- **Tweak**: The three Pro demos on the dashboard are marked "(Pro)", and the readme lists [ytp autoplay] as a free feature.
+- **Update**: React Router 7.18.7 and Immer 11.2.14.
+- **Removed**: An unused PHP file, unused methods and unused admin styles.
 - **Tweak**: Asset handles, the AJAX nonce and the blocks class use the plugin's own prefix. The asset version is always the plugin version.
 - **Tweak**: Freemius uses an icon shipped with the plugin, so it never downloads one.
 - **Update**: The readme lists every bundled library with its version, names noembed.com and the Freemius checkout, and explains how to build the plugin from its repository.
@@ -218,7 +226,6 @@ Please report security bugs found in the source code of the Video Player for You
 - **Tweak**: Player width, the Hide YouTube UI style, the brand colour and the editor screen style are added with wp_add_inline_style() or an inline style attribute instead of printed <style> tags. Shortcode code no longer uses extract(), and an unused block class was removed.
 - **Tweak**: The copy buttons on the players list and the Settings page work from the admin script instead of inline onclick attributes.
 - **Fix**: The brand colour now shows on shortcode players even when another plugin sets its own colour for every Plyr player on the page.
-- **Tweak**: New screenshots that show only what the free plugin includes.
 - **Fix**: The plugin dashboard no longer loads Google Fonts.
 - **Security**: The Video block keeps only safe characters in its HTML id.
 - **Security**: The preset AJAX endpoint accepts only its own actions (create, delete and list presets).

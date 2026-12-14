@@ -1,6 +1,6 @@
 <?php
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
-namespace YTP;
+namespace YTPlayer;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.

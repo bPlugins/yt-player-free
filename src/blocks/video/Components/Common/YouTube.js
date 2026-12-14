@@ -110,7 +110,7 @@ const YouTube = ({ attributes, className, preset }) => {
   useEffect(() => {
     if (containerRef.current) {
       const targetDoc = containerRef.current.ownerDocument || document;
-      const plyrIcons = window.ytpPlayer?.plyrIcons || window.Plyr?.defaults?.iconUrl;
+      const plyrIcons = window.ytplayerData?.plyrIcons || window.Plyr?.defaults?.iconUrl;
       if (plyrIcons && !targetDoc.querySelector("#plyr-sprite-container")) {
         fetch(plyrIcons)
           .then((res) => res.text())

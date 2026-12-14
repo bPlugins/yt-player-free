@@ -1,6 +1,6 @@
 <?php
 
-namespace YTP\Database; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Database; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -64,16 +64,4 @@ class Table
         update_option("{$name}_database_version", $version);
     }
 
-    /**
-     * Drops the table and database option
-     *
-     * @param string $name
-     * @return void
-     */
-    public function drop($name)
-    {
-        global $wpdb;
-        $wpdb->query("DROP TABLE IF EXISTS " . $wpdb->prefix . sanitize_key($name)); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
-        delete_option("{$name}_database_version");
-    }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace YTP\Database; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Database; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -39,15 +39,6 @@ class Presets
             ", $this->version);
     }
 
-    /**
-     * Uninstall tables
-     *
-     * @return void
-     */
-    public function uninstall()
-    {
-        $this->table->drop($this->getName());
-    }
 }
 
 

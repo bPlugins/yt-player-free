@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'rajud/yt-player',
+        'name' => 'bplugins/yt-player',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
         'reference' => '59577b06cecee092633c513e82d1a25f0dc709a4',
@@ -19,7 +19,7 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
-        'rajud/yt-player' => array(
+        'bplugins/yt-player' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
             'reference' => '59577b06cecee092633c513e82d1a25f0dc709a4',

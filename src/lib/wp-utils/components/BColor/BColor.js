@@ -29,16 +29,16 @@ const BColor = (props) => {
               {defaultColor && defaultColor != state && (
                 <Button
                   icon="image-rotate"
-                  className={"bColorReset"}
+                  className={"ytplayer-bcolor-reset"}
                   onClick={() => {
                     onChange(defaultColor);
                     setState(defaultColor);
                   }}
                 />
               )}
-              <div className={"BColorButtonContainer"}>
+              <div className={"ytplayer-bcolor-button-container"}>
                 <button
-                  className={"BColorButton"}
+                  className={"ytplayer-bcolor-button"}
                   title={title}
                   onClick={onToggle}
                   aria-expanded={isOpen}
@@ -63,9 +63,9 @@ const BColor = (props) => {
               <div style={{ display: "flex" }} className="globalColors">
                 {globalColors.map((color, index) => {
                   return (
-                    <div key={index} className={"BColorButtonContainer"}>
+                    <div key={index} className={"ytplayer-bcolor-button-container"}>
                       <button
-                        className={"BColorButton"}
+                        className={"ytplayer-bcolor-button"}
                         onClick={() => {
                           onChange(color.color);
                           setState(color);

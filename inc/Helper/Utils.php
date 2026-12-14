@@ -1,5 +1,5 @@
 <?php
-namespace YTP\Helper; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Helper; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -12,7 +12,7 @@ class Utils{
      * instead of cdn.plyr.io. Add it after a Plyr script handle.
      */
     public static function plyrDefaultsScript(){
-        return 'if(window.Plyr&&window.Plyr.defaults){window.Plyr.defaults.iconUrl=' . wp_json_encode( YTP_PLUGIN_DIR . 'public/images/plyr.svg' ) . ';window.Plyr.defaults.blankVideo="";}';
+        return 'if(window.Plyr&&window.Plyr.defaults){window.Plyr.defaults.iconUrl=' . wp_json_encode( YTPLAYER_PLUGIN_DIR . 'public/images/plyr.svg' ) . ';window.Plyr.defaults.blankVideo="";}';
     }
 
     /**
@@ -52,13 +52,13 @@ class Utils{
         if ('' === $css) {
             return;
         }
-        $handle = 'ytp-inline' . ($count ? '-' . $count : '');
+        $handle = 'yt-player-inline' . ($count ? '-' . $count : '');
         if (wp_style_is($handle, 'done')) {
             $count++;
-            $handle = 'ytp-inline-' . $count;
+            $handle = 'yt-player-inline-' . $count;
         }
         if (!wp_style_is($handle, 'registered')) {
-            wp_register_style($handle, false, [], YTP_PLUGIN_VERSION);
+            wp_register_style($handle, false, [], YTPLAYER_PLUGIN_VERSION);
         }
         wp_add_inline_style($handle, $css);
         wp_enqueue_style($handle);
@@ -78,43 +78,6 @@ class Utils{
         return (0 + $width['width']) . $unit;
     }
 
-    protected static $settings = null;
-
-    /**
-     * get single value from option table
-     */
-    public static function getOption($option_name, $default = false, $boolean = false){
-        $option = get_option($option_name);
-        $result = '';
-            if($option != ''){
-                $result = $option;
-            } else {
-                $result = $default;
-            }
-        if($boolean){
-            return (boolean) $result;
-        }
-        return $result ;
-    }
-
-    public static function get_option($key){
-        $option = get_option($key);
-        return function($key, $default = null, $is_boolean = false, $key2 = null) use ($option) {
-            if (isset($option[$key]) && $option[$key] != '') {
-                $result =  $option[$key];
-            } else {
-                $result = $default;
-            }
-
-            if ($key2 && isset($option[$key2])) {
-                $result = $option[$key2];
-            }
-            if ($is_boolean) {
-                return  $result == '1';
-            }
-            return $result;
-        };
-    }
 
     /**
      * get array value from option table
@@ -134,19 +97,34 @@ class Utils{
     }
 
     /**
-     * trim extra line and Tab
+     * The "Available in YT Player Pro" box used on the settings and player screens.
      */
-    public static function trim($string){
-        $string = preg_replace('/\s+/i', 'whiteSpace', $string);
-        $string = preg_replace('/whiteSpace/i', ' ', $string);
-        return $string;
-    }
-
-    public static function isset($array, $key, $default=false){
-        if(isset($array[$key]) && $array[$key] != ''){
-            return $array[$key];
+    public static function proFeatureHtml($features, $pricing_url = '') {
+        if (empty($pricing_url)) {
+            $pricing_url = admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing');
         }
-        return $default;
+        $html = '
+        <div class="ytp-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+            <h4 class="ytp-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
+                <span>🚀</span> ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
+            </h4>
+            <ul class="ytp-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
+        foreach ($features as $title => $desc) {
+            $html .= '
+                <li style="font-size: 14px; line-height: 1.5; color: #4a5568; display: flex; align-items: baseline; gap: 10px;">
+                    <span style="color: #00b2ff; font-weight: bold; font-size: 12px;">✔</span>
+                    <div>
+                        <strong style="color: #2d3748;">' . esc_html($title) . ':</strong> 
+                        <span style="color: #718096; font-size: 13px;">' . esc_html($desc) . '</span>
+                    </div>
+                </li>';
+        }
+        $html .= '
+            </ul>
+            <div style="display: flex; align-items: center; gap: 15px; border-top: 1px solid #edf2f7; padding-top: 20px;">
+                <a href="' . esc_url($pricing_url) . '" style="background: #00b2ff; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">' . esc_html__('See Pro plans', 'yt-player') . '</a>
+            </div>
+        </div>';
+        return $html;
     }
-
 }

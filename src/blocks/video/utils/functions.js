@@ -18,4 +18,4 @@ export function convertBoolean(value) {
 }
 
 // The Pricing tab of the YT Player dashboard; the URL comes from admin_url() in PHP.
-export const pricingPage = () => window.ytpPlayer?.pricingUrl || "https://bplugins.com/products/yt-player/pricing";
+export const pricingPage = () => window.ytplayerData?.pricingUrl || "https://bplugins.com/products/yt-player/pricing";

@@ -35,6 +35,10 @@ function cssGenerator(styles, parentSelector = "") {
     CSS += Object.entries(style)
       .map(([key, value]) => {
         if (typeof value === "object" && value?.top === undefined) {
+          // bPlugins change (YT Player): a media query key cannot close the rule either.
+          if (/[{}<>\\;]/.test(key)) {
+            return;
+          }
           if (key.includes("min:")) {
             mediaQuery += `@media screen and (min-width: ${key.replace("min:", "")}){${cssGenerator({ [""]: value }, `${selector}`)}}`;
           } else if (key.includes("max:")) {
@@ -70,8 +74,16 @@ function cssPropertyGenerator(string) {
 export const checkValue = (k, v) => {
   let css = "";
 
-  // bPlugins change (YT Player): skip values that could close the rule or the style tag.
-  if (typeof v === "string" && /[{}<>\\]/.test(v)) {
+  // bPlugins change (YT Player): a property name is letters and dashes only, and a value
+  // cannot close the rule or the style tag, add another declaration, or load a file.
+  if (typeof k !== "string" || !/^[A-Za-z][A-Za-z-]*$/.test(k)) {
+    return;
+  }
+  const unsafeValue = (value) => typeof value === "string" && (/[{}<>\\;]/.test(value) || /url\s*\(|expression\s*\(|@import/i.test(value));
+  if (unsafeValue(v)) {
+    return;
+  }
+  if (v && typeof v === "object" && ["top", "right", "bottom", "left"].some((side) => unsafeValue(v[side]))) {
     return;
   }
 

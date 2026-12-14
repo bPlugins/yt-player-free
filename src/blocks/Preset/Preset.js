@@ -17,9 +17,9 @@ const Preset = ({ attributes, setAttributes }) => {
   const { uniqueId, presetOpened, editingPresetID, presets: myPresets } = attributes;
   // eslint-disable-next-line no-unused-vars
 
-  const { saveData, isLoading: isSaving } = useWPAjaxMutation(ytpPlayer?.ajaxURL, { nonce: ytpPlayer?.nonce, method: "createOrUpdate", action: "ytp_ajax", model: "Presets" });
+  const { saveData, isLoading: isSaving } = useWPAjaxMutation(ytplayerData?.ajaxURL, { nonce: ytplayerData?.nonce, method: "createOrUpdate", action: "ytplayer_ajax", model: "Presets" });
 
-  const { data: presets, isLoading } = useWPAjaxQuery(ytpPlayer?.ajaxURL, { nonce: ytpPlayer?.nonce, method: "fetchPresets", action: "ytp_ajax", model: "Presets" });
+  const { data: presets, isLoading } = useWPAjaxQuery(ytplayerData?.ajaxURL, { nonce: ytplayerData?.nonce, method: "fetchPresets", action: "ytplayer_ajax", model: "Presets" });
 
   const [notice, setNotice] = useState({});
   const [preset, setPreset] = useState({});

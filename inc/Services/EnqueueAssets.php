@@ -1,5 +1,5 @@
 <?php
-namespace YTP\Services; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Services; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -16,14 +16,14 @@ class EnqueueAssets {
         $page = get_current_screen();
 
         if($page && (isset($page->post_type) && $page->post_type === 'ytplayer')){
-            wp_enqueue_style('ytp-admin', YTP_PLUGIN_DIR.'assets/css/admin.css', [], YTP_PLUGIN_VERSION);
+            wp_enqueue_style('yt-player-admin', YTPLAYER_PLUGIN_DIR.'assets/css/admin.css', [], YTPLAYER_PLUGIN_VERSION);
         }
     }
 
     public function publicAssets(){
         // Registered only: the [ytp] / [ytplayer] shortcodes enqueue it when they render, so other pages load nothing.
-        // Plyr itself (ytp-plyr, ytp-plyr-style) is registered on init in youtube-player.php.
-        wp_register_script( 'ytp-frontend', YTP_PLUGIN_DIR  . 'build/frontend.js', ['ytp-plyr'], YTP_PLUGIN_VERSION, true );
+        // Plyr itself (yt-player-plyr, yt-player-plyr-style) is registered on init in youtube-player.php.
+        wp_register_script( 'yt-player-frontend', YTPLAYER_PLUGIN_DIR  . 'build/frontend.js', ['yt-player-plyr'], YTPLAYER_PLUGIN_VERSION, true );
     }
 
 }

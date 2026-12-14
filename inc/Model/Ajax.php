@@ -1,5 +1,5 @@
 <?php 
-namespace YTP\Model; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Model; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -9,25 +9,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Ajax{
 
 
-    protected static $_instance = null;
     private $params = [];
     private $requestType; 
     private $requestMethod;
     private $requestModel;
-    private $namespace = 'YTP\Model\\';
+    private $namespace = 'YTPlayer\Model\\';
     private $model;
 
     public function register(){
 
+        add_action('wp_ajax_ytplayer_ajax', [$this, 'prepareAjax']);
+        // Old action name, kept so an editor page opened before the update can still save presets.
         add_action('wp_ajax_ytp_ajax', [$this, 'prepareAjax']);
     }
 
-    public static function instance(){
-        if(!self::$_instance){
-            self::$_instance = new self();
-        }
-        return self::$_instance;
-    }   
 
     public function isset($array, $key, $default = false){
         if(isset($array[$key])){
@@ -95,7 +90,8 @@ class Ajax{
         $data = $this->params;
         $nonce = $this->isset($data,'nonce');
 
-        if(!wp_verify_nonce( $nonce, 'ytp_ajax_nonce' )){
+        // The old nonce name still works for an editor page opened before the update.
+        if(!wp_verify_nonce( $nonce, 'ytplayer_ajax_nonce' ) && !wp_verify_nonce( $nonce, 'ytp_ajax_nonce' )){
             return new \WP_Error('invalid', 'invalid nonce');
         }
 

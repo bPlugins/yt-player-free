@@ -1,5 +1,5 @@
 <?php
-namespace YTP\Model; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
+namespace YTPlayer\Model; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
@@ -91,10 +91,6 @@ class Presets {
        return $tempItem;
     }
 
-    public function getPreset($id){
-        $preset =  $this->get($id);
-        return $preset['preset'] ?? [];
-    }
 
     function deletePreset($args){
         if(!current_user_can('manage_options')){
