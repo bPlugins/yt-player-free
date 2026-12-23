@@ -16,20 +16,14 @@ const Styles = ({ attributes, preset }) => {
   const uniqueId = safeId(attributes.uniqueId);
   const targetPreset = preset?.preset?.plyrStyle
     ? preset.preset
-    : (preset?.plyrStyle
-      ? preset
-      : (attributes?.presetData?.preset?.plyrStyle
-        ? attributes.presetData.preset
-        : (attributes?.presetData?.plyrStyle
-          ? attributes.presetData
-          : attributes)));
+    : (preset?.plyrStyle ? preset : attributes);
 
   const { CSS } = useStyleRenderer(targetPreset, `#${uniqueId}`);
   const { radius } = brandBorder;
   const { brandPosition = "top-right" } = brandLogo;
 
   const ytWrapperSl = `#${uniqueId} .ytWrapper`;
-  const brandLogoSl = `${ytWrapperSl} .custom-overlay`;
+  const brandLogoSl = `${ytWrapperSl} .ytplayer-brand-logo`;
 
   const positionStyles = {
     "top-left": `top: 10px; left: 10px;`,
@@ -43,9 +37,7 @@ const Styles = ({ attributes, preset }) => {
   const positionStyle = positionStyles[brandPosition] || positionStyles["top-right"];
 
   const overlayBg = safeColor(targetPreset?.plyrStyle?.["plyr__control--overlaid"]?.background
-    || targetPreset?.["plyr__control--overlaid"]?.background
-    || attributes?.presetData?.preset?.plyrStyle?.["plyr__control--overlaid"]?.background
-    || attributes?.presetData?.plyrStyle?.["plyr__control--overlaid"]?.background);
+    || targetPreset?.["plyr__control--overlaid"]?.background);
 
   const brandColor = safeColor(attributes?.brandColor || (typeof ytplayerData !== "undefined" && ytplayerData?.brandColor));
 

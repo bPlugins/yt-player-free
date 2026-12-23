@@ -67,6 +67,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       // Init action
       do_action( 'csf_init' );
 
+      // Setup textdomain
+      self::textdomain();
+
       add_action( 'after_setup_theme', array( 'CSF', 'setup' ) );
       add_action( 'init', array( 'CSF', 'setup' ) );
       add_action( 'switch_theme', array( 'CSF', 'setup' ) );
@@ -79,6 +82,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Setup frameworks
     public static function setup() {
+
+      // bPlugins change: the framework's own welcome page (views/) is not bundled.
 
       // Setup admin option framework
       $params = array();
@@ -375,16 +380,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       self::include_plugin_file( 'classes/fields.class.php'        );
       self::include_plugin_file( 'classes/admin-options.class.php' );
 
-      // Include premium version classes
+      // bPlugins: only the Metabox class of the Premium edition is used by this plugin (the others were removed).
       if ( self::$premium ) {
-        self::include_plugin_file( 'classes/customize-options.class.php' );
         self::include_plugin_file( 'classes/metabox-options.class.php'   );
-        self::include_plugin_file( 'classes/nav-menu-options.class.php'  );
-        self::include_plugin_file( 'classes/profile-options.class.php'   );
-        self::include_plugin_file( 'classes/shortcode-options.class.php' );
-        self::include_plugin_file( 'classes/taxonomy-options.class.php'  );
-        self::include_plugin_file( 'classes/widget-options.class.php'    );
-        self::include_plugin_file( 'classes/comment-options.class.php'   );
       }
 
       // Include all framework fields
@@ -401,14 +399,14 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'color_group',
         'content',
         'date',
-        'datetime',
+        // bPlugins change: 'datetime' (flatpickr) removed; no field in this plugin uses it.
         'dimensions',
         'fieldset',
         'gallery',
         'group',
         'heading',
-        'icon',
         'image_select',
+        'link',
         'link_color',
         'map',
         'media',
@@ -429,7 +427,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'tabbed',
         'text',
         'textarea',
-        'typography',
         'upload',
         'wp_editor',
       ) );
@@ -442,6 +439,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         }
       }
 
+    }
+
+    // Setup textdomain
+    public static function textdomain() {
+      // bPlugins: the framework's old translation files were removed; its texts are translated with the plugin (yt-player).
     }
 
     // Set all of used fields
@@ -554,19 +556,18 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font awesome 4 and 5 loader
-      // bPlugins: Font Awesome 5.15.4 (Free, CSS MIT / fonts OFL) is bundled locally instead of loaded from a CDN.
-      // The v4 shims keep Font Awesome 4 class names working, so the csf_fa4 filter needs no remote file either.
-      // The URL is built from this file, not self::$url: another plugin's copy of the framework can call
-      // CSF_Setup::init() again and point self::$url at a folder that has no bundled Font Awesome.
-      wp_enqueue_style( 'csf-fa5', plugins_url( 'assets/vendor/fontawesome/css/all.min.css', __DIR__ ), array(), '5.15.4', 'all' );
-      wp_enqueue_style( 'csf-fa5-v4-shims', plugins_url( 'assets/vendor/fontawesome/css/v4-shims.min.css', __DIR__ ), array(), '5.15.4', 'all' );
+      // bPlugins change: Font Awesome is not loaded or bundled. The few icons the framework shows here use WordPress's
+      // Dashicons font (assets/css/icons.css, enqueued after the main style below).
+      wp_enqueue_style( 'dashicons' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';
 
       // Main style
       wp_enqueue_style( 'csf', self::include_plugin_url( 'assets/css/style'. $min .'.css' ), array(), self::$version, 'all' );
+
+      // bPlugins: Dashicons for the framework's icons (built from this file's folder, like the main style's own copy).
+      wp_enqueue_style( 'csf-icons', plugins_url( 'assets/css/icons.css', __DIR__ ), array( 'csf', 'dashicons' ), self::$version, 'all' );
 
       // Main RTL styles
       if ( is_rtl() ) {
@@ -631,8 +632,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
     // Add custom css to front page
     public static function add_custom_css() {
 
+      // bPlugins change: printed through the styles API instead of an echoed <style> tag.
       if ( ! empty( self::$css ) ) {
-        echo '<style type="text/css">'. wp_strip_all_tags( self::$css ) .'</style>';
+        wp_register_style( 'csf-custom-css', false, array(), self::$version );
+        wp_add_inline_style( 'csf-custom-css', wp_strip_all_tags( self::$css ) );
+        wp_print_styles( 'csf-custom-css' );
       }
 
     }
@@ -646,13 +650,13 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         $field_type = $field['type'];
 
         $field            = array();
-        $field['content'] = esc_html__( 'Oops! Not allowed.', 'yt-player' ) .' <strong>('. $field_type .')</strong>';
+        $field['content'] = esc_html__( 'Oops! Not allowed.', 'yt-player' ) .' <strong>('. esc_html( $field_type ) .')</strong>';
         $field['type']    = 'notice';
         $field['style']   = 'danger';
 
       }
 
-      $depend     = '';
+      $depend_attrs = array();
       $visible    = '';
       $unique     = ( ! empty( $unique ) ) ? $unique : '';
       $class      = ( ! empty( $field['class'] ) ) ? ' ' . esc_attr( $field['class'] ) : '';
@@ -682,24 +686,30 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
           $depend_visible  = ( ! empty( $dependency[4] ) ) ? $dependency[4] : '';
         }
 
-        $depend .= ' data-controller="'. esc_attr( $data_controller ) .'"';
-        $depend .= ' data-condition="'. esc_attr( $data_condition ) .'"';
-        $depend .= ' data-value="'. esc_attr( $data_value ) .'"';
-        $depend .= ( ! empty( $data_global ) ) ? ' data-depend-global="true"' : '';
+        $depend_attrs['data-controller'] = $data_controller;
+        $depend_attrs['data-condition']  = $data_condition;
+        $depend_attrs['data-value']      = $data_value;
+        if ( ! empty( $data_global ) ) {
+          $depend_attrs['data-depend-global'] = 'true';
+        }
 
         $visible = ( ! empty( $depend_visible ) ) ? ' csf-depend-visible' : ' csf-depend-hidden';
 
       }
 
-      // These attributes has been sanitized above.
-      echo '<div class="csf-field csf-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>';
+      // bPlugins change: the wrapper's attributes are escaped where they are printed.
+      echo '<div class="'. esc_attr( 'csf-field csf-field-'. $field_type . $is_pseudo . $class . $visible ) .'"';
+      foreach ( $depend_attrs as $depend_name => $depend_value ) {
+        echo ' '. esc_attr( $depend_name ) .'="'. esc_attr( $depend_value ) .'"';
+      }
+      echo '>';
 
       if ( ! empty( $field_type ) ) {
 
         if ( ! empty( $field['title'] ) ) {
           echo '<div class="csf-title">';
-          echo '<h4>'. $field['title'] .'</h4>';
-          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '';
+          echo '<h4>'. wp_kses_post( $field['title'] ) .'</h4>';
+          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. wp_kses_post( $field['subtitle'] ) .'</div>' : '';
           echo '</div>';
         }
 

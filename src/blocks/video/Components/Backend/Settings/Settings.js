@@ -19,11 +19,11 @@ import { useWPAjaxMutation } from "../../../../../lib/wp-utils";
 
 import RotatingLines from "../../Common/RotatingLines";
 import "../../../../../../../bpl-tools/Components/style.scss";
-import Notice from "../../../../../../../bpl-tools/Components/Notice";
 import { tabController } from "../../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
 
 import ProCard from "./ProCard";
+import ProNotice from "../../../../components/ProNotice";
 import { pricingPage } from "../../../utils/functions";
 
 const Settings = ({ setAttributes, attributes }) => {
@@ -83,7 +83,7 @@ const Settings = ({ setAttributes, attributes }) => {
       {postType === "ytplayer" && (
         <PanelBody>
           <PanelRow>
-            <div className="ytp_front_shortcode" style={{ display: 'flex', width: '100%' }}>
+            <div className="ytplayer-front-shortcode" style={{ display: 'flex', width: '100%' }}>
               <ClipboardButton
                 title={copied ? __("Copied", 'yt-player') : ""}
                 variant="primary"
@@ -118,29 +118,28 @@ const Settings = ({ setAttributes, attributes }) => {
                       placeholder="Youtube video link"
                     />
 
-                    <Notice status="premium" isIcon={true}>
+                    <ProNotice>
                         {__(
                           "Brand Logo Overlay, Custom Thumbnail Banner & Advanced Video Controls are available in the Pro version.",
                           "yt-player"
                         )}
-                      </Notice>
+                      </ProNotice>
                   </PanelBody>
 
                   <PanelBody title={__("Presets", "yt-player")}>
                     <div
-                      className={`ytp-presets ${isDeleting ? "presetDeleting" : ""
+                      className={`ytplayer-presets ${isDeleting ? "presetDeleting" : ""
                         }`}
                     >
                       {presets?.length ? (
                         presets?.map((item) => (
                           <>
-                            <div className={`ytp-preset-item`}>
+                            <div className={`ytplayer-preset-item`}>
                               <div
                                 className="box"
                                 onClick={() => {
                                   setAttributes({
                                     presetID: item?.id + "",
-                                    presetData: item,
                                   });
                                 }}
                               >
@@ -176,11 +175,11 @@ const Settings = ({ setAttributes, attributes }) => {
                           </>
                         ))
                       ) : (
-                        <div className="ytp-presets-empty">
+                        <div className="ytplayer-presets-empty">
                           {presetsLoaded ? (
-                            <Notice status="info" isIcon={true}>
+                            <ProNotice status="info">
                               {__("No presets available. Managing presets requires administrator access.", "yt-player")}
-                            </Notice>
+                            </ProNotice>
                           ) : (
                             <RotatingLines
                               visible={true}

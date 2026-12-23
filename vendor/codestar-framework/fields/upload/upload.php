@@ -25,7 +25,7 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
         'remove_title'   => esc_html__( 'Remove', 'yt-player' ),
       ) );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       $library = ( is_array( $args['library'] ) ) ? $args['library'] : array_filter( (array) $args['library'] );
       $library = ( ! empty( $library ) ) ? implode(',', $library ) : '';
@@ -54,7 +54,7 @@ if ( ! class_exists( 'CSF_Field_upload' ) ) {
       echo '<a href="#" class="button button-secondary csf-warning-primary csf--remove'. esc_attr( $hidden ) .'">'. $args['remove_title'] .'</a>';
       echo '</div>';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
   }

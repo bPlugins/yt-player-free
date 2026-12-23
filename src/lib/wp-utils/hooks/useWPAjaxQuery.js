@@ -12,11 +12,11 @@ const useWPAjaxQuery = (ajaxUrl, params) => {
   }, []);
 
   const fetchData = async () => {
-    const URLParams = Object.keys(params)
-      .map((key) => `${key}=${params[key]}`)
-      .join("&");
+    // Sent as POST, so the nonce is not part of a URL (server logs, browser history).
+    const body = new URLSearchParams();
+    Object.keys(params).forEach((key) => body.append(key, params[key] == null ? "" : params[key]));
     try {
-      const request = await fetch(`${ajaxUrl}?${URLParams}`);
+      const request = await fetch(ajaxUrl, { method: "POST", body, credentials: "same-origin" });
       const response = await request.json();
       try {
         setData(JSON.parse(response?.data));

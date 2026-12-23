@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch 2.1.9\n"
+"Project-Id-Version: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch 2.1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yt-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T05:03:09+00:00\n"
+"POT-Creation-Date: 2026-12-23T07:13:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yt-player\n"
@@ -39,91 +39,113 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: inc/Helper/Utils.php:109
+#: inc/Helper/Utils.php:120
 msgid "Available in YT Player Pro"
 msgstr ""
 
-#: inc/Helper/Utils.php:125
-#: src/admin-dashboard/utils/data.js:334
+#: inc/Helper/Utils.php:136
+#: src/admin-dashboard/utils/data.js:342
 #: src/blocks/video/Components/Backend/Settings/ProCard.js:13
 msgid "See Pro plans"
+msgstr ""
+
+#: inc/Page/Dashboard.php:30
+msgid "Demo & Help"
 msgstr ""
 
 #: inc/Page/Settings.php:27
 msgid "You are not allowed to change these settings."
 msgstr ""
 
+#: inc/Page/Settings.php:71
 #: inc/Page/Settings.php:72
-#: inc/Page/Settings.php:73
 msgid "Your Video URL"
 msgstr ""
 
-#: inc/Page/Settings.php:73
+#: inc/Page/Settings.php:72
 msgid "Copy to clipboard"
 msgstr ""
 
-#: inc/Page/Settings.php:77
-msgid "Simply copy the shortcode above and place your YouTube video URL between the [ytp] and [/ytp] tags. You can paste it in any post or page."
+#: inc/Page/Settings.php:76
+msgid "Simply copy the shortcode above and place your YouTube video URL between the [ytplayer_video] and [/ytplayer_video] tags. You can paste it in any post or page. Older [ytp] shortcodes keep working."
+msgstr ""
+
+#: inc/PostType/RestController.php:21
+msgid "Sorry, you are not allowed to view players."
 msgstr ""
 
 #. translators: 1: Review URL
-#: inc/PostType/YTPlayer.php:78
+#: inc/PostType/YTPlayer.php:81
 #, php-format
 msgid "If you like <strong>YT Player</strong> please leave us a <a href=\"%1$s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:90
 #: inc/PostType/YTPlayer.php:93
-#: inc/PostType/YTPlayer.php:94
+#: inc/PostType/YTPlayer.php:96
+#: inc/PostType/YTPlayer.php:97
 msgid "YT Player"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:92
+#: inc/PostType/YTPlayer.php:95
 msgid "YT Players"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:95
+#: inc/PostType/YTPlayer.php:98
 msgid "ShortCode Generator"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:96
+#: inc/PostType/YTPlayer.php:99
 msgid "Add New ShortCode"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:97
+#: inc/PostType/YTPlayer.php:100
 msgid "Add new shortCode"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:98
-#: src/blocks/video/Components/Backend/Settings/Settings.js:152
+#: inc/PostType/YTPlayer.php:101
+#: src/blocks/video/Components/Backend/Settings/Settings.js:151
 msgid "Edit"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:99
+#: inc/PostType/YTPlayer.php:102
 msgid "New"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:100
+#: inc/PostType/YTPlayer.php:103
 msgid "View"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:101
+#: inc/PostType/YTPlayer.php:104
 msgid "Search"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:102
+#: inc/PostType/YTPlayer.php:105
 msgid "Sorry, we couldn't find any item you are looking for."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:142
+#: inc/PostType/YTPlayer.php:148
 msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:188
+#: inc/PostType/YTPlayer.php:170
+msgid "ShortCode"
+msgstr ""
+
+#: inc/PostType/YTPlayer.php:171
+msgid "Date"
+msgstr ""
+
+#: inc/PostType/YTPlayer.php:186
+#: src/admin-dashboard/post.js:20
+#: src/admin-dashboard/post.js:52
+msgid "Copy to Clipboard"
+msgstr ""
+
+#: inc/PostType/YTPlayer.php:194
 msgid "updated "
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:248
+#: inc/PostType/YTPlayer.php:254
 msgid "Save"
 msgstr ""
 
@@ -143,65 +165,36 @@ msgstr ""
 msgid "%s Pro features"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:327
+#: src/admin-dashboard/post.js:13
+#: src/admin-dashboard/post.js:36
+#: src/admin-dashboard/post.js:76
+#: src/admin-dashboard/post.js:108
+#: src/blocks/video/Components/Backend/Settings/Settings.js:97
+msgid "Copied!"
+msgstr ""
+
+#: src/admin-dashboard/post.js:38
+msgid "Copy failed"
+msgstr ""
+
+#: src/admin-dashboard/utils/data.js:335
 msgid "Compare"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:328
+#: src/admin-dashboard/utils/data.js:336
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:329
+#: src/admin-dashboard/utils/data.js:337
 msgid "Everything in the Free column works in this plugin. The Pro column lists what YT Player Pro adds."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:332
+#: src/admin-dashboard/utils/data.js:340
 msgid "Want the Pro features?"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:333
+#: src/admin-dashboard/utils/data.js:341
 msgid "YT Player Pro is a separate plugin with every feature in the Pro column, updates and priority support, with a 14-day money-back guarantee."
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:17
-#: src/blocks/components/tabs/general/VideoSetting.js:18
-msgid "Video Source"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:29
-msgid "Video Thumbnail"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:30
-msgid "Youtube Video Thumbnail"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:40
-msgid "Video Position"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:62
-msgid "Border"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:68
-msgid "Border Radius"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:80
-msgid "Title"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:81
-msgid "Enter Title"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:92
-msgid "Content"
-msgstr ""
-
-#: src/blocks/components/tabs/general/VideoSetting.js:93
-msgid "Enter Content"
 msgstr ""
 
 #: src/blocks/parent/index.js:52
@@ -249,51 +242,27 @@ msgstr ""
 msgid "Custom play button corner radius, padding, icon size, and background color are available in the Pro version."
 msgstr ""
 
-#: src/blocks/Preset/Preset.js:112
+#: src/blocks/Preset/Preset.js:117
 msgid "Preset"
 msgstr ""
 
-#: src/blocks/Preset/Preset.js:113
+#: src/blocks/Preset/Preset.js:118
 msgid "Type Preset Name"
 msgstr ""
 
-#: src/blocks/Preset/Preset.js:130
+#: src/blocks/Preset/Preset.js:135
 msgid "Update"
 msgstr ""
 
-#: src/blocks/Preset/Preset.js:130
+#: src/blocks/Preset/Preset.js:135
 msgid "Create"
 msgstr ""
 
-#: src/blocks/Preset/Watermark.js:10
-msgid "Watermark"
-msgstr ""
-
-#: src/blocks/Preset/Watermark.js:13
-msgid "watermark"
-msgstr ""
-
-#: src/blocks/Preset/Watermark.js:21
-msgid "Text"
-msgstr ""
-
-#: src/blocks/Preset/Watermark.js:26
-msgid "Color"
-msgstr ""
-
-#: src/blocks/Preset/Watermark.js:30
-msgid "Background"
-msgstr ""
-
-#: src/blocks/Preset/Watermark.js:34
-msgid "Position"
-msgstr ""
-
-#: src/blocks/video/Components/Backend/Edit.js:69
+#: src/blocks/video/Components/Backend/Edit.js:63
 msgid "Video player for YouTube"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Edit.js:70
+#: src/blocks/video/Components/Backend/Edit.js:64
 msgid "Enter a YouTube video URL or ID in the Video source field of the block settings."
 msgstr ""
 
@@ -318,10 +287,6 @@ msgid "Copied"
 msgstr ""
 
 #: src/blocks/video/Components/Backend/Settings/Settings.js:97
-msgid "Copied!"
-msgstr ""
-
-#: src/blocks/video/Components/Backend/Settings/Settings.js:97
 msgid "Copy Shortcode"
 msgstr ""
 
@@ -341,24 +306,28 @@ msgstr ""
 msgid "Presets"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/Settings.js:164
+#: src/blocks/video/Components/Backend/Settings/Settings.js:163
 msgid "Delete"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/Settings.js:173
+#: src/blocks/video/Components/Backend/Settings/Settings.js:172
 msgid "Unknown Name"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/Settings.js:182
+#: src/blocks/video/Components/Backend/Settings/Settings.js:181
 msgid "No presets available. Managing presets requires administrator access."
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/Settings.js:227
+#: src/blocks/video/Components/Backend/Settings/Settings.js:226
 msgid "Player Styles"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/Settings.js:235
+#: src/blocks/video/Components/Backend/Settings/Settings.js:234
 msgid "Width"
+msgstr ""
+
+#: src/blocks/video/Components/Common/YouTube.js:403
+msgid "Close the mini player"
 msgstr ""
 
 #: src/blocks/video/utils/options.js:4
@@ -393,6 +362,11 @@ msgstr ""
 #: src/blocks/video/block.json
 msgctxt "block keyword"
 msgid "video player for youtube"
+msgstr ""
+
+#: src/blocks/video/block.json
+msgctxt "block keyword"
+msgid "yt player"
 msgstr ""
 
 #: src/blocks/video/block.json

@@ -35,14 +35,13 @@ class Settings {
         if (class_exists('\CSF')) {
             \CSF::createOptions($this->prefix, array(
                 'menu_title' => 'Settings',
-                'menu_slug' => 'ytp_options',
+                'menu_slug' => 'ytplayer-settings',
                 'menu_parent' => 'edit.php?post_type=ytplayer',
                 'menu_type' => 'submenu',
                 'theme' => 'light',
                 // 'data_type' => 'unserialize',
                 'show_all_options' => false,
                 'save_defaults' => true,
-                // 'framework_class' => 'ytp_options',
                 'framework_title' => 'Settings',
                 'show_bar_menu' => false,
                 // 'menu_capability' => 'edit_posts'
@@ -69,12 +68,12 @@ class Settings {
                     // Markup is fixed; only the plain texts are translated (and escaped).
                     'content' => '<div style="background-color: #e9eaec; padding: 15px 20px; margin-bottom: 20px; border-radius: 4px;">
                             <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
-                                <code id="ytp-quick-shortcode" style="background: #ffffff; padding: 6px 12px; border: 1px solid #3567d6; color: #3567d6; font-size: 14px; border-radius: 2px;">[ytp]' . esc_html__('Your Video URL', 'yt-player') . '[/ytp]</code>
-                                <button type="button" style="background: transparent; border: none; cursor: pointer; padding: 0; color: #1e1e1e; display: flex; align-items: center;" data-ytp-copy="' . esc_attr('[ytp]' . __('Your Video URL', 'yt-player') . '[/ytp]') . '" data-ytp-copy-label="ytp-quick-shortcode" title="' . esc_attr__('Copy to clipboard', 'yt-player') . '">
+                                <code id="ytplayer-quick-shortcode" style="background: #ffffff; padding: 6px 12px; border: 1px solid #3567d6; color: #3567d6; font-size: 14px; border-radius: 2px;">[ytplayer_video]' . esc_html__('Your Video URL', 'yt-player') . '[/ytplayer_video]</code>
+                                <button type="button" style="background: transparent; border: none; cursor: pointer; padding: 0; color: #1e1e1e; display: flex; align-items: center;" data-ytplayer-copy="' . esc_attr('[ytplayer_video]' . __('Your Video URL', 'yt-player') . '[/ytplayer_video]') . '" data-ytplayer-copy-label="ytplayer-quick-shortcode" title="' . esc_attr__('Copy to clipboard', 'yt-player') . '">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 </button>
                             </div>
-                            <span style="font-size: 14px; color: #3c434a; display: block;">' . esc_html__('Simply copy the shortcode above and place your YouTube video URL between the [ytp] and [/ytp] tags. You can paste it in any post or page.', 'yt-player') . '</span>
+                            <span style="font-size: 14px; color: #3c434a; display: block;">' . esc_html__('Simply copy the shortcode above and place your YouTube video URL between the [ytplayer_video] and [/ytplayer_video] tags. You can paste it in any post or page. Older [ytp] shortcodes keep working.', 'yt-player') . '</span>
                         </div>',
                 ),
                 array(

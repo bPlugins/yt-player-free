@@ -51,23 +51,12 @@
     }
   }
 
-  &.left {
-    justify-content: left;
-  }
-
-  &.center {
-    justify-content: center;
-  }
-
-  &.right {
-    justify-content: right;
-  }
 }
 
 // Everything below applies only inside this plugin's own player (.ytPlayer), so other
 // Plyr players on the page (including the [ytp] shortcode players) are not affected.
 .ytPlayer {
-  .hideYoutubeUI {
+  .ytplayer-hide-yt-ui {
     // The oversized/shifted iframe below only hides YouTube's UI (title bar,
     // Share button, etc.) if its overflow is clipped - without this the iframe
     // just renders past the wrapper's edges and that UI stays visible.
@@ -81,13 +70,13 @@
     }
   }
 
-  .custom-overlay img {
+  .ytplayer-brand-logo img {
     height: auto;
   }
 
   // The preset preview puts both classes on the same element.
-  .hideControlsWhenPause .plyr--paused:not(.plyr--loading) .plyr__controls,
-  &.hideControlsWhenPause .plyr--paused:not(.plyr--loading) .plyr__controls {
+  .ytplayer-hide-controls-paused .plyr--paused:not(.plyr--loading) .plyr__controls,
+  &.ytplayer-hide-controls-paused .plyr--paused:not(.plyr--loading) .plyr__controls {
     opacity: 0;
     transition: opacity 0.5s;
   }
@@ -107,12 +96,12 @@
     transform: scale(1.02);
   }
 
-  .plyr__poster.show {
+  .plyr__poster.ytplayer-poster-visible {
     opacity: 1;
     display: block !important;
   }
 
-  .ytWrapper.floating-player {
+  .ytWrapper.ytplayer-floating {
     position: fixed !important;
     bottom: 20px !important;
     right: 20px !important;
@@ -126,18 +115,14 @@
     overflow: hidden !important;
   }
 
-  .floating-player .ytWrapper {
+  .ytplayer-floating .ytWrapper {
     width: 100%;
     height: 100%;
   }
 
-  .floating-player {
+  .ytplayer-floating {
     .plyr__time--duration,
-    .custom-overlay,
-    [data-plyr="rewind"],
-    [data-plyr="restart"],
-    [data-plyr="download"],
-    [data-plyr="fast-forward"] {
+    .ytplayer-brand-logo {
       display: none;
     }
 
@@ -146,7 +131,7 @@
     }
   }
 
-  .close-mini-player {
+  .ytplayer-close-mini {
     position: absolute;
     top: 5px;
     right: 5px;

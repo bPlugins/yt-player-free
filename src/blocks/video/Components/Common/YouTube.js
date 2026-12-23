@@ -1,5 +1,6 @@
 import { setAutoFreeze } from "immer";
 import { useEffect, useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
 
 setAutoFreeze(false);
 
@@ -71,7 +72,12 @@ const whenYouTubeApiReady = (cb) => {
   return () => clearInterval(timer);
 };
 
-const YouTube = ({ attributes, className, preset }) => {
+// Only an http(s) image address is used for the brand logo.
+const safeImageUrl = (value) => (typeof value === "string" && /^https?:\/\//i.test(value.trim()) ? value.trim() : "");
+
+// withId: the block editor puts the block id on this element; on the front end the block
+// wrapper printed by render.php already has it, so it is not repeated here.
+const YouTube = ({ attributes, className, preset, withId = true }) => {
   const {
     align = "",
     uniqueId,
@@ -80,7 +86,8 @@ const YouTube = ({ attributes, className, preset }) => {
     thumbnail,
     customBanner = {},
   } = attributes;
-  const { isBrandLogo = false, brandUrl = "" } = brandLogo;
+  const { isBrandLogo = false } = brandLogo;
+  const brandUrl = safeImageUrl(brandLogo.brandUrl);
   const { isCustomBanner = false, bannerUrl = "" } = customBanner;
 
   const [isFloating, setIsFloating] = useState(false);
@@ -181,11 +188,11 @@ const YouTube = ({ attributes, className, preset }) => {
       player = new Plyr(embedEl, options);
       playerRef.current = player;
 
-      window.allYTPlyrInstances = window.allYTPlyrInstances || [];
-      window.allYTPlyrInstances.push(player);
+      window.ytplayerInstances = window.ytplayerInstances || [];
+      window.ytplayerInstances.push(player);
 
       player.on("play", () => {
-        window.allYTPlyrInstances.forEach((p) => {
+        window.ytplayerInstances.forEach((p) => {
           if (p !== player && p.playing) {
             try {
               p.pause();
@@ -214,7 +221,7 @@ const YouTube = ({ attributes, className, preset }) => {
       } catch (e) {
         /* ignore */
       }
-      window.allYTPlyrInstances = (window.allYTPlyrInstances || []).filter(
+      window.ytplayerInstances = (window.ytplayerInstances || []).filter(
         (p) => p !== player,
       );
       if (playerRef.current === player) {
@@ -320,10 +327,10 @@ const YouTube = ({ attributes, className, preset }) => {
           containerRef.current.style.height = `${containerRef.current.offsetHeight}px`;
         }
         setIsFloating(true);
-        wrapper.classList.add("floating-player");
+        wrapper.classList.add("ytplayer-floating");
       } else {
         setIsFloating(false);
-        wrapper.classList.remove("floating-player");
+        wrapper.classList.remove("ytplayer-floating");
         containerRef.current.style.height = '';
       }
     };
@@ -348,12 +355,12 @@ const YouTube = ({ attributes, className, preset }) => {
   return (
     <div
       ref={containerRef}
-      id={uniqueId}
-      className={`ytPlayer ${align} ${className}`}
+      id={withId ? uniqueId : undefined}
+      className={`ytPlayer ${align ? `ytplayer-align-${align}` : ""} ${className || ""}`}
     >
       <div
-        className={`ytWrapper ${isFloating ? "floating-player" : ""} ${isHideYoutubeUI ? "hideYoutubeUI" : ""} ${(hasSelectedPreset && preset?.preset?.hideControlsWhenPause !== undefined ? (preset.preset.hideControlsWhenPause == "1" || preset.preset.hideControlsWhenPause === true) : attributes.hideControlsWhenPause)
-            ? "hideControlsWhenPause"
+        className={`ytWrapper ${isFloating ? "ytplayer-floating" : ""} ${isHideYoutubeUI ? "ytplayer-hide-yt-ui" : ""} ${(hasSelectedPreset && preset?.preset?.hideControlsWhenPause !== undefined ? (preset.preset.hideControlsWhenPause == "1" || preset.preset.hideControlsWhenPause === true) : attributes.hideControlsWhenPause)
+            ? "ytplayer-hide-controls-paused"
             : ""
           } `}
         style={{
@@ -374,7 +381,7 @@ const YouTube = ({ attributes, className, preset }) => {
           ></iframe>
 
           <div
-            className={`plyr__poster ${showPoster ? "show" : ""}`}
+            className={`plyr__poster ${showPoster ? "ytplayer-poster-visible" : ""}`}
             style={{
               backgroundImage: `url(${isCustomBanner ? bannerUrl : finalThumbnail
                 })`,
@@ -384,16 +391,16 @@ const YouTube = ({ attributes, className, preset }) => {
         </div>
 
         {isBrandLogo && brandUrl && (
-          <div className="custom-overlay">
-            <img src={brandUrl} alt="Brand Logo" />
+          <div className="ytplayer-brand-logo">
+            <img src={brandUrl} alt="" />
           </div>
         )}
 
         {isFloating && (
           <button
-            className="close-mini-player"
+            className="ytplayer-close-mini"
             onClick={closeMiniPlayer}
-            aria-label="Close"
+            aria-label={__("Close the mini player", "yt-player")}
           >
             <svg
               width="12"

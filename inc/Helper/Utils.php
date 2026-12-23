@@ -91,9 +91,20 @@ class Utils{
         }
 
         if($boolean){
-            return (boolean) $result;
+            return (bool) $result;
         }
         return $result;
+    }
+
+    /**
+     * Pricing link: the dashboard's pricing tab for users who can open it (manage_options),
+     * the public pricing page for everyone else (Editors would get a 403 on the dashboard).
+     */
+    public static function pricingUrl() {
+        if (current_user_can('manage_options')) {
+            return admin_url('edit.php?post_type=ytplayer&page=ytplayer-dashboard#/pricing');
+        }
+        return 'https://bplugins.com/products/yt-player/pricing';
     }
 
     /**
@@ -101,14 +112,14 @@ class Utils{
      */
     public static function proFeatureHtml($features, $pricing_url = '') {
         if (empty($pricing_url)) {
-            $pricing_url = admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing');
+            $pricing_url = self::pricingUrl();
         }
         $html = '
-        <div class="ytp-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-            <h4 class="ytp-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
+        <div class="ytplayer-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+            <h4 class="ytplayer-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
                 <span>🚀</span> ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
             </h4>
-            <ul class="ytp-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
+            <ul class="ytplayer-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
         foreach ($features as $title => $desc) {
             $html .= '
                 <li style="font-size: 14px; line-height: 1.5; color: #4a5568; display: flex; align-items: baseline; gap: 10px;">

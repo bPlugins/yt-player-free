@@ -40,13 +40,16 @@ class YTPlayer{
     public function enqueue_admin_scripts() {
         global $typenow;
         if ($typenow === 'ytplayer') { 
+            $asset_file = plugin_dir_path( dirname( __DIR__ ) ) . 'build/post.asset.php';
+            $asset      = file_exists( $asset_file ) ? include $asset_file : array( 'dependencies' => array( 'wp-i18n' ), 'version' => YTPLAYER_PLUGIN_VERSION );
             wp_enqueue_script(
                 'yt-player-admin-copy',
                 YTPLAYER_PLUGIN_DIR . 'build/post.js',
-                ['jquery'],
-                YTPLAYER_PLUGIN_VERSION,
+                $asset['dependencies'],
+                $asset['version'],
                 true
             );
+            wp_set_script_translations( 'yt-player-admin-copy', 'yt-player', plugin_dir_path( dirname( __DIR__ ) ) . 'languages' );
         }
     }
 
@@ -103,15 +106,18 @@ class YTPlayer{
                 ),
                 'public' => false,
                 'show_ui' => true, 									
-                'publicly_queryable' => true,
+                // Players are shown only through the block or the [ytplayer] shortcode, never as pages of their own.
+                'publicly_queryable' => false,
                 'exclude_from_search' => true,
                 'menu_position' => 81,
                 'menu_icon' => set_url_scheme( YTPLAYER_PLUGIN_DIR . 'assets/img/icon.png' ),
                 'has_archive' => false,
                 'hierarchical' => false,
                 'capability_type' => 'page',
-                'rewrite' => array( 'slug' => 'ytplayer' ),
+                'rewrite' => false,
+                // The block editor needs the REST route; it is limited to users who can edit players.
                 'show_in_rest' => true,
+                'rest_controller_class' => '\\YTPlayer\\PostType\\RestController',
                 'supports' => array( 'title', 'editor' ),
                 'template' => [
                     ['yt-player/parent']
@@ -138,12 +144,12 @@ class YTPlayer{
             $id = $post->ID;
             $shortcode = "[ytplayer id='" . esc_attr($id) . "']";
         ?>
-        <div class="ytp_shortcode_box_after_title">
+        <div class="ytplayer-shortcode-box">
             <label><?php esc_html_e('Copy and paste this shortcode into your posts, pages and widget', 'yt-player'); ?></label>
-            <div class="shortcode_area">
-                <button class="button button-bplugins button-large ytp_shortcode_copy_btn"
-                        data-shortcode="<?php echo esc_attr($shortcode) ?>"><span class="copy-text"><?php echo esc_html($shortcode); ?></span></button>
-                <svg class='ytp_shortcode_copy_btn' data-type="icon"
+            <div class="ytplayer-shortcode-area">
+                <button class="button button-bplugins button-large ytplayer-shortcode-copy"
+                        data-shortcode="<?php echo esc_attr($shortcode) ?>"><span class="ytplayer-copy-text"><?php echo esc_html($shortcode); ?></span></button>
+                <svg class='ytplayer-shortcode-copy' data-type="icon"
                      data-shortcode='<?php echo esc_attr($shortcode) ?>'
                      width='22px' height='22px' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
                     <path
@@ -161,8 +167,8 @@ class YTPlayer{
     // CREATE TWO FUNCTIONS TO HANDLE THE COLUMN
     function columns_head_only($defaults) {
         unset($defaults['date']);
-        $defaults['shortcode'] = 'ShortCode';
-        $defaults['date'] = 'Date';
+        $defaults['shortcode'] = __('ShortCode', 'yt-player');
+        $defaults['date'] = __('Date', 'yt-player');
         return $defaults;
     }
 
@@ -170,14 +176,14 @@ class YTPlayer{
 {
     if ($column_name == 'shortcode') {
         echo '
-        <div id="bPlAdminShortcode-' . esc_attr($post_ID) . '" class="ytp_front_shortcode" style="position: relative; display: inline-block;">
+        <div class="ytplayer-front-shortcode" data-player-id="' . esc_attr($post_ID) . '" style="position: relative; display: inline-block;">
             <input 
                 readonly 
                 style="text-align: center; border: none; outline: none; background-color: #1e8cbe; color: #fff; padding: 4px 10px; border-radius: 3px; cursor: pointer;" 
                 value="[ytplayer id=' . esc_attr($post_ID) . ']"
             />
-            <span class="tooltip" style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; padding: 3px 6px; border-radius: 3px; font-size: 12px; visibility: hidden; opacity: 0; transition: opacity 0.3s;">
-                Copy to Clipboard
+            <span class="ytplayer-tooltip" style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; padding: 3px 6px; border-radius: 3px; font-size: 12px; visibility: hidden; opacity: 0; transition: opacity 0.3s;">
+                ' . esc_html__('Copy to Clipboard', 'yt-player') . '
             </span>
         </div>';
     }

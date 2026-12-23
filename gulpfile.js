@@ -28,6 +28,7 @@ exports.bundle = () => {
       "!webpack.config copy.js",
       "!webpack.config.js",
       "!babel.config.js",
+      "!phpcs.xml.dist",
       "!bin/**",
       // Inlined into build/dashboard.js at build time.
       "!assets/img/banner.svg",

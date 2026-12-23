@@ -1,6 +1,7 @@
 {
   "apiVersion": 3,
   "name": "yt-player/parent",
+  "textdomain": "yt-player",
   "title": "Youtube Player Container",
   "icon": "format-video",
   "category": "media",
@@ -11,10 +12,5 @@
     "html": false
   },
   "attributes": {},
-  "example": {
-    "attributes": {
-      "preview": true
-    }
-  },
   "editorScript": "file:./index.js"
 }

@@ -1,10 +1,10 @@
 import { useEffect } from "@wordpress/element";
+import { select } from "@wordpress/data";
 import { useBlockProps } from "@wordpress/block-editor";
 import { Placeholder } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import { setAutoFreeze } from "immer";
 
-import { dataParser } from "../../../../lib/wp-utils";
 import Settings from "../Backend/Settings/Settings";
 import Preset from "/src/blocks/Preset/Preset";
 
@@ -22,8 +22,17 @@ const Edit = (props) => {
   // eslint-disable-next-line no-unused-vars
 
   useEffect(() => {
-    // create unique id
-    setAttributes({ uniqueId: `yt${clientId.substr(0, 8)}` });
+    // A block gets a new id only when it has none or when another block on the page already
+    // uses it (a copied block). Opening a saved post leaves the id alone, so the post is not changed.
+    const { getClientIdsWithDescendants, getBlockAttributes } = select("core/block-editor");
+    const { uniqueId } = attributes;
+    const isTaken = uniqueId && getClientIdsWithDescendants().some(
+      (id) => id !== clientId && getBlockAttributes(id)?.uniqueId === uniqueId,
+    );
+    // "yt-player" is the default value in block.json, so a new block always gets its own id.
+    if (!uniqueId || "yt-player" === uniqueId || isTaken) {
+      setAttributes({ uniqueId: `yt${clientId.substr(0, 8)}` });
+    }
   }, []);
 
   useEffect(() => {
@@ -34,21 +43,6 @@ const Edit = (props) => {
       setPreset({ id: presetID || "1", preset: {} });
     }
   }, [presetID, presets, attributes.presetUpdateKey]);
-
-  useEffect(() => {
-    if (presets && presets.length) {
-      const presetData = dataParser(
-        presets?.find((item) => item.id == presetID) || presets?.[0] || {},
-      );
-      if (JSON.stringify(attributes.presetData) !== JSON.stringify(presetData)) {
-        setAttributes({ presetData });
-      }
-    }
-  }, [
-    presetID,
-    presets,
-    attributes.presetUpdateKey,
-  ]);
 
   const blockProps = useBlockProps();
 

@@ -1,7 +1,7 @@
 const { __ } = wp.i18n;
 const { PanelBody, PanelRow, FormToggle } = wp.components;
 import "../../../../bpl-tools/Components/style.scss";
-import Notice from "../../../../bpl-tools/Components/Notice";
+import ProNotice from "../components/ProNotice";
 
 const BControls = ({ setPreset, preset }) => {
   const { controls = [] } = preset?.preset?.options || [];
@@ -60,12 +60,12 @@ const BControls = ({ setPreset, preset }) => {
           </PanelRow>
         );
       })}
-      <Notice status="premium" isIcon={true}>
+      <ProNotice>
           {__(
             "Restart, Rewind, and Fast Forward controls are available in the Pro version.",
             "yt-player"
           )}
-        </Notice>
+        </ProNotice>
     </PanelBody>
   );
 };

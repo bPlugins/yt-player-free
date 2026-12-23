@@ -23,7 +23,7 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
 
       $inline_class = ( $args['inline'] ) ? ' class="csf--inline-list"' : '';
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       if ( isset( $this->field['options'] ) ) {
 
@@ -85,7 +85,7 @@ if ( ! class_exists( 'CSF_Field_radio' ) ) {
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 

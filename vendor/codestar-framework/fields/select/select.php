@@ -28,7 +28,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
       $this->value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       if ( isset( $this->field['options'] ) ) {
 
@@ -116,7 +116,7 @@ if ( ! class_exists( 'CSF_Field_select' ) ) {
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 

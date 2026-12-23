@@ -18,7 +18,8 @@ if ( ! class_exists( 'CSF_Field_content' ) ) {
 
       if ( ! empty( $this->field['content'] ) ) {
 
-        echo $this->field['content'];
+        // bPlugins change: printed through wp_kses() (keeps the copy button and its SVG icon).
+        echo wp_kses( $this->field['content'], csf_allowed_html() );
 
       }
 

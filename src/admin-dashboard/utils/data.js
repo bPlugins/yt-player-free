@@ -40,6 +40,20 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
+        version: "2.1.10 - 23 Dec, 2026",
+        type: "fix",
+        list: [
+            "<strong>Security:</strong> Block styles accept only plain CSS values, the front end prints only the block settings the player needs, and the settings framework escapes its output and checks the nonce before it reads a request.",
+            "<strong>Security:</strong> Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.",
+            "<strong>Fix:</strong> The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.",
+            "<strong>Fix:</strong> Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.",
+            "<strong>New:</strong> [ytplayer_video] works like [ytp]; [ytp] keeps working.",
+            "<strong>Update:</strong> SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.",
+            "<strong>Tweak:</strong> Class names, admin page names and scripts use the \"ytplayer\" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.",
+            "<strong>Removed:</strong> Lock and crown icons on Pro notes, unused files, styles and script dependencies.",
+        ],
+      },
+      {
         version: "2.1.9 - 14 Dec, 2026",
         type: "fix",
         list: [
@@ -50,7 +64,7 @@ export const dashboardInfo = (info) => {
             "<strong>Fix:</strong> Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.",
             "<strong>Fix:</strong> Player files load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.",
             "<strong>Update:</strong> Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.",
-            "<strong>Tweak:</strong> Code names use the \"YTPlayer\" / \"yt-player\" prefix; stored settings and shortcodes are unchanged. Pro notes say \"Available in YT Player Pro\".",
+            "<strong>Tweak:</strong> PHP namespaces, handles and the main option screens use the \"YTPlayer\" / \"yt-player\" prefix; stored settings and shortcodes are unchanged. Pro notes say \"Available in YT Player Pro\".",
             "<strong>Removed:</strong> The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.",
         ],
       },
@@ -79,7 +93,7 @@ export const dashboardInfo = (info) => {
         version: "2.1.5 - 12 Nov, 2026",
         type: "fix",
         list: [
-          "<strong>Fix:</strong> Resolved an issue where Hide YouTube UI and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.",
+          "<strong>Fix:</strong> Resolved an issue where Hide YouTube UI (Pro) and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.",
           "<strong>Update:</strong> Updated the Freemius SDK to the latest version (2.13.5).",
           "<strong>Improvement:</strong> Replaced a third-party loading-spinner dependency with a lightweight built-in version and tidied up code annotations, resolving issues flagged by the WordPress Plugin Check tool.",
         ],
@@ -112,7 +126,7 @@ export const dashboardInfo = (info) => {
           "<strong>Security:</strong> Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.",
           "<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings. Restart, Rewind and Fast Forward controls are part of YT Player Pro.",
           "<strong>Fix:</strong> Cleaned up default player control schema to exclude Pro controls by default on Free player instances.",
-          "<strong>Fix:</strong> Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping.",
+          "<strong>Fix:</strong> (Pro) Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping.",
           "<strong>Fix:</strong> Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.",
           "<strong>Fix:</strong> Separated preset overlay background color priority from global admin brand color for accurate custom background rendering.",
           "<strong>Update:</strong> Pro controls appear when YT Player Pro is active, without a page reload.",
@@ -170,7 +184,7 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 3,
             title: 'Configure Player',
-            body: 'Customize the player controls, colors, and layout in the sidebar panel.',
+            body: 'Pick the controls with a preset and set the width in the sidebar. Set the brand colour under <strong>YT Player &gt; Settings</strong>.',
           },
           {
             num: 4,
@@ -265,7 +279,6 @@ export const demoInfo = {
           <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
         </svg>
       ),
-      type: "iframe",
     },
     {
       title: "Preview With Play Button",
@@ -275,7 +288,6 @@ export const demoInfo = {
           <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
         </svg>
       ),
-      type: "iframe",
     },
     {
       title: "Custom Logo and Thumbnail (Pro)",
@@ -285,7 +297,6 @@ export const demoInfo = {
           <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
         </svg>
       ),
-      type: "iframe",
     },
     {
       title: "Play Button Hide Preview",
@@ -295,7 +306,6 @@ export const demoInfo = {
           <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
         </svg>
       ),
-      type: "iframe",
     },
     {
       title: "Hide YouTube UI (Pro)",
@@ -305,7 +315,6 @@ export const demoInfo = {
           <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
         </svg>
       ),
-      type: "iframe",
     },
     {
       title: "Timeline Video Preview (Pro)",
@@ -315,7 +324,6 @@ export const demoInfo = {
           <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
         </svg>
       ),
-      type: "iframe",
     },
   ],
 };
@@ -392,7 +400,7 @@ export const productInfo = {
                     "title": "Keyboard &amp; Accessibility Support"
                 },
                 {
-                    "title": "Floating Mini Player While Scrolling"
+                    "title": "Floating Mini Player While Scrolling (block)"
                 },
                 {
                     "title": "Save Preset Design"

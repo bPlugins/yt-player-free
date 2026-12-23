@@ -18,7 +18,7 @@ if ( ! class_exists( 'CSF_Field_color_group' ) ) {
 
       $options = ( ! empty( $this->field['options'] ) ) ? $this->field['options'] : array();
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       if ( ! empty( $options ) ) {
         foreach ( $options as $key => $option ) {
@@ -34,7 +34,7 @@ if ( ! class_exists( 'CSF_Field_color_group' ) ) {
         }
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 

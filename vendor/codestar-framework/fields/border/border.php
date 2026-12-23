@@ -63,7 +63,7 @@ if ( ! class_exists( 'CSF_Field_border' ) ) {
 
       $value = wp_parse_args( $this->value, $default_value );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       echo '<div class="csf--inputs" data-depend-id="'. esc_attr( $this->field['id'] ) .'">';
 
@@ -125,7 +125,7 @@ if ( ! class_exists( 'CSF_Field_border' ) ) {
         echo '</div>';
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 

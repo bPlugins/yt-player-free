@@ -33,15 +33,32 @@ class Presets {
                 $preset = $decoded;
             }
         }
-        $args['preset'] = maybe_serialize( $preset );
+
+        // A preset is always saved with its settings. A request without them may only rename an existing
+        // preset; it never empties the stored settings.
+        if ( is_array( $preset ) && ! empty( $preset ) ) {
+            $args['preset'] = maybe_serialize( $preset );
+        } else {
+            unset( $args['preset'] );
+        }
 
         if(!isset($args['id'])){
+            if ( ! isset( $args['preset'] ) || empty( $args['name'] ) ) {
+                return new \WP_Error('invalid', 'A preset needs a name and its settings.');
+            }
             $wpdb->insert($table_name, $args); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             return $wpdb->insert_id;
-        }else {
-            return $wpdb->update($table_name, $args, ['id' => $args['id']]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         }
-        return false;
+
+        $id = absint( $args['id'] );
+        unset( $args['id'] );
+        if ( isset( $args['name'] ) && '' === $args['name'] ) {
+            unset( $args['name'] );
+        }
+        if ( ! $id || empty( $args ) ) {
+            return new \WP_Error('invalid', 'Nothing to save.');
+        }
+        return $wpdb->update($table_name, $args, ['id' => $id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     public function get($id){

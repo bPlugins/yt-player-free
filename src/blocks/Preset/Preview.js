@@ -50,7 +50,6 @@ const Preview = ({ uniqueId, preset }) => {
 
   return (
     <>
-      {/* <Watermark player={player} domRef={domRef} watermark={preset?.preset.watermark} uniqueId={uniqueId} /> */}
       <style dangerouslySetInnerHTML={{ __html: CSS }}></style>
       <div
         style={{
@@ -64,7 +63,7 @@ const Preview = ({ uniqueId, preset }) => {
           id={uniqueId}
           ref={domRef}
           className={`ytPreview ytWrapper ytPlayer ${
-            preset?.preset?.hideControlsWhenPause ? "hideControlsWhenPause" : ""
+            preset?.preset?.hideControlsWhenPause ? "ytplayer-hide-controls-paused" : ""
           }`}
         >
           <video></video>

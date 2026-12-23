@@ -9,6 +9,7 @@ import Preview from "./Preview";
 
 import "./style.scss";
 import { useEffect } from "@wordpress/element";
+import { dispatch } from "@wordpress/data";
 import presetSchema from "./presetSchema.json";
 import { useWPAjaxMutation, useWPAjaxQuery } from "../../lib/wp-utils";
 
@@ -35,14 +36,19 @@ const Preset = ({ attributes, setAttributes }) => {
 
   useEffect(() => {
     if (!isLoading) {
-      if (presets && Array.isArray(presets) && presets.length > 0) {
-        if (JSON.stringify(myPresets) !== JSON.stringify(presets)) {
-          setAttributes({ presets });
-        }
+      // The preset list is kept on the block only while editing (it is not saved with the post), so
+      // loading it is marked as not persistent and opening a post does not mark it as changed.
+      const { __unstableMarkNextChangeAsNotPersistent: markNotPersistent } = dispatch("core/block-editor");
+      const next = { presetsLoaded: true };
+      if (presets && Array.isArray(presets) && presets.length > 0 && JSON.stringify(myPresets) !== JSON.stringify(presets)) {
+        next.presets = presets;
+      }
+      if (typeof markNotPersistent === "function") {
+        markNotPersistent();
       }
       // Mark the fetch as settled so the Presets panel can stop showing its
       // loading spinner even when the request came back empty or forbidden.
-      setAttributes({ presetsLoaded: true });
+      setAttributes(next);
     }
   }, [isLoading, presets]);
 
@@ -85,7 +91,6 @@ const Preset = ({ attributes, setAttributes }) => {
         setAttributes({
           presets: updatedPresets,
           editingPresetID: response,
-          presetData: preset,
           presetUpdateKey: Date.now(), // Unique key to force re-render
         });
 
@@ -109,7 +114,7 @@ const Preset = ({ attributes, setAttributes }) => {
   return (
     <>
       {presetOpened && (
-        <Modal title={__("Preset", 'yt-player')} onRequestClose={() => setAttributes({ presetOpened: false })} className="ytpPresetModal" shouldCloseOnClickOutside={false}>
+        <Modal title={__("Preset", 'yt-player')} onRequestClose={() => setAttributes({ presetOpened: false })} className="ytplayer-preset-modal" shouldCloseOnClickOutside={false}>
           <TextControl value={preset.name || ""} placeholder={__("Type Preset Name", 'yt-player')} onChange={(name) => setPreset({ ...preset, name })} />
           <div className="ytpPreset">
             <div className="options">
@@ -125,7 +130,7 @@ const Preset = ({ attributes, setAttributes }) => {
               <div></div>
               <div>
                 {notice?.message && <span className={`notice ${notice.type}`}>{notice.message}</span>}
-                {isSaving && <div class="ytp_loader"></div>}
+                {isSaving && <div className="ytplayer-loader"></div>}
                 <Button disabled={isSaving} variant="primary" onClick={handleCreatePreset}>
                   {preset?.id ? __("Update", 'yt-player') : __("Create", 'yt-player')}
                 </Button>

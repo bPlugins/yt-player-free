@@ -3,8 +3,8 @@ import { __ } from "@wordpress/i18n";
 
 import BColor from "../../lib/wp-utils/components/BColor/BColor";
 import "../../../../bpl-tools/Components/style.scss";
-import Notice from "../../../../bpl-tools/Components/Notice";
 import BControls from "./BControls";
+import ProNotice from "../components/ProNotice";
 
 const Options = ({ preset, setPreset }) => {
   const { options, plyrStyle = {}, thumbInPause, hideYoutubeUI, hideControlsWhenPause } = preset?.preset || {};
@@ -20,12 +20,12 @@ const Options = ({ preset, setPreset }) => {
       <Panel>
         <BControls preset={preset} setPreset={setPreset} />
         <PanelBody title={__("Settings", 'yt-player')} initialOpen={false} className="bPlPanelBody">
-          <Notice status="premium" isIcon={true}>
+          <ProNotice>
               {__(
                 "Pro settings options like Repeat, Autoplay, Muted, Custom Seek Time, and Hide YouTube UI are available in the Pro version.",
                 "yt-player"
               )}
-            </Notice>
+            </ProNotice>
         </PanelBody>
 
         <PanelBody title={__("Style", 'yt-player')} initialOpen={false}>
@@ -39,12 +39,12 @@ const Options = ({ preset, setPreset }) => {
         </PanelBody>
 
         <PanelBody title={__("Large Play Button Style", 'yt-player')}>
-          <Notice status="premium" isIcon={true}>
+          <ProNotice>
               {__(
                 "Custom play button corner radius, padding, icon size, and background color are available in the Pro version.",
                 "yt-player"
               )}
-            </Notice>
+            </ProNotice>
         </PanelBody>
       </Panel>
     </>

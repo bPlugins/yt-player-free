@@ -41,35 +41,46 @@ class Initialize
             }
         }
 
-        // Also set on the shortcode players, so a site-wide .plyr rule from another plugin cannot override the brand colour.
-        Utils::addInlineStyle(':root,.ytp-player .plyr{--plyr-color-main:' . Utils::safeColor(Utils::getOptionDeep('ytp_option', 'brandColor', '#00affa')) . ';}');
+        // Only this plugin's own players get the brand colour; other Plyr players on the page keep theirs.
+        Utils::addInlineStyle('.ytplayer-player .plyr,.wp-block-yt-player-video .plyr{--plyr-color-main:' . Utils::safeColor(Utils::getOptionDeep('ytp_option', 'brandColor', '#00affa')) . ';}');
     }
 
 
 
     public function pluginsLoaded()
     {
-        // One-time update of players saved by old versions; runs on an admin request only.
+        // One-time update of players saved by old versions. It runs only for an administrator on an
+        // admin screen (never on admin-ajax.php), 200 players per request until all are done.
+        if (wp_doing_ajax() || !current_user_can('manage_options')) {
+            return;
+        }
+        // "ytp_import_ver" is a stored option name from earlier versions; it keeps its name.
         $imported_version = get_option('ytp_import_ver', 0);
         if ($imported_version < '1.0.0') {
-            Import::meta();
+            $imported = Import::meta();
 
             // Mark every player as made with the block editor, as earlier versions did on init.
             // "isGutenberg" is a stored meta key that YT Player Pro reads, so its name stays as it is.
             $player_ids = get_posts(array(
                 'post_type' => 'ytplayer',
                 'post_status' => 'any',
-                'posts_per_page' => -1,
+                'posts_per_page' => 200,
                 'fields' => 'ids',
                 'no_found_rows' => true,
+                'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+                    array(
+                        'key' => 'isGutenberg',
+                        'compare' => 'NOT EXISTS',
+                    ),
+                ),
             ));
             foreach ($player_ids as $player_id) {
-                if (!get_post_meta($player_id, 'isGutenberg', true)) {
-                    update_post_meta($player_id, 'isGutenberg', true);
-                }
+                update_post_meta($player_id, 'isGutenberg', true);
             }
 
-            update_option('ytp_import_ver', '1.0.0');
+            if ($imported < 200 && count($player_ids) < 200) {
+                update_option('ytp_import_ver', '1.0.0');
+            }
         }
     }
 }

@@ -272,7 +272,7 @@ if ( ! class_exists( 'CSF_Fields' ) ) {
 
       // Array search by "term"
       if ( ! empty( $term ) && ! empty( $options ) && ! empty( $array_search ) ) {
-        // bPlugins change: the search term is quoted, so it is matched as text and not read as a pattern.
+        // bPlugins change: the search text is matched as plain text, not as a regular expression.
         $options = preg_grep( '/'. preg_quote( $term, '/' ) .'/i', $options );
       }
 

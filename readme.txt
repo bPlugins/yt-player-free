@@ -1,9 +1,9 @@
 === Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch ===
-Contributors: bplugins, abuhayat, freemius, shamim10
+Contributors: bplugins, abuhayat, shamim10
 Tags: plyr, Youtube video player, youtube embed, video player, YouTube
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.1.9
+Stable tag: 2.1.10
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -21,7 +21,7 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 === Key Features – Free Version ===
 
 - **Gutenberg Block Support** - Includes a dedicated 'Video Player for YouTube' Gutenberg block for seamless block editor page building.
-- **Easy YouTube Embed with Shortcode** - Paste your YouTube URL inside [ytp]...[/ytp] or use [ytplayer id="..."] anywhere — posts, pages, sidebars, or custom templates.
+- **Easy YouTube Embed with Shortcode** - Paste your YouTube URL inside [ytplayer_video]...[/ytplayer_video] (the older [ytp]...[/ytp] works too) or use [ytplayer id="..."] anywhere — posts, pages, sidebars, or custom templates.
 - **Works with YouTube Video ID or URL** - Add either the full YouTube video link or just the 11-character video ID.
 - **Fully Responsive Layout** - Player adjusts automatically to fit desktop, tablet, and mobile screens seamlessly.
 - **Fullscreen & Keyboard Navigation** - Viewers can switch to full-screen mode and navigate easily using keyboard shortcuts.
@@ -29,7 +29,7 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 - **Control Customization** - Choose which controls to show or hide for basic playback.
 - **Presets** - Create, edit and save player presets in the block and reuse them on other videos.
 - **Floating Mini Player** - A video in the YouTube Player block keeps playing in a small corner window while visitors scroll down the page.
-- **Auto Play in the Shortcode** - `[ytp autoplay="1"]https://youtu.be/VIDEO_ID[/ytp]` starts the video when the page loads (browsers may block sound until the visitor interacts).
+- **Auto Play in the Shortcode** - `[ytplayer_video autoplay="1"]https://youtu.be/VIDEO_ID[/ytplayer_video]` starts the video when the page loads (browsers may block sound until the visitor interacts).
 - **Brand Colour** - Set the colour of the player controls for your site.
 
 === YT Player Pro ===
@@ -77,7 +77,7 @@ https://youtu.be/NGvVtSXcZK4
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.9`: https://github.com/bPlugins/yt-player-free/tree/v2.1.9).
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.10`: https://github.com/bPlugins/yt-player-free/tree/v2.1.10).
 
 How to build it:
 
@@ -88,7 +88,7 @@ How to build it:
 == External Services ==
 
 = YouTube, YouTube thumbnails and noembed.com =
-The player shows the YouTube video you choose. When a visitor opens a page with a player, the video loads from YouTube in a frame (youtube-nocookie.com, the privacy-enhanced mode, and the YouTube player API from youtube.com). The video thumbnail is loaded from img.youtube.com / i.ytimg.com, and the Plyr player asks noembed.com for the video title. These services receive the visitor's IP address and browser details, and the video ID. The plugin has no consent banner of its own; if your site needs consent for YouTube, use a consent plugin. The block editor also loads YouTube when you edit a player. The embed address includes the page address (as "origin"), which YouTube uses to connect the player API. The dashboard page only links to a tutorial video on YouTube; nothing is loaded until you click it.
+The player shows the YouTube video you choose. When a visitor opens a page with a player, the video loads from YouTube in a frame (youtube-nocookie.com, the privacy-enhanced mode, and the YouTube player API from youtube.com). The video thumbnail is loaded from img.youtube.com / i.ytimg.com, and the Plyr player asks noembed.com for the video title. These services receive the visitor's IP address and browser details, and the video ID. Even in privacy-enhanced mode, YouTube can set its own cookies or local storage (for example YSC and VISITOR_INFO1_LIVE) and the player can start loading video data from googlevideo.com when the page opens, before the visitor presses play. The plugin has no consent banner of its own; if your site needs consent for YouTube, use a consent plugin. The block editor also loads YouTube when you edit a player. The embed address includes the page address (as "origin"), which YouTube uses to connect the player API. The dashboard page only links to a tutorial video on YouTube; nothing is loaded until you click it.
 YouTube: Terms https://www.youtube.com/t/terms – Privacy Policy https://policies.google.com/privacy
 noembed.com (https://noembed.com/) is an open oEmbed service. The Plyr player sends it the YouTube video URL to read the video title, and it receives the visitor's IP address. noembed.com publishes no terms of service or privacy policy.
 
@@ -112,7 +112,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **License:** MIT
 * **Purpose:** The video player.
 
-= SweetAlert2 11.26.26 =
+= SweetAlert2 11.26.28 =
 
 * **GitHub:** [https://github.com/sweetalert2/sweetalert2](https://github.com/sweetalert2/sweetalert2)
 * **License:** MIT
@@ -122,8 +122,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 
 * **Source:** [http://codestarframework.com/](http://codestarframework.com/)
 * **License:** GPLv2 or later (the Premium edition has the same licence as the free edition on GitHub: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework))
-* **Purpose:** The options framework for the plugin's settings and player screens (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed, and permission checks were added; its select-option search accepts only the built-in option types; changes are marked "bPlugins").
-* **Includes:** flatpickr 4.6.9 (MIT, https://github.com/flatpickr/flatpickr) and Font Awesome Free 5.15.4 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – https://fontawesome.com/license/free), used on the settings screens and bundled locally.
+* **Purpose:** The options framework for the plugin's settings and player screens (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed; Chosen, flatpickr and Font Awesome were removed (section icons use WordPress Dashicons); permission checks, input sanitizing and output escaping were added; changes are marked "bPlugins").
+* **Includes:** jQuery Interdependencies 1.0 (MIT, field conditions) and serializeObject (MIT, form saving), inside `assets/js/plugins.js`.
 
 = Freemius SDK 2.13.5 =
 
@@ -134,8 +134,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 
 = Other JavaScript libraries (compiled into build/) =
 
-* **Immer 11.2.14** (MIT) – https://github.com/immerjs/immer
-* **React Router 7.18.7** (MIT) – https://github.com/remix-run/react-router
+* **Immer 11.2.26** (MIT) – https://github.com/immerjs/immer
+* **React Router 7.18.8** (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools 2.3.0 =
 * **Source / GitHub**: https://github.com/bPlugins/bpl-tools (tag v2.3.0)
@@ -162,6 +162,10 @@ You can play any YouTube video.
 
 You can publish unlimited video with YT player Plugin
 
+= What is left when I delete the plugin? =
+
+Your players, presets and settings stay in the database, so nothing is lost if you install the plugin again.
+
 = Where do I report security bugs found in this plugin? =
 
 Please report security bugs found in the source code of the Video Player for YouTube plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb62e-ed95-4c9a-b8cf-ecfa91845532). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
@@ -178,12 +182,22 @@ Please report security bugs found in the source code of the Video Player for You
 6. Shortcode list
 7. Shortcode settings: video and width
 8. Shortcode settings: controls
-9. Global settings for the [ytp] shortcode
+9. Global settings for the [ytplayer_video] shortcode
 10. Block settings
 11. YouTube Player block in the editor
 
 
 == Changelog ==
+
+= 2.1.10 - 23 Dec, 2026 =
+- **Security**: Block styles accept only plain CSS values, the front end prints only the block settings the player needs, and the settings framework escapes its output and checks the nonce before it reads a request.
+- **Security**: Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.
+- **Fix**: The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.
+- **Fix**: Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.
+- **New**: [ytplayer_video] works like [ytp]; [ytp] keeps working.
+- **Update**: SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.
+- **Tweak**: Class names, admin page names and scripts use the "ytplayer" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.
+- **Removed**: Lock and crown icons on Pro notes, unused files, styles and script dependencies.
 
 = 2.1.9 - 14 Dec, 2026 =
 - **Security**: The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field.
@@ -193,7 +207,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Fix**: Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.
 - **Fix**: Player files load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.
 - **Update**: Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.
-- **Tweak**: Code names use the "YTPlayer" / "yt-player" prefix; stored settings and shortcodes are unchanged. Pro notes say "Available in YT Player Pro".
+- **Tweak**: PHP namespaces, handles and the main option screens use the "YTPlayer" / "yt-player" prefix; stored settings and shortcodes are unchanged. Pro notes say "Available in YT Player Pro".
 - **Removed**: The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.
 
 = 2.1.8 - 2 Dec, 2026 =
@@ -206,7 +220,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Tweak**: Black Friday promotional banner and campaign notices (removed in 2.1.9).
 
 = 2.1.5 - 12 Nov, 2026 =
-- **Fix**: Resolved an issue where "Hide YouTube UI" and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.
+- **Fix**: Resolved an issue where "Hide YouTube UI" (Pro) and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.
 - **Update**: Updated the Freemius SDK to the latest version (2.13.5).
 - **Improvement**: Replaced a third-party loading-spinner dependency with a lightweight built-in version and tidied up code annotations, resolving issues flagged by the WordPress Plugin Check tool.
 
@@ -223,7 +237,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Security**: Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.
 - **Fix**: Aligned the Gutenberg Preset modal controls with the admin settings. Restart, Rewind and Fast Forward controls are part of YT Player Pro.
 - **Fix**: Cleaned up default player control schema to exclude Pro controls by default on Free player instances.
-- **Fix**: Resolved `hideYoutubeUI` boolean evaluation (`"false"` / `"0"` string handling) to prevent accidental YouTube UI hiding and iframe cropping.
+- **Fix**: (Pro) Resolved `hideYoutubeUI` boolean evaluation (`"false"` / `"0"` string handling) to prevent accidental YouTube UI hiding and iframe cropping.
 - **Fix**: Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.
 - **Fix**: Separated preset overlay background color priority from global admin brand color for accurate custom background rendering.
 - **Update**: Pro controls appear when YT Player Pro is active, without a page reload.

@@ -1,4 +1,4 @@
-.ytp_shortcode_box_after_title {
+.ytplayer-shortcode-box {
   display: flex;
   background: #d3d7db9a;
   padding: 5px 15px;
@@ -9,17 +9,17 @@
   border: 1px solid #ccc;
 }
 
-.ytp_shortcode_box_after_title label {
+.ytplayer-shortcode-box label {
   font-weight: 500;
   font-size: 1rem;
 }
 
-.ytp_shortcode_box_after_title .shortcode_area {
+.ytplayer-shortcode-box .ytplayer-shortcode-area {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.ytp_shortcode_box_after_title .shortcode_area svg {
+.ytplayer-shortcode-box .ytplayer-shortcode-area svg {
   cursor: pointer;
 }

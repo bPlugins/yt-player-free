@@ -1,22 +1,23 @@
-// ✅ Make sure it's globally accessible
-window.copyBPlAdminShortcode = async function (postID) {
-  const wrapper = document.querySelector(`#bPlAdminShortcode-${postID}`);
+import { __ } from "@wordpress/i18n";
+
+// Players list: copies the shortcode of one row.
+const copyRowShortcode = async function (wrapper) {
   if (!wrapper) return;
 
   const input = wrapper.querySelector("input");
-  const tooltip = wrapper.querySelector(".tooltip");
+  const tooltip = wrapper.querySelector(".ytplayer-tooltip");
   const text = input.value;
 
   try {
     await navigator.clipboard.writeText(text);
-    tooltip.textContent = "Copied!";
+    tooltip.textContent = __("Copied!", "yt-player");
     tooltip.style.opacity = 1;
     tooltip.style.visibility = "visible";
 
     setTimeout(() => {
       tooltip.style.opacity = 0;
       tooltip.style.visibility = "hidden";
-      tooltip.textContent = "Copy to Clipboard";
+      tooltip.textContent = __("Copy to Clipboard", "yt-player");
     }, 1500);
   } catch (err) {
     fallbackCopy(text, tooltip);
@@ -32,9 +33,9 @@ function fallbackCopy(text, tooltip) {
 
   try {
     document.execCommand("copy");
-    tooltip.textContent = "Successful Copied!";
+    tooltip.textContent = __("Copied!", "yt-player");
   } catch (err) {
-    tooltip.textContent = "Failed!";
+    tooltip.textContent = __("Copy failed", "yt-player");
   }
 
   tooltip.style.opacity = 1;
@@ -48,7 +49,7 @@ function fallbackCopy(text, tooltip) {
   setTimeout(() => {
     tooltip.style.opacity = 0;
     tooltip.style.visibility = "hidden";
-    tooltip.textContent = "Copy to Clipboard";
+    tooltip.textContent = __("Copy to Clipboard", "yt-player");
   }, 1500);
 
   document.body.removeChild(temp);
@@ -57,24 +58,22 @@ function fallbackCopy(text, tooltip) {
 
 // Shortcode column on the players list: copy on click (no inline onclick in the markup).
 document.addEventListener("click", function (e) {
-  const input = e.target.closest && e.target.closest(".ytp_front_shortcode input");
+  const input = e.target.closest && e.target.closest(".ytplayer-front-shortcode input");
   if (!input) return;
-  const wrapper = input.closest(".ytp_front_shortcode");
-  const id = wrapper && wrapper.id ? wrapper.id.replace("bPlAdminShortcode-", "") : "";
-  if (id) window.copyBPlAdminShortcode(id);
+  copyRowShortcode(input.closest(".ytplayer-front-shortcode"));
 });
 
-// Settings page "Quick Player": copy the [ytp] shortcode and show "Copied!" in the label for 2 seconds.
+// Settings page "Quick Player": copy the shortcode and show "Copied!" in the label for 2 seconds.
 document.addEventListener("click", function (e) {
-  const btn = e.target.closest && e.target.closest("[data-ytp-copy]");
+  const btn = e.target.closest && e.target.closest("[data-ytplayer-copy]");
   if (!btn) return;
   e.preventDefault();
-  const text = btn.getAttribute("data-ytp-copy");
-  const label = document.getElementById(btn.getAttribute("data-ytp-copy-label") || "");
+  const text = btn.getAttribute("data-ytplayer-copy");
+  const label = document.getElementById(btn.getAttribute("data-ytplayer-copy-label") || "");
   const showFeedback = () => {
     if (!label) return;
     const oldText = label.textContent;
-    label.textContent = "Copied!";
+    label.textContent = __("Copied!", "yt-player");
     setTimeout(() => { label.textContent = oldText; }, 2000);
   };
   const legacyCopy = () => {
@@ -95,18 +94,18 @@ document.addEventListener("click", function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
   document.body.addEventListener('click', function (e) {
-    const btn = e.target.closest('.ytp_shortcode_copy_btn');
+    const btn = e.target.closest('.ytplayer-shortcode-copy');
     if (!btn) return;
     
     e.preventDefault();
     const shortcode = btn.getAttribute('data-shortcode');
     if (shortcode) {
-      const span = btn.querySelector('.copy-text') || (btn.parentElement && btn.parentElement.querySelector('.copy-text'));
+      const span = btn.querySelector('.ytplayer-copy-text') || (btn.parentElement && btn.parentElement.querySelector('.ytplayer-copy-text'));
       const originalText = span ? span.textContent : '';
 
       const showSuccess = () => {
         if (span) {
-          span.textContent = 'Copied!';
+          span.textContent = __('Copied!', 'yt-player');
           setTimeout(() => { span.textContent = originalText; }, 1500);
         }
       };

@@ -36,6 +36,31 @@ if ( ! function_exists( 'csf_array_search' ) ) {
  * @version 1.0.0
  *
  */
+if ( ! function_exists( 'csf_allowed_html' ) ) {
+  /**
+   * bPlugins change: the tags and attributes the framework prints for its panels and form fields, for wp_kses().
+   * It is the post list plus form controls and simple SVG icons; data-* attributes are allowed by wp_kses() itself.
+   */
+  function csf_allowed_html() {
+    static $allowed = null;
+    if ( null !== $allowed ) {
+      return $allowed;
+    }
+    $attrs = array_fill_keys( array( 'class', 'id', 'style', 'title', 'name', 'value', 'type', 'checked', 'selected', 'disabled', 'readonly', 'placeholder', 'multiple', 'min', 'max', 'step', 'for', 'role', 'tabindex', 'autocomplete', 'href', 'target', 'rel', 'src', 'alt', 'width', 'height', 'rows', 'cols', 'aria-hidden', 'aria-label', 'data-*' ), true );
+    $svg   = array_fill_keys( array( 'class', 'xmlns', 'width', 'height', 'viewbox', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'aria-hidden', 'role', 'focusable' ), true );
+    $shape = array_fill_keys( array( 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'points', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'transform' ), true );
+    $allowed = wp_kses_allowed_html( 'post' );
+    foreach ( array( 'div', 'span', 'p', 'a', 'i', 'ul', 'li', 'label', 'small', 'strong', 'code', 'h4', 'img', 'input', 'select', 'option', 'optgroup', 'textarea', 'button' ) as $tag ) {
+      $allowed[ $tag ] = array_merge( isset( $allowed[ $tag ] ) ? $allowed[ $tag ] : array(), $attrs );
+    }
+    $allowed['svg'] = $svg;
+    foreach ( array( 'path', 'rect', 'circle', 'line', 'polyline', 'polygon', 'g' ) as $tag ) {
+      $allowed[ $tag ] = $shape;
+    }
+    return $allowed;
+  }
+}
+
 if ( ! function_exists( 'csf_timeout' ) ) {
   function csf_timeout( $timenow, $starttime, $timeout = 30 ) {
     return ( ( $timenow - $starttime ) < $timeout ) ? true : false;

@@ -203,9 +203,19 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     // set options
     public function set_options( $ajax = false ) {
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-      $response  = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
+      // bPlugins change: only the form's own keys are read, each unslashed and sanitized as it is read. Each field's
+      // own sanitize callback still runs below. The settings page has only plain-text fields (switches, numbers, hostnames).
+      if ( $ajax && ! empty( $_POST['data'] ) ) {
+        $response = json_decode( sanitize_text_field( wp_unslash( $_POST['data'] ) ), true );
+      } else {
+        $response = array();
+        foreach ( array( 'csf_options_nonce'. $this->unique, $this->unique, 'csf_transient', 'csf_import_data' ) as $request_key ) {
+          if ( isset( $_POST[ $request_key ] ) ) {
+            $response[ $request_key ] = map_deep( wp_unslash( $_POST[ $request_key ] ), 'sanitize_text_field' );
+          }
+        }
+      }
+      $response  = is_array( $response ) ? $response : array();
 
       // Set variables.
       $data      = array();
@@ -221,9 +231,8 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
         if ( ! $ajax && ! empty( $response[ 'csf_import_data' ] ) ) {
 
-          // XSS ok.
-          // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-          $import_data  = json_decode( wp_unslash( trim( $response[ 'csf_import_data' ] ) ), true );
+          // Already unslashed and sanitized when the request was read; each field is sanitized again below.
+          $import_data  = json_decode( trim( $response[ 'csf_import_data' ] ), true );
           $options      = ( is_array( $import_data ) && ! empty( $import_data ) ) ? $import_data : array();
           $importing    = true;
           $this->notice = esc_html__( 'Settings successfully imported.', 'yt-player' );
@@ -265,11 +274,6 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
               $field_id    = $field['id'];
               $field_value = isset( $options[$field_id] ) ? $options[$field_id] : '';
-
-              // Ajax and Importing doing wp_unslash already.
-              if ( ! $ajax && ! $importing ) {
-                $field_value = wp_unslash( $field_value );
-              }
 
               // Sanitize "post" request of field.
               if ( ! isset( $field['sanitize'] ) ) {
@@ -377,7 +381,17 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     // admin menu
     public function add_admin_menu() {
 
-      extract( $this->args );
+      // bPlugins change: read the menu arguments by name instead of extract().
+      $args            = $this->args;
+      $menu_type       = isset( $args['menu_type'] ) ? $args['menu_type'] : 'menu';
+      $menu_parent     = isset( $args['menu_parent'] ) ? $args['menu_parent'] : '';
+      $menu_title      = isset( $args['menu_title'] ) ? $args['menu_title'] : '';
+      $menu_capability = isset( $args['menu_capability'] ) ? $args['menu_capability'] : 'manage_options';
+      $menu_slug       = isset( $args['menu_slug'] ) ? $args['menu_slug'] : '';
+      $menu_icon       = isset( $args['menu_icon'] ) ? $args['menu_icon'] : null;
+      $menu_position   = isset( $args['menu_position'] ) ? $args['menu_position'] : null;
+      $menu_hidden     = isset( $args['menu_hidden'] ) ? $args['menu_hidden'] : false;
+      $sub_menu_title  = isset( $args['sub_menu_title'] ) ? $args['sub_menu_title'] : '';
 
       if ( $menu_type === 'submenu' ) {
 
@@ -496,7 +510,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
         echo '<div class="csf-header-inner">';
 
           echo '<div class="csf-header-left">';
-          echo '<h1>'. $this->args['framework_title'] .'</h1>';
+          echo '<h1>'. wp_kses_post( $this->args['framework_title'] ) .'</h1>';
           echo '</div>';
 
           echo '<div class="csf-header-right">';
@@ -504,7 +518,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
             $notice_class = ( ! empty( $this->notice ) ) ? 'csf-form-show' : '';
             $notice_text  = ( ! empty( $this->notice ) ) ? $this->notice : '';
 
-            echo '<div class="csf-form-result csf-form-success '. esc_attr( $notice_class ) .'">'. $notice_text .'</div>';
+            echo '<div class="csf-form-result csf-form-success '. esc_attr( $notice_class ) .'">'. wp_kses_post( $notice_text ) .'</div>';
 
             echo ( $this->args['show_form_warning'] ) ? '<div class="csf-form-result csf-form-warning">'. esc_html__( 'You have unsaved changes, save your changes!', 'yt-player' ) .'</div>' : '';
 
@@ -542,7 +556,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
                   echo '<li class="csf-tab-item">';
 
-                    echo '<a href="#tab='. esc_attr( $tab_id ) .'" data-tab-id="'. esc_attr( $tab_id ) .'" class="csf-arrow">'. $tab_icon . $tab['title'] . $tab_error .'</a>';
+                    echo '<a href="#tab='. esc_attr( $tab_id ) .'" data-tab-id="'. esc_attr( $tab_id ) .'" class="csf-arrow">'. wp_kses( $tab_icon . $tab['title'] . $tab_error, csf_allowed_html() ) .'</a>';
 
                     echo '<ul>';
 
@@ -552,7 +566,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
                       $sub_error = $this->error_check( $sub );
                       $sub_icon  = ( ! empty( $sub['icon'] ) ) ? '<i class="csf-tab-icon '. esc_attr( $sub['icon'] ) .'"></i>' : '';
 
-                      echo '<li><a href="#tab='. esc_attr( $sub_id ) .'" data-tab-id="'. esc_attr( $sub_id ) .'">'. $sub_icon . $sub['title'] . $sub_error .'</a></li>';
+                      echo '<li><a href="#tab='. esc_attr( $sub_id ) .'" data-tab-id="'. esc_attr( $sub_id ) .'">'. wp_kses( $sub_icon . $sub['title'] . $sub_error, csf_allowed_html() ) .'</a></li>';
 
                     }
 
@@ -562,7 +576,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
                 } else {
 
-                  echo '<li class="csf-tab-item"><a href="#tab='. esc_attr( $tab_id ) .'" data-tab-id="'. esc_attr( $tab_id ) .'">'. $tab_icon . $tab['title'] . $tab_error .'</a></li>';
+                  echo '<li class="csf-tab-item"><a href="#tab='. esc_attr( $tab_id ) .'" data-tab-id="'. esc_attr( $tab_id ) .'">'. wp_kses( $tab_icon . $tab['title'] . $tab_error, csf_allowed_html() ) .'</a></li>';
 
                 }
 
@@ -588,8 +602,8 @@ if ( ! class_exists( 'CSF_Options' ) ) {
               $section_slug   = ( ! empty( $section['title'] ) ) ? sanitize_title( $section_title ) : '';
 
               echo '<div class="csf-section hidden'. esc_attr( $section_onload . $section_class ) .'" data-section-id="'. esc_attr( $section_parent . $section_slug ) .'">';
-              echo ( $has_nav ) ? '<div class="csf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '';
-              echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. $section['description'] .'</div>' : '';
+              echo ( $has_nav ) ? '<div class="csf-section-title"><h3>'. wp_kses_post( $section_icon . $section_title ) .'</h3></div>' : '';
+              echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. wp_kses_post( $section['description'] ) .'</div>' : '';
 
               if ( ! empty( $section['fields'] ) ) {
 
@@ -641,7 +655,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
           echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="csf_transient[reset]" class="button csf-warning-primary csf-reset-all csf-confirm" value="'. ( ( $this->args['show_reset_section'] ) ? esc_html__( 'Reset All', 'yt-player' ) : esc_html__( 'Reset', 'yt-player' ) ) .'" data-confirm="'. esc_html__( 'Are you sure you want to reset all settings to default values?', 'yt-player' ) .'">' : '';
           echo '</div>';
 
-          echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="csf-copyright">'. $this->args['footer_text'] .'</div>' : '';
+          echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="csf-copyright">'. wp_kses_post( $this->args['footer_text'] ) .'</div>' : '';
 
           echo '<div class="clear"></div>';
           echo '</div>';
@@ -654,7 +668,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
         echo '<div class="clear"></div>';
 
-        echo ( ! empty( $this->args['footer_after'] ) ) ? $this->args['footer_after'] : '';
+        echo ( ! empty( $this->args['footer_after'] ) ) ? wp_kses_post( $this->args['footer_after'] ) : '';
 
       echo '</div>';
 

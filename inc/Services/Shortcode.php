@@ -11,7 +11,10 @@ use YTPlayer\Helper\Utils;
 class Shortcode {
 
     public function register(){
+        // Kept: [ytp] is used in posts since 1.4.2; renaming it would break them.
         add_shortcode('ytp', [$this, 'ytp']);
+        // The same player under a prefixed name, shown on the Settings page.
+        add_shortcode('ytplayer_video', [$this, 'ytp']);
         add_shortcode('ytplayer', [$this, 'ytplayer']);
     }
 
@@ -22,7 +25,7 @@ class Shortcode {
             return;
         }
         $added = true;
-        Utils::addInlineStyle('.ytp-hide-youtube-ui .plyr__video-wrapper iframe{position:absolute !important;top:-50% !important;height:200% !important;}');
+        Utils::addInlineStyle('.ytplayer-hide-yt-ui .plyr__video-wrapper iframe{position:absolute !important;top:-50% !important;height:200% !important;}');
     }
 
     public function ytp($atts, $content){
@@ -45,7 +48,7 @@ class Shortcode {
             return '';
         }
 
-        $selector = uniqid();
+        $element_id = wp_unique_id('ytplayer-video-');
         
         $width = Utils::getOptionDeep('ytp_option','width',['width' => 100, 'unit' => '%']);
         $controls = Utils::getOptionDeep('ytp_option', 'controls', []);
@@ -58,8 +61,8 @@ class Shortcode {
         
         ?>
         <div>
-            <div id="player<?php echo esc_attr($selector); ?>" class="ytp-player<?php echo $hideYoutubeUI ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;" data-options="<?php echo esc_attr(wp_json_encode($data_options)); ?>">
-                <div class="plyr__video-embed embed-container">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player<?php echo $hideYoutubeUI ? ' ytplayer-hide-yt-ui' : ''; ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;" data-options="<?php echo esc_attr(wp_json_encode($data_options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP)); ?>">
+                <div class="plyr__video-embed ytplayer-embed">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
                         allowfullscreen
@@ -116,10 +119,8 @@ class Shortcode {
             return false;
         }
         
-        // The first copy of a player keeps id="player{ID}"; a second copy on the same page gets a suffix, so ids stay unique.
-        static $rendered = array();
-        $rendered[$id] = isset($rendered[$id]) ? $rendered[$id] + 1 : 1;
-        $element_id = 'player' . $id . ($rendered[$id] > 1 ? '-' . $rendered[$id] : '');
+        // Every copy of a player on the page gets its own id.
+        $element_id = wp_unique_id('ytplayer-' . $id . '-');
 
         ob_start(); 
         $width = Utils::safeWidth(isset($option['width']) ? $option['width'] : []);
@@ -141,8 +142,8 @@ class Shortcode {
                     'loop' => ['active' => isset($option['loop']) ? (bool) $option['loop'] : false]
                 ];
             ?>
-            <div id="<?php echo esc_attr($element_id); ?>" class="ytp-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytp-hide-youtube-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options)) ?>">
-                <div class="plyr__video-embed embed-container">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytplayer-hide-yt-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP)) ?>">
+                <div class="plyr__video-embed ytplayer-embed">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
                         allowfullscreen

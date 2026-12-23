@@ -42,7 +42,7 @@ if ( ! class_exists( 'CSF_Field_link_color' ) ) {
 
       $value = wp_parse_args( $this->value, $default_values );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       foreach ( $color_props as $color_prop_key => $color_prop_value ) {
 
@@ -59,7 +59,7 @@ if ( ! class_exists( 'CSF_Field_link_color' ) ) {
 
       }
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 

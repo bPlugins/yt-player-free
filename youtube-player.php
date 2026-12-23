@@ -36,7 +36,7 @@ class YTPlayer_Free_Blocks
         $editor_data = array_merge($player_data, [
             'ajaxURL' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('ytplayer_ajax_nonce'),
-            'pricingUrl' => admin_url('edit.php?post_type=ytplayer&page=dashboard#/pricing'),
+            'pricingUrl' => \YTPlayer\Helper\Utils::pricingUrl(),
         ]);
 
         wp_localize_script('yt-player-video-editor-script', 'ytplayerData', $editor_data);

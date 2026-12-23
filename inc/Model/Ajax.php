@@ -32,26 +32,28 @@ class Ajax{
     }
 
     public function prepareAjax(){
-        // Presets are read with GET and saved or deleted with POST. Only the keys
-        // the preset model uses are read, each one sanitized; the nonce is checked
-        // in proceedRequest().
-        // phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
-        $request = isset($_GET['nonce']) ? $_GET : $_POST;
+        // Presets are read, saved and deleted with POST requests. Each key the preset model uses is read on its
+        // own from $_POST and sanitized at the read; the nonce and the user's permission are checked in
+        // proceedRequest() before anything else happens.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing
         $this->params = array();
 
         foreach (array('nonce', 'model', 'method') as $key) {
-            if (isset($request[$key]) && is_scalar($request[$key])) {
-                $this->params[$key] = sanitize_text_field(wp_unslash($request[$key]));
+            if (isset($_POST[$key]) && is_scalar($_POST[$key])) {
+                $this->params[$key] = sanitize_text_field(wp_unslash($_POST[$key]));
             }
         }
-        if (isset($request['id']) && is_scalar($request['id']) && absint($request['id']) > 0) {
-            $this->params['id'] = absint($request['id']);
+        if (isset($_POST['id']) && is_scalar($_POST['id'])) {
+            $id = absint(wp_unslash($_POST['id']));
+            if ($id > 0) {
+                $this->params['id'] = $id;
+            }
         }
-        if (isset($request['name']) && is_scalar($request['name'])) {
-            $this->params['name'] = sanitize_text_field(wp_unslash($request['name']));
+        if (isset($_POST['name']) && is_scalar($_POST['name'])) {
+            $this->params['name'] = sanitize_text_field(wp_unslash($_POST['name']));
         }
-        if (isset($request['preset'])) {
-            $preset = wp_unslash($request['preset']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded and sanitized below.
+        if (isset($_POST['preset'])) {
+            $preset = wp_unslash($_POST['preset']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is sanitized by sanitizePreset() below.
             if (is_string($preset)) {
                 $preset = json_decode($preset, true);
             }
@@ -59,10 +61,9 @@ class Ajax{
                 $this->params['preset'] = self::sanitizePreset($preset);
             }
         }
-        // phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
 
-        echo wp_kses_post(wp_json_encode($this->proceedRequest()));
-        die();
+        wp_send_json($this->proceedRequest());
     }
 
     /**

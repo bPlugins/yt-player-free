@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     createRoot(blockNameEl).render(<>
       <Styles attributes={finalAttributes} preset={convertBooleansInObject(preset)} />
-      <YouTube attributes={finalAttributes} className="ytWrapper-view" preset={convertBooleansInObject(preset)} />
+      <YouTube attributes={finalAttributes} className="ytWrapper-view" withId={false} preset={convertBooleansInObject(preset)} />
     </>);
     blockNameEl?.removeAttribute("data-attributes");
   });

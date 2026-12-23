@@ -28,7 +28,7 @@ if ( ! class_exists( 'CSF_Field_repeater' ) ) {
 
       } else {
 
-        echo $this->field_before();
+        echo wp_kses( $this->field_before(), csf_allowed_html() );
 
         echo '<div class="csf-repeater-item csf-repeater-hidden" data-depend-id="'. esc_attr( $this->field['id'] ) .'">';
         echo '<div class="csf-repeater-content">';
@@ -90,7 +90,7 @@ if ( ! class_exists( 'CSF_Field_repeater' ) ) {
         echo '<div class="csf-repeater-alert csf-repeater-min">'. esc_html__( 'You cannot remove more.', 'yt-player' ) .'</div>';
         echo '<a href="#" class="button button-primary csf-repeater-add">'. $args['button_title'] .'</a>';
 
-        echo $this->field_after();
+        echo wp_kses( $this->field_after(), csf_allowed_html() );
 
       }
 

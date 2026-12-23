@@ -1,9 +1,9 @@
 /* eslint-disable no-console */
-// Re-trigger build
 document.addEventListener("DOMContentLoaded", () => {
-  window.allYTPlyrInstances = window.allYTPlyrInstances || [];
+  window.ytplayerInstances = window.ytplayerInstances || [];
 
-  document.querySelectorAll(".ytp-player").forEach((el) => {
+  // ".ytp-player" is the class of versions before 2.1.10: a page cache can still serve that markup.
+  document.querySelectorAll(".ytplayer-player, .ytp-player").forEach((el) => {
     let extraOptions = {};
     try {
       const dataOptions = el.getAttribute("data-options");
@@ -27,10 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     });
 
-    window.allYTPlyrInstances.push(player);
+    window.ytplayerInstances.push(player);
 
     player.on("play", () => {
-      window.allYTPlyrInstances.forEach((p) => {
+      window.ytplayerInstances.forEach((p) => {
         if (p !== player && p.playing) {
           try {
             p.pause();

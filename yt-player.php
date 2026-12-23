@@ -3,7 +3,7 @@
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
  * Plugin URI:  http://bplugins.com
  * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
- * Version: 2.1.9
+ * Version: 2.1.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3 or later
@@ -29,7 +29,7 @@ if (function_exists('ytp_fs')) {
         define('YTPLAYER_DIR_PATH', plugin_dir_path(__FILE__));
     }
     if (!defined('YTPLAYER_PLUGIN_VERSION')) {
-        define('YTPLAYER_PLUGIN_VERSION', '2.1.9');
+        define('YTPLAYER_PLUGIN_VERSION', '2.1.10');
     }
     if (!defined('YTPLAYER_IMPORT_VER')) {
         define('YTPLAYER_IMPORT_VER', '1.0.0');
@@ -67,7 +67,7 @@ if (function_exists('ytp_fs')) {
                         'has_paid_plans'      => true,
                         'menu'                => array(
                             'slug'           => 'edit.php?post_type=ytplayer',
-                            'first-path'     => 'edit.php?post_type=ytplayer&page=dashboard',
+                            'first-path'     => 'edit.php?post_type=ytplayer&page=ytplayer-dashboard',
                             'support'        => false,
                             'contact'        => false,
                             'affiliation'    => false,
@@ -89,6 +89,48 @@ if (function_exists('ytp_fs')) {
             ytp_fs()->add_filter('plugin_icon', function () {
                 return dirname(__FILE__) . '/assets/img/freemius-icon.png';
             });
+
+            // Freemius's notices (the opt-in reminder and account messages) show only on this plugin's own screens
+            // and on the Plugins screen, not on every admin page.
+            ytp_fs()->add_filter('show_admin_notice', function ($show, $msg) {
+                if (!$show || !function_exists('get_current_screen')) {
+                    return $show;
+                }
+                $screen = get_current_screen();
+                if (!$screen) {
+                    return $show;
+                }
+                return in_array($screen->id, array('plugins', 'plugins-network'), true)
+                    || 'ytplayer' === $screen->post_type
+                    || false !== strpos($screen->id, 'ytplayer')
+                    || false !== strpos($screen->id, 'yt-player');
+            }, 10, 2);
+
+            // Freemius forgets a "Skip" when the plugin is activated again and shows the opt-in once more. The
+            // choice is read before Freemius's own activation code (priority 10) and given back after it.
+            $ytplayer_activate_hook = 'activate_' . plugin_basename(__FILE__);
+            add_action($ytplayer_activate_hook, function () {
+                $GLOBALS['ytplayer_fs_skipped'] = ytp_fs()->is_anonymous();
+            }, 5);
+            add_action($ytplayer_activate_hook, function () {
+                if (!empty($GLOBALS['ytplayer_fs_skipped']) && !ytp_fs()->is_registered() && !ytp_fs()->is_anonymous()) {
+                    ytp_fs()->skip_connection();
+                }
+                // Activated with WP-CLI: no one is waiting in the browser, so the next admin page is not sent to the opt-in.
+                if (defined('WP_CLI') && WP_CLI) {
+                    delete_transient('fs_plugin_yt-player_activated');
+                }
+            }, 20);
+
+            // Only the first activation on a site opens the opt-in page; later activations stay on the Plugins screen.
+            ytp_fs()->add_filter('redirect_on_activation', function ($redirect) {
+                if (get_option('ytplayer_fs_redirected')) {
+                    return false;
+                }
+                update_option('ytplayer_fs_redirected', 1, false);
+                return $redirect;
+            });
+
             do_action('ytplayer_fs_loaded');
             // Old name of the hook above, kept for code that still listens to it.
             do_action_deprecated('ytp_fs_loaded', array(), '2.1.9', 'ytplayer_fs_loaded'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound

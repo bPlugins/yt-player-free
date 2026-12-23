@@ -20,7 +20,7 @@ if ( ! class_exists( 'CSF_Field_backup' ) ) {
       $nonce  = wp_create_nonce( 'csf_backup_nonce' );
       $export = add_query_arg( array( 'action' => 'csf-export', 'unique' => $unique, 'nonce' => $nonce ), admin_url( 'admin-ajax.php' ) );
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       echo '<textarea name="csf_import_data" class="csf-import-data"></textarea>';
       echo '<button type="submit" class="button button-primary csf-confirm csf-import" data-unique="'. esc_attr( $unique ) .'" data-nonce="'. esc_attr( $nonce ) .'">'. esc_html__( 'Import', 'yt-player' ) .'</button>';
@@ -30,7 +30,7 @@ if ( ! class_exists( 'CSF_Field_backup' ) ) {
       echo '<hr />';
       echo '<button type="submit" name="csf_transient[reset]" value="reset" class="button csf-warning-primary csf-confirm csf-reset" data-unique="'. esc_attr( $unique ) .'" data-nonce="'. esc_attr( $nonce ) .'">'. esc_html__( 'Reset', 'yt-player' ) .'</button>';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 

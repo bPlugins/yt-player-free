@@ -58,7 +58,7 @@ if ( ! class_exists( 'CSF_Field_media' ) ) {
       $hidden_auto = ( empty( $this->value['url'] ) ) ? ' hidden' : '';
       $placeholder = ( empty( $this->field['placeholder'] ) ) ? ' placeholder="'.  esc_html__( 'Not selected', 'yt-player' ) .'"' : '';
 
-      echo $this->field_before();
+      echo wp_kses( $this->field_before(), csf_allowed_html() );
 
       if ( ! empty( $args['preview'] ) ) {
 
@@ -88,7 +88,7 @@ if ( ! class_exists( 'CSF_Field_media' ) ) {
       echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[title]' ) ) .'" value="'. esc_attr( $this->value['title'] ) .'" class="csf--title"/>';
       echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[description]' ) ) .'" value="'. esc_attr( $this->value['description'] ) .'" class="csf--description"/>';
 
-      echo $this->field_after();
+      echo wp_kses( $this->field_after(), csf_allowed_html() );
 
     }
 
