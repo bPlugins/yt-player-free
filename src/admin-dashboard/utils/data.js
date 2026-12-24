@@ -40,9 +40,12 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
-        version: "2.1.10 - 23 Dec, 2026",
+        version: "2.1.10 - 24 Dec, 2026",
         type: "fix",
         list: [
+            "<strong>Security:</strong> Players start only with the settings the plugin prints, and only known player options of known types reach the player, so markup or settings typed into a post cannot run script. Preset data is sanitized when it is read.",
+            "<strong>Removed:</strong> The free plugin no longer shows Pro features (brand logo, custom thumbnail, extra control buttons, hide controls on pause). The Hide YouTube UI option is removed, as it cropped YouTube's player.",
+            "<strong>Tweak:</strong> The plugin uses its own icons instead of YouTube's logo, and the editor's class names and spacing helpers use the \"ytplayer\" prefix.",
             "<strong>Security:</strong> Block styles accept only plain CSS values, the front end prints only the block settings the player needs, and the settings framework escapes its output and checks the nonce before it reads a request.",
             "<strong>Security:</strong> Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.",
             "<strong>Fix:</strong> The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.",
@@ -50,7 +53,7 @@ export const dashboardInfo = (info) => {
             "<strong>New:</strong> [ytplayer_video] works like [ytp]; [ytp] keeps working.",
             "<strong>Update:</strong> SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.",
             "<strong>Tweak:</strong> Class names, admin page names and scripts use the \"ytplayer\" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.",
-            "<strong>Removed:</strong> Lock and crown icons on Pro notes, unused files, styles and script dependencies.",
+            "<strong>Removed:</strong> Lock and crown icons, the unused link field, Chosen and flatpickr styles, block attributes, old AJAX names and other unused files.",
         ],
       },
       {
@@ -308,15 +311,6 @@ export const demoInfo = {
       ),
     },
     {
-      title: "Hide YouTube UI (Pro)",
-      url: "https://bblockswp.com/demo/youtube-ui-open-hide/",
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
-          <path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64H240l-10.7 32H160c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H346.7L336 416H512c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM512 64V288H64V64H512z"></path>
-        </svg>
-      ),
-    },
-    {
       title: "Timeline Video Preview (Pro)",
       url: "https://bblockswp.com/demo/timeline-video-player-preview/",
       icon: (
@@ -400,7 +394,7 @@ export const productInfo = {
                     "title": "Keyboard &amp; Accessibility Support"
                 },
                 {
-                    "title": "Floating Mini Player While Scrolling (block)"
+                    "title": "Floating Mini Player While Scrolling"
                 },
                 {
                     "title": "Save Preset Design"
@@ -474,9 +468,6 @@ export const productInfo = {
                 },
                 {
                     "title": "Floating Mini Player While Scrolling"
-                },
-                {
-                    "title": "Hide YouTube UI"
                 },
                 {
                     "title": "Save Preset Design"

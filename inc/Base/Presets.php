@@ -52,7 +52,6 @@ class Presets {
                 ]
             ],
             'thumbInPause' => 'false',
-            'hideYoutubeUI' => 'false',
             'plyrStyle' => [
                 'borderRadius' => '3px',
                 'plyr__control--overlaid' => [
@@ -69,17 +68,7 @@ class Presets {
                     'height' => '25px',
                     'width' => '25px'
                 ]
-            ],
-            'watermark' => [
-                'enabled' => 'false',
-                'text' => 'Enter your watermark text',
-                'color' => '#fff',
-                'backgroundColor' => '#303030',
-                'opacity' => '70',
-                'position' => 'top-right',
-                'selector' => 'watermark'
-            ],
-            'hideControlsWhenPause' => 'false'
+            ]
         ];
 
         return [

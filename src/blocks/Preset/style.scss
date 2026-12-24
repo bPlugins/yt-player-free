@@ -11,7 +11,7 @@
   .ytplayer-preset-item {
     row-gap: 10px;
     position: relative;
-    .box {
+    .ytplayer-preset-box {
       display: flex;
       padding: 10px;
       min-height: 80px;
@@ -29,10 +29,7 @@
       text-align: center;
     }
 
-    .active {
-      border: 2px solid hsl(207, 100%, 52%);
-    }
-    .actions {
+    .ytplayer-preset-item-actions {
       position: absolute;
       top: -15px;
       justify-content: space-between;
@@ -54,58 +51,10 @@
       }
     }
     &:hover {
-      .actions {
+      .ytplayer-preset-item-actions {
         display: flex;
       }
     }
-  }
-}
-
-.bPlTabPanel {
-  .table-container {
-    border: 1px solid #d1d5db;
-    margin-bottom: 15px;
-  }
-
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .data-table th {
-    text-align: left;
-    padding: 12px;
-    font-weight: 500;
-    border-bottom: 1px solid #d1d5db;
-  }
-
-  .data-table td {
-    padding: 12px;
-    border-bottom: 1px solid #d1d5db;
-    width: 70%;
-  }
-
-  .row-alternate {
-    background-color: #f9fafb;
-  }
-
-  .button-group {
-    display: flex;
-    gap: 8px;
-  }
-
-  .action-button {
-    background-color: #0072bc;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 4px 16px;
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  .action-button:hover {
-    background-color: #005a96;
   }
 }
 
@@ -116,16 +65,16 @@
   .components-modal__content:before {
     margin: 0;
   }
-  .ytpPreset {
+  .ytplayerPreset {
     display: flex;
     height: calc(100% - 66px);
-    .options {
+    .ytplayer-preset-options {
       width: 280px;
       overflow-y: scroll;
       padding-bottom: 30px;
       height: 700px;
     }
-    .preview {
+    .ytplayer-preset-preview {
       flex: 1;
       background: #d2d2d2;
       padding: 15px;
@@ -134,7 +83,7 @@
       justify-content: center;
       align-items: center;
 
-      .ytWrapper {
+      .ytplayer-wrapper {
         width: 700px;
         // pointer-events: none;
         position: relative;
@@ -146,13 +95,13 @@
       }
     }
   }
-  .actionsWrapper {
+  .ytplayer-preset-actions-wrapper {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
     background-color: #fff;
-    .actions {
+    .ytplayer-preset-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -174,9 +123,9 @@
   margin-right: 15px;
 }
 
-// The preset preview puts .ytWrapper and .ytPlayer on the same element.
-.ytPlayer.ytWrapper,
-.ytPlayer .ytWrapper {
+// The preset preview puts .ytplayer-wrapper and .ytPlayer on the same element.
+.ytPlayer.ytplayer-wrapper,
+.ytPlayer .ytplayer-wrapper {
   .plyr {
     // pointer-events: none;
     // iframe {

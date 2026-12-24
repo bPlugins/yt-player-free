@@ -3,7 +3,7 @@
   display: flex;
   float: none !important;
 
-  .ytWrapper {
+  .ytplayer-wrapper {
     width: 100%;
     position: relative;
   }
@@ -56,31 +56,6 @@
 // Everything below applies only inside this plugin's own player (.ytPlayer), so other
 // Plyr players on the page (including the [ytp] shortcode players) are not affected.
 .ytPlayer {
-  .ytplayer-hide-yt-ui {
-    // The oversized/shifted iframe below only hides YouTube's UI (title bar,
-    // Share button, etc.) if its overflow is clipped - without this the iframe
-    // just renders past the wrapper's edges and that UI stays visible.
-    overflow: hidden;
-
-    .plyr {
-      iframe {
-        height: 200% !important;
-        top: -50% !important;
-      }
-    }
-  }
-
-  .ytplayer-brand-logo img {
-    height: auto;
-  }
-
-  // The preset preview puts both classes on the same element.
-  .ytplayer-hide-controls-paused .plyr--paused:not(.plyr--loading) .plyr__controls,
-  &.ytplayer-hide-controls-paused .plyr--paused:not(.plyr--loading) .plyr__controls {
-    opacity: 0;
-    transition: opacity 0.5s;
-  }
-
   .plyr__poster {
     position: absolute;
     top: 0;
@@ -101,7 +76,7 @@
     display: block !important;
   }
 
-  .ytWrapper.ytplayer-floating {
+  .ytplayer-wrapper.ytplayer-floating {
     position: fixed !important;
     bottom: 20px !important;
     right: 20px !important;
@@ -115,14 +90,13 @@
     overflow: hidden !important;
   }
 
-  .ytplayer-floating .ytWrapper {
+  .ytplayer-floating .ytplayer-wrapper {
     width: 100%;
     height: 100%;
   }
 
   .ytplayer-floating {
-    .plyr__time--duration,
-    .ytplayer-brand-logo {
+    .plyr__time--duration {
       display: none;
     }
 

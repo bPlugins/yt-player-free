@@ -15,6 +15,61 @@ class Utils{
         return 'if(window.Plyr&&window.Plyr.defaults){window.Plyr.defaults.iconUrl=' . wp_json_encode( YTPLAYER_PLUGIN_DIR . 'public/images/plyr.svg' ) . ';window.Plyr.defaults.blankVideo="";}';
     }
 
+
+    /** The control bar buttons of the free plugin. */
+    const FREE_CONTROLS = array('play-large', 'play', 'progress', 'current-time', 'duration', 'mute', 'volume', 'fullscreen');
+
+    /** Control bar buttons limited to the free list. */
+    public static function freeControls($controls){
+        if (!is_array($controls)) {
+            return array();
+        }
+        return array_values(array_intersect(array_filter($controls, 'is_string'), self::FREE_CONTROLS));
+    }
+
+    /** true for true, 1, "1" and "true". */
+    public static function toBool($value){
+        return true === $value || 1 === $value || '1' === $value || 'true' === $value;
+    }
+
+    /**
+     * Block and preset player options: only the options the free plugin has, with known types.
+     * Others (autoplay, muted, repeat, seek time, speed, icon URLs, texts) are never printed.
+     */
+    public static function blockPlayerOptions($options){
+        $options = is_array($options) ? $options : array();
+        return array(
+            'controls'           => self::freeControls(isset($options['controls']) ? $options['controls'] : array()),
+            'clickToPlay'        => array_key_exists('clickToPlay', $options) ? self::toBool($options['clickToPlay']) : true,
+            'disableContextMenu' => array_key_exists('disableContextMenu', $options) ? self::toBool($options['disableContextMenu']) : true,
+            'resetOnEnd'         => isset($options['resetOnEnd']) && self::toBool($options['resetOnEnd']),
+        );
+    }
+
+    /** The id, or the id with a number added when another player on the page already uses it. */
+    public static function uniquePlayerId($id){
+        static $used = array();
+        if (isset($used[$id])) {
+            $id = wp_unique_id($id . '-');
+        }
+        $used[$id] = true;
+        return $id;
+    }
+
+    /**
+     * Prints the settings of one player for the front-end script, keyed by the element id.
+     * The script starts only players listed here, never one found in the page markup.
+     * The data is added to the script handle; when that script has already been printed, an inline script is returned.
+     */
+    public static function playerData($id, $data, $handle){
+        $script = 'window.ytplayerPlayers=window.ytplayerPlayers||{};window.ytplayerPlayers[' . wp_json_encode((string) $id) . ']=' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) . ';';
+        if (wp_script_is($handle, 'registered') && !wp_script_is($handle, 'done')) {
+            wp_add_inline_script($handle, $script, 'before');
+            return '';
+        }
+        return wp_get_inline_script_tag($script . 'document.dispatchEvent(new Event("ytplayer:mount"));');
+    }
+
     /**
      * Plain CSS colour: hex, rgb(a), hsl(a), a theme colour variable or a colour keyword.
      * Anything else returns the fallback.

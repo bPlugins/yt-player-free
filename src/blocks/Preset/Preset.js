@@ -116,20 +116,20 @@ const Preset = ({ attributes, setAttributes }) => {
       {presetOpened && (
         <Modal title={__("Preset", 'yt-player')} onRequestClose={() => setAttributes({ presetOpened: false })} className="ytplayer-preset-modal" shouldCloseOnClickOutside={false}>
           <TextControl value={preset.name || ""} placeholder={__("Type Preset Name", 'yt-player')} onChange={(name) => setPreset({ ...preset, name })} />
-          <div className="ytpPreset">
-            <div className="options">
+          <div className="ytplayerPreset">
+            <div className="ytplayer-preset-options">
               <Options setPreset={updatePreset} preset={preset} />
             </div>
-            <div className="preview">
+            <div className="ytplayer-preset-preview">
               <Preview isPreset={true} uniqueId={uniqueId} preset={preset} />
             </div>
           </div>
 
-          <div className="actionsWrapper">
-            <div className="actions">
+          <div className="ytplayer-preset-actions-wrapper">
+            <div className="ytplayer-preset-actions">
               <div></div>
               <div>
-                {notice?.message && <span className={`notice ${notice.type}`}>{notice.message}</span>}
+                {notice?.message && <span className={`ytplayer-preset-notice ytplayer-preset-notice-${notice.type}`}>{notice.message}</span>}
                 {isSaving && <div className="ytplayer-loader"></div>}
                 <Button disabled={isSaving} variant="primary" onClick={handleCreatePreset}>
                   {preset?.id ? __("Update", 'yt-player') : __("Create", 'yt-player')}

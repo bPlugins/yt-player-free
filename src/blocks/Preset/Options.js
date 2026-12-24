@@ -1,19 +1,12 @@
-import { __experimentalBoxControl as BoxControl, __experimentalNumberControl as NumberControl, Panel, PanelBody, ToggleControl, __experimentalUnitControl as UnitControl } from "@wordpress/components";
+import { Panel, PanelBody, __experimentalUnitControl as UnitControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
-import BColor from "../../lib/wp-utils/components/BColor/BColor";
 import "../../../../bpl-tools/Components/style.scss";
 import BControls from "./BControls";
 import ProNotice from "../components/ProNotice";
 
 const Options = ({ preset, setPreset }) => {
-  const { options, plyrStyle = {}, thumbInPause, hideYoutubeUI, hideControlsWhenPause } = preset?.preset || {};
-  const { autoplay, muted, resetOnEnd, seekTime, autoHideControl } = options || {};
-
-  const setOptions = (option) => {
-    const newOptions = { ...options, ...option };
-    setPreset({ options: newOptions });
-  };
+  const { plyrStyle = {} } = preset?.preset || {};
 
   return (
     <>
@@ -22,7 +15,7 @@ const Options = ({ preset, setPreset }) => {
         <PanelBody title={__("Settings", 'yt-player')} initialOpen={false} className="bPlPanelBody">
           <ProNotice>
               {__(
-                "Pro settings options like Repeat, Autoplay, Muted, Custom Seek Time, and Hide YouTube UI are available in the Pro version.",
+                "Pro settings options like Repeat, Autoplay, Muted and Custom Seek Time are available in the Pro version.",
                 "yt-player"
               )}
             </ProNotice>

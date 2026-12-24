@@ -23,7 +23,16 @@
       "ratio": null,
       "speed": {
         "selected": 1,
-        "options": [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 4]
+        "options": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4
+        ]
       }
     }
   },
@@ -38,26 +47,6 @@
   "thumbInPause": {
     "type": "boolean",
     "default": false
-  },
-  "thumbStyle": {
-    "type": "string",
-    "default": "default"
-  },
-  "endScreen": {
-    "type": "object",
-    "default": {
-      "enabled": false,
-      "text": "",
-      "link": ""
-    }
-  },
-  "hideYoutubeUI": {
-    "type": "boolean",
-    "default": false
-  },
-  "saveState": {
-    "type": "boolean",
-    "default": true
   },
   "plyrStyle": {
     "type": "object",
@@ -78,21 +67,5 @@
         "width": "25px"
       }
     }
-  },
-  "watermark": {
-    "type": "object",
-    "default": {
-      "enabled": false,
-      "text": "Enter your watermark text",
-      "color": "#fff",
-      "backgroundColor": "#303030",
-      "opacity": 70,
-      "position": "top-right",
-      "selector": "watermark"
-    }
-  },
-  "hideControlsWhenPause": {
-    "type": "boolean",
-    "default": false
   }
 }

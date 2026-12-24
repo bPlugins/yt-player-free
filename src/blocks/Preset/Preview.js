@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from "@wordpress/element";
-import { useStyleRenderer } from "../../lib/wp-utils";
+import { blockPlyrOptions } from "../../utils/playerOptions";
 // eslint-disable-next-line no-unused-vars
 let i = 1;
-const Preview = ({ uniqueId, preset }) => {
+const Preview = ({ uniqueId: rawId, preset }) => {
+  const uniqueId = String(rawId || "").replace(/[^A-Za-z0-9_-]/g, "");
   const [player, setPlayer] = useState(null);
-  const { CSS } = useStyleRenderer({ ...preset.preset }, `#${uniqueId}`);
+  // The same look as the player on the page: the round corners of the preset, and the default large play button.
+  const radius = String(preset?.preset?.plyrStyle?.borderRadius || "").trim();
+  const safeRadius = /^\d{1,4}(\.\d{1,3})?(px|%|em|rem)?$/.test(radius) ? radius : "";
+  const CSS = `${safeRadius ? `#${uniqueId} .plyr { border-radius: ${safeRadius}; }` : ""}
+    #${uniqueId} .plyr .plyr__control--overlaid { padding: 15px; border-radius: 50%; background: #00b2ff !important; }
+    #${uniqueId} .plyr .plyr__control--overlaid svg { height: 25px; width: 25px; }`;
 
   const domRef = useRef(null);
 
@@ -32,13 +38,7 @@ const Preview = ({ uniqueId, preset }) => {
       player.destroy();
     }
 
-    const rawOptions = preset?.preset?.options || {};
-    const filteredControls = rawOptions.controls || [];
-
-    const options = {
-      ...rawOptions,
-      controls: filteredControls,
-    };
+    const options = blockPlyrOptions(preset?.preset?.options);
 
     const newPlayer = new Plyr(
       domRef.current?.querySelector("video"),
@@ -62,9 +62,7 @@ const Preview = ({ uniqueId, preset }) => {
         <div
           id={uniqueId}
           ref={domRef}
-          className={`ytPreview ytWrapper ytPlayer ${
-            preset?.preset?.hideControlsWhenPause ? "ytplayer-hide-controls-paused" : ""
-          }`}
+          className="ytPreview ytplayer-wrapper ytPlayer"
         >
           <video></video>
         </div>

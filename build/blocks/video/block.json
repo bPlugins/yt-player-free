@@ -17,16 +17,6 @@
       "type": "string",
       "default": "yt-player"
     },
-    "additionalCSS": {
-      "type": "string"
-    },
-    "additionalID": {
-      "type": "string"
-    },
-    "CSS": {
-      "type": "string",
-      "default": ""
-    },
     "presetID": {
       "type": "string",
       "default": "1"
@@ -34,82 +24,6 @@
     "source": {
       "type": "string",
       "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=2s"
-    },
-    "thumbnail": {
-      "type": "string",
-      "default": ""
-    },
-    "brandLogo": {
-      "type": "object",
-      "default": {
-        "isBrandLogo": false,
-        "brandUrl": "",
-        "brandPosition": "top-right"
-      }
-    },
-    "brandWidth": {
-      "type": "object",
-      "default": {
-        "width": {
-          "desktop": "100px",
-          "tablet": "",
-          "mobile": ""
-        }
-      }
-    },
-    "brandBorder": {
-      "type": "object",
-      "default": {
-        "radius": "50%"
-      }
-    },
-    "customBanner": {
-      "type": "object",
-      "default": {
-        "isCustomBanner": false,
-        "bannerUrl": ""
-      }
-    },
-    "chapters": {
-      "type": "array",
-      "default": []
-    },
-    "sticky": {
-      "type": "boolean",
-      "default": false
-    },
-    "stickyPosition": {
-      "type": "string",
-      "default": "top-right"
-    },
-    "popup": {
-      "type": "object",
-      "default": {
-        "type": "thumbnail",
-        "btnStyle": {
-          "color": "#fff",
-          "backgroundColor": "#006BA1",
-          "fontSize": "16px",
-          "padding": "15px"
-        },
-        "btnText": "Watch Video",
-        "btnClass": null
-      }
-    },
-    "disablePause": {
-      "type": "boolean",
-      "default": false
-    },
-    "password": {
-      "type": "string"
-    },
-    "preload": {
-      "type": "string",
-      "default": "metadata"
-    },
-    "captionEnabled": {
-      "type": "boolean",
-      "default": false
     },
     "ytWrapperStyle": {
       "type": "object",
@@ -162,26 +76,6 @@
       "type": "boolean",
       "default": false
     },
-    "thumbStyle": {
-      "type": "string",
-      "default": "default"
-    },
-    "endScreen": {
-      "type": "object",
-      "default": {
-        "enabled": false,
-        "text": "",
-        "link": ""
-      }
-    },
-    "hideYoutubeUI": {
-      "type": "boolean",
-      "default": false
-    },
-    "saveState": {
-      "type": "boolean",
-      "default": true
-    },
     "plyrStyle": {
       "type": "object",
       "default": {
@@ -201,22 +95,6 @@
           "width": "25px"
         }
       }
-    },
-    "watermark": {
-      "type": "object",
-      "default": {
-        "enabled": false,
-        "text": "Enter your watermark text",
-        "color": "#fff",
-        "backgroundColor": "#303030",
-        "opacity": 70,
-        "position": "top-right",
-        "selector": "watermark"
-      }
-    },
-    "hideControlsWhenPause": {
-      "type": "boolean",
-      "default": false
     }
   },
   "supports": {

@@ -3,38 +3,24 @@ import { createRoot } from "react-dom/client";
 import Styles from './Components/Common/Styles';
 import YouTube from './Components/Common/YouTube';
 import "./style.scss";
-import { convertBooleansInObject } from './utils/functions';
+import { readPlayerData } from '../../utils/playerOptions';
 
-document.addEventListener("DOMContentLoaded", () => {
-  const blockNameEls = document.querySelectorAll(".wp-block-yt-player-video[data-attributes]");
-  blockNameEls.forEach((blockNameEl) => {
-    let attributes = {};
-    let preset = {};
-
-    try {
-      if (blockNameEl.dataset.attributes) {
-        attributes = JSON.parse(blockNameEl.dataset.attributes);
-      }
-    } catch (e) {
-      console.warn("Failed to parse block attributes", e);
+// Only blocks the plugin printed settings for are started (window.ytplayerPlayers, keyed by the block id).
+const startPlayers = () => {
+  document.querySelectorAll(".wp-block-yt-player-video[id]").forEach((el) => {
+    const data = readPlayerData(el);
+    if (!data) {
+      return;
     }
+    const attributes = { ...(data.attributes && typeof data.attributes === "object" ? data.attributes : {}), uniqueId: el.id };
+    const preset = data.preset && typeof data.preset === "object" ? data.preset : {};
 
-    try {
-      if (blockNameEl.dataset.preset) {
-        preset = JSON.parse(blockNameEl.dataset.preset);
-      }
-    } catch (e) {
-      console.warn("Failed to parse preset data", e);
-    }
-
-    const blockId = blockNameEl.id || attributes.uniqueId;
-    const finalAttributes = { ...attributes, uniqueId: blockId };
-
-    createRoot(blockNameEl).render(<>
-      <Styles attributes={finalAttributes} preset={convertBooleansInObject(preset)} />
-      <YouTube attributes={finalAttributes} className="ytWrapper-view" withId={false} preset={convertBooleansInObject(preset)} />
+    createRoot(el).render(<>
+      <Styles attributes={attributes} preset={preset} />
+      <YouTube attributes={attributes} className="ytplayer-view" withId={false} preset={preset} />
     </>);
-    blockNameEl?.removeAttribute("data-attributes");
   });
-});
+};
 
+document.addEventListener("DOMContentLoaded", startPlayers);
+document.addEventListener("ytplayer:mount", startPlayers);

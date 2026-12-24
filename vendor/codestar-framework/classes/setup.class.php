@@ -406,7 +406,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'group',
         'heading',
         'image_select',
-        'link',
         'link_color',
         'map',
         'media',

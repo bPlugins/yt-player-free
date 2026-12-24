@@ -7,7 +7,7 @@ import GettingStarted from '../../../../bpl-tools/Admin/Welcome/GettingStarted';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import Info from '../../../../bpl-tools/Admin/Welcome/Info';
 import Button from '../../../../bpl-tools/Components/Button/Button';
-import { checkIcon } from '../../../../bpl-tools/Admin/utils/icons';
+import { checkIcon } from '../utils/adminIcons';
 
 // The shared Welcome page, with a plain "what Pro adds" box instead of the shared upgrade box.
 const ProAds = ({ name, media, proFeatures }) => {

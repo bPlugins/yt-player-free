@@ -136,7 +136,7 @@ const Settings = ({ setAttributes, attributes }) => {
                           <>
                             <div className={`ytplayer-preset-item`}>
                               <div
-                                className="box"
+                                className="ytplayer-preset-box"
                                 onClick={() => {
                                   setAttributes({
                                     presetID: item?.id + "",
@@ -145,7 +145,7 @@ const Settings = ({ setAttributes, attributes }) => {
                               >
                                 <span>{item.name?.[0]?.toUpperCase()}</span>
                               </div>
-                              <div className="actions">
+                              <div className="ytplayer-preset-item-actions">
                                 <Dashicon
                                   icon="edit"
                                   title={__("Edit", "yt-player")}

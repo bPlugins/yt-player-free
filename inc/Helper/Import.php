@@ -39,7 +39,6 @@ class Import{
                 'disableContextMenu' => $oldMeta['disableContextMenu'],
                 'hideControls' => $oldMeta['hideControls'],
                 'clickToPlay' => $oldMeta['clickToPlay'],
-                'hideYoutubeUI' => '0'
             ];
 
             update_post_meta($player->ID, '_ytp', $data);

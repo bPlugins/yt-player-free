@@ -19,8 +19,6 @@ class Ajax{
     public function register(){
 
         add_action('wp_ajax_ytplayer_ajax', [$this, 'prepareAjax']);
-        // Old action name, kept so an editor page opened before the update can still save presets.
-        add_action('wp_ajax_ytp_ajax', [$this, 'prepareAjax']);
     }
 
 
@@ -53,7 +51,8 @@ class Ajax{
             $this->params['name'] = sanitize_text_field(wp_unslash($_POST['name']));
         }
         if (isset($_POST['preset'])) {
-            $preset = wp_unslash($_POST['preset']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is sanitized by sanitizePreset() below.
+            // Presets hold only plain values (colours, sizes, true/false, control names).
+            $preset = map_deep(wp_unslash($_POST['preset']), 'sanitize_text_field');
             if (is_string($preset)) {
                 $preset = json_decode($preset, true);
             }
@@ -91,8 +90,7 @@ class Ajax{
         $data = $this->params;
         $nonce = $this->isset($data,'nonce');
 
-        // The old nonce name still works for an editor page opened before the update.
-        if(!wp_verify_nonce( $nonce, 'ytplayer_ajax_nonce' ) && !wp_verify_nonce( $nonce, 'ytp_ajax_nonce' )){
+        if(!wp_verify_nonce( $nonce, 'ytplayer_ajax_nonce' )){
             return new \WP_Error('invalid', 'invalid nonce');
         }
 

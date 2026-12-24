@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T07:13:51+00:00\n"
+"POT-Creation-Date: 2026-12-24T03:11:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yt-player\n"
@@ -39,12 +39,12 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: inc/Helper/Utils.php:120
+#: inc/Helper/Utils.php:175
 msgid "Available in YT Player Pro"
 msgstr ""
 
-#: inc/Helper/Utils.php:136
-#: src/admin-dashboard/utils/data.js:342
+#: inc/Helper/Utils.php:191
+#: src/admin-dashboard/utils/data.js:336
 #: src/blocks/video/Components/Backend/Settings/ProCard.js:13
 msgid "See Pro plans"
 msgstr ""
@@ -177,23 +177,23 @@ msgstr ""
 msgid "Copy failed"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:335
+#: src/admin-dashboard/utils/data.js:329
 msgid "Compare"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:336
+#: src/admin-dashboard/utils/data.js:330
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:337
+#: src/admin-dashboard/utils/data.js:331
 msgid "Everything in the Free column works in this plugin. The Pro column lists what YT Player Pro adds."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:340
+#: src/admin-dashboard/utils/data.js:334
 msgid "Want the Pro features?"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:341
+#: src/admin-dashboard/utils/data.js:335
 msgid "YT Player Pro is a separate plugin with every feature in the Pro column, updates and priority support, with a 14-day money-back guarantee."
 msgstr ""
 
@@ -217,28 +217,28 @@ msgstr ""
 msgid "Restart, Rewind, and Fast Forward controls are available in the Pro version."
 msgstr ""
 
-#: src/blocks/Preset/Options.js:22
+#: src/blocks/Preset/Options.js:15
 msgid "Settings"
 msgstr ""
 
-#: src/blocks/Preset/Options.js:24
-msgid "Pro settings options like Repeat, Autoplay, Muted, Custom Seek Time, and Hide YouTube UI are available in the Pro version."
+#: src/blocks/Preset/Options.js:17
+msgid "Pro settings options like Repeat, Autoplay, Muted and Custom Seek Time are available in the Pro version."
 msgstr ""
 
-#: src/blocks/Preset/Options.js:31
+#: src/blocks/Preset/Options.js:24
 #: src/blocks/video/utils/options.js:5
 msgid "Style"
 msgstr ""
 
-#: src/blocks/Preset/Options.js:36
+#: src/blocks/Preset/Options.js:29
 msgid "Round Corners"
 msgstr ""
 
-#: src/blocks/Preset/Options.js:41
+#: src/blocks/Preset/Options.js:34
 msgid "Large Play Button Style"
 msgstr ""
 
-#: src/blocks/Preset/Options.js:43
+#: src/blocks/Preset/Options.js:36
 msgid "Custom play button corner radius, padding, icon size, and background color are available in the Pro version."
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: src/blocks/video/Components/Common/YouTube.js:403
+#: src/blocks/video/Components/Common/YouTube.js:363
 msgid "Close the mini player"
 msgstr ""
 

@@ -41,7 +41,6 @@ The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advan
 - **Upload Custom Banner Thumbnails** - Replace default YouTube video previews with your own custom branded cover image.
 - **Custom Seek Time Interval** - Set custom seek time jump intervals (in seconds) for forward and rewind buttons.
 - **Hide Controls on Pause** - Keep the player ultra-clean by hiding control bars when the video is paused.
-- **Hide YouTube UI & Branding** - Hide native YouTube interface elements and branding for a distraction-free experience.
 - **Restart, Rewind & Fast Forward** - More buttons for the control bar.
 - **Large Play Button Styling** - Colour, icon size, padding and border radius of the large play button.
 
@@ -189,7 +188,10 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
-= 2.1.10 - 23 Dec, 2026 =
+= 2.1.10 - 24 Dec, 2026 =
+- **Security**: Players start only with the settings the plugin prints, and only known player options of known types reach the player, so markup or settings typed into a post cannot run script. Preset data is sanitized when it is read.
+- **Removed**: The free plugin no longer shows Pro features (brand logo, custom thumbnail, extra control buttons, hide controls on pause). The Hide YouTube UI option is removed, as it cropped YouTube's player.
+- **Tweak**: The plugin uses its own icons instead of YouTube's logo, and the editor's class names and spacing helpers use the "ytplayer" prefix.
 - **Security**: Block styles accept only plain CSS values, the front end prints only the block settings the player needs, and the settings framework escapes its output and checks the nonce before it reads a request.
 - **Security**: Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.
 - **Fix**: The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.
@@ -197,7 +199,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **New**: [ytplayer_video] works like [ytp]; [ytp] keeps working.
 - **Update**: SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.
 - **Tweak**: Class names, admin page names and scripts use the "ytplayer" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.
-- **Removed**: Lock and crown icons on Pro notes, unused files, styles and script dependencies.
+- **Removed**: Lock and crown icons, the unused link field, Chosen and flatpickr styles, block attributes, old AJAX names and other unused files.
 
 = 2.1.9 - 14 Dec, 2026 =
 - **Security**: The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field.

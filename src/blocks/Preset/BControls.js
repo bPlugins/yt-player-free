@@ -49,7 +49,7 @@ const BControls = ({ setPreset, preset }) => {
         const { label, key } = item;
         return (
           <PanelRow key={key}>
-            <label htmlFor={key} className="label">
+            <label htmlFor={key} className="ytplayer-control-label">
               {label}
             </label>
             <FormToggle

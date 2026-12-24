@@ -18,16 +18,6 @@ class Shortcode {
         add_shortcode('ytplayer', [$this, 'ytplayer']);
     }
 
-    // Used by players with "Hide YouTube UI" on. Added once per page.
-    private static function addHideYoutubeUiStyle(){
-        static $added = false;
-        if ($added) {
-            return;
-        }
-        $added = true;
-        Utils::addInlineStyle('.ytplayer-hide-yt-ui .plyr__video-wrapper iframe{position:absolute !important;top:-50% !important;height:200% !important;}');
-    }
-
     public function ytp($atts, $content){
         $atts = shortcode_atts( array(
             'url' => null,
@@ -37,7 +27,6 @@ class Shortcode {
 
         wp_enqueue_style('yt-player-plyr-style');
         wp_enqueue_script('yt-player-frontend');
-        self::addHideYoutubeUiStyle();
 
         ob_start(); 
     
@@ -52,16 +41,16 @@ class Shortcode {
         
         $width = Utils::getOptionDeep('ytp_option','width',['width' => 100, 'unit' => '%']);
         $controls = Utils::getOptionDeep('ytp_option', 'controls', []);
-        $hideYoutubeUI = Utils::getOptionDeep('ytp_option', 'hideYoutubeUI', false);
 
+        // The script starts the player only with these settings (see Utils::playerData()).
         $data_options = [
-            'controls' => is_array($controls) ? array_values($controls) : [],
-            'autoplay' => (bool) $autoplay
+            'controls' => Utils::freeControls($controls),
+            'autoplay' => (bool) $autoplay,
         ];
         
         ?>
         <div>
-            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player<?php echo $hideYoutubeUI ? ' ytplayer-hide-yt-ui' : ''; ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;" data-options="<?php echo esc_attr(wp_json_encode($data_options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP)); ?>">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;">
                 <div class="plyr__video-embed ytplayer-embed">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
@@ -73,6 +62,7 @@ class Shortcode {
             </div>
         </div>
         <?php 
+        echo Utils::playerData($element_id, $data_options, 'yt-player-frontend'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script tag built by wp_get_inline_script_tag() from JSON-encoded data.
         $output=ob_get_clean(); return $output; 
     }
 
@@ -127,22 +117,16 @@ class Shortcode {
        
         wp_enqueue_style('yt-player-plyr-style');
         wp_enqueue_script('yt-player-frontend');
-        self::addHideYoutubeUiStyle();
         ?>
         <div>
             <?php 
+                // Players saved on the old player screen: controls and loop were free settings there.
                 $data_options = [
-                    'controls' => isset($option['controls']) && is_array($option['controls']) ? array_values($option['controls']) : [],
-                    'hideControls' => isset($option['hideControls']) ? (bool) $option['hideControls'] : true,
-                    'seekTime' => isset($option['seekTime']) ? (int) $option['seekTime'] : 10,
-                    'clickToPlay' => isset($option['clickToPlay']) ? (bool) $option['clickToPlay'] : true,
-                    'disableContextMenu' => isset($option['disableContextMenu']) ? (bool) $option['disableContextMenu'] : true,
-                    'autoplay' => isset($option['autoplay']) ? (bool) $option['autoplay'] : false,
-                    'muted' => isset($option['muted']) ? (bool) $option['muted'] : false,
-                    'loop' => ['active' => isset($option['loop']) ? (bool) $option['loop'] : false]
+                    'controls' => Utils::freeControls(isset($option['controls']) ? $option['controls'] : []),
+                    'loop' => isset($option['loop']) && Utils::toBool($option['loop']),
                 ];
             ?>
-            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player<?php echo !empty($option['hideYoutubeUI']) ? ' ytplayer-hide-yt-ui' : ''; ?>" style="width: <?php echo esc_attr($width); ?>;" data-options="<?php echo esc_attr(wp_json_encode($data_options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP)) ?>">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" style="width: <?php echo esc_attr($width); ?>;">
                 <div class="plyr__video-embed ytplayer-embed">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
@@ -154,6 +138,8 @@ class Shortcode {
                
             </div>
         </div>
-        <?php $output=ob_get_clean(); return $output; 
+        <?php
+        echo Utils::playerData($element_id, $data_options, 'yt-player-frontend'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script tag built by wp_get_inline_script_tag() from JSON-encoded data.
+        $output=ob_get_clean(); return $output; 
     }
 }

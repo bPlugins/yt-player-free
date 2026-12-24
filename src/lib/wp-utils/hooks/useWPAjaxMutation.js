@@ -1,5 +1,5 @@
 import buildFormData from "../appendFormData";
-import { useState, useEffect } from "@wordpress/element";
+import { useState } from "@wordpress/element";
 
 
 const useWPAjaxMutation = (ajaxUrl, params) => {

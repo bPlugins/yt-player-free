@@ -1,6 +1,3 @@
-import { mobileBreakpoint, tabBreakpoint } from "../../../../../../bpl-tools/utils/data";
-import { isValidCSS } from "../../../../../../bpl-tools/utils/getCSS";
-import { useStyleRenderer } from "../../../../lib/wp-utils";
 
 // A plain CSS colour: hex, rgb(a), hsl(a), a theme colour variable or a colour keyword. Anything else is ignored.
 const safeColor = (value) => {
@@ -11,43 +8,38 @@ const safeColor = (value) => {
 // The block id goes into CSS selectors: keep only safe characters.
 const safeId = (value) => String(value || "").replace(/[^A-Za-z0-9_-]/g, "");
 
+// A size such as 3px, 0.5em or 10%.
+const safeSize = (value) => {
+  const size = typeof value === "string" || typeof value === "number" ? String(value).trim() : "";
+  return /^\d{1,4}(\.\d{1,3})?(px|%|em|rem|vw)?$/.test(size) ? size : "";
+};
+
 const Styles = ({ attributes, preset }) => {
-  const { brandWidth = {}, brandBorder = {}, brandLogo = {}, ytWrapperStyle = {} } = attributes;
+  const { ytWrapperStyle = {} } = attributes;
   const uniqueId = safeId(attributes.uniqueId);
-  const targetPreset = preset?.preset?.plyrStyle
-    ? preset.preset
-    : (preset?.plyrStyle ? preset : attributes);
+  if (!/^[A-Za-z]/.test(uniqueId)) {
+    return null;
+  }
+  const hasSelectedPreset = Boolean(attributes.presetID);
+  const borderRadius = safeSize((hasSelectedPreset && preset?.preset?.plyrStyle?.borderRadius) || attributes?.plyrStyle?.borderRadius);
+  const width = safeSize(ytWrapperStyle?.width);
 
-  const { CSS } = useStyleRenderer(targetPreset, `#${uniqueId}`);
-  const { radius } = brandBorder;
-  const { brandPosition = "top-right" } = brandLogo;
+  const ytWrapperSl = `#${uniqueId} .ytplayer-wrapper`;
 
-  const ytWrapperSl = `#${uniqueId} .ytWrapper`;
-  const brandLogoSl = `${ytWrapperSl} .ytplayer-brand-logo`;
-
-  const positionStyles = {
-    "top-left": `top: 10px; left: 10px;`,
-    "top-right": `top: 10px; right: 10px;`,
-    "bottom-left": `bottom: 10px; left: 10px;`,
-    "bottom-right": `bottom: 10px; right: 10px;`,
-    "center-center": `top: 50%; left: 50%; transform: translate(-50%, -50%);`,
-    "center": `top: 50%; left: 50%; transform: translate(-50%, -50%);`,
-  };
-
-  const positionStyle = positionStyles[brandPosition] || positionStyles["top-right"];
-
-  const overlayBg = safeColor(targetPreset?.plyrStyle?.["plyr__control--overlaid"]?.background
-    || targetPreset?.["plyr__control--overlaid"]?.background);
+  // The large play button keeps the plugin's default look (its styling is a Pro option).
+  const overlayCss = `
+        #${uniqueId} .plyr .plyr__control--overlaid {
+          padding: 15px;
+          border-radius: 50%;
+          background: #00b2ff !important;
+        }
+        #${uniqueId} .plyr .plyr__control--overlaid svg {
+          height: 25px;
+          width: 25px;
+        }
+  `;
 
   const brandColor = safeColor(attributes?.brandColor || (typeof ytplayerData !== "undefined" && ytplayerData?.brandColor));
-
-  const overlayBgOverride = overlayBg ? `
-        #${uniqueId} .plyr .plyr__control--overlaid,
-        #${uniqueId}.ytPlayer .plyr .plyr__control--overlaid,
-        .wp-block-yt-player-video#${uniqueId} .plyr .plyr__control--overlaid {
-          background: ${overlayBg} !important;
-        }
-  ` : "";
 
   const brandColorOverride = brandColor ? `
         #${uniqueId} .plyr,
@@ -82,31 +74,10 @@ const Styles = ({ attributes, preset }) => {
       dangerouslySetInnerHTML={{
         __html: `
         ${ytWrapperSl} {
-          ${isValidCSS("width", ytWrapperStyle?.width)}
+          ${width ? `width: ${width};` : ""}
         }
-        ${brandLogoSl} {
-          position: absolute;
-          z-index: 10;
-          opacity: 0.8;
-          ${positionStyle}
-        }
-		    ${brandLogoSl} img{
-          ${isValidCSS("border-radius", radius)}
-          ${isValidCSS("width", brandWidth?.width?.["desktop"])}
-        }
-        ${tabBreakpoint}{
-			  ${brandLogoSl} img{
-				${isValidCSS("width", brandWidth?.width?.["tablet"])}}
-        }
-        ${mobileBreakpoint}{
-        ${brandLogoSl} img{
-        ${isValidCSS("width", brandWidth?.width?.["mobile"])}}
-        }
-        ${brandLogoSl} img{
-				${isValidCSS("width", brandWidth?.width?.["mobile"])}}
-        
-        ${CSS}
-        ${overlayBgOverride}
+        ${borderRadius ? `#${uniqueId} .plyr { border-radius: ${borderRadius}; }` : ""}
+        ${overlayCss}
         ${brandColorOverride}
 	`,
       }}

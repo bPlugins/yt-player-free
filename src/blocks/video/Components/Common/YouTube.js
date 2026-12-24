@@ -1,6 +1,7 @@
 import { setAutoFreeze } from "immer";
 import { useEffect, useRef, useState } from "react";
 import { __ } from "@wordpress/i18n";
+import { blockPlyrOptions, toBool } from "../../../../utils/playerOptions";
 
 setAutoFreeze(false);
 
@@ -72,23 +73,14 @@ const whenYouTubeApiReady = (cb) => {
   return () => clearInterval(timer);
 };
 
-// Only an http(s) image address is used for the brand logo.
-const safeImageUrl = (value) => (typeof value === "string" && /^https?:\/\//i.test(value.trim()) ? value.trim() : "");
-
 // withId: the block editor puts the block id on this element; on the front end the block
 // wrapper printed by render.php already has it, so it is not repeated here.
 const YouTube = ({ attributes, className, preset, withId = true }) => {
   const {
     align = "",
     uniqueId,
-    brandLogo = {},
     source,
-    thumbnail,
-    customBanner = {},
   } = attributes;
-  const { isBrandLogo = false } = brandLogo;
-  const brandUrl = safeImageUrl(brandLogo.brandUrl);
-  const { isCustomBanner = false, bannerUrl = "" } = customBanner;
 
   const [isFloating, setIsFloating] = useState(false);
   const [isClosed, setIsClosed] = useState(false);
@@ -108,9 +100,10 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
   // ✅ Compute videoId + embedUrl + thumbnail
   // ----------------------------
   const { id: videoId, embedUrl } = parseYouTubeSource(source || "");
-  const finalThumbnail =
-    thumbnail ||
-    (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "");
+  const finalThumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "";
+  const presetValues = (hasSelectedPreset && preset?.preset) || {};
+  const thumbInPause = toBool(presetValues.thumbInPause ?? attributes.thumbInPause);
+  const plyrOptions = blockPlyrOptions(presetValues.options || attributes?.options);
 
   // Helper for adding params to URL
   function appendParams(urlStr, params) {
@@ -166,16 +159,8 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
     const embedEl = containerRef.current?.querySelector(".plyr__video-embed");
     if (!embedEl) return;
 
-    const rawOptions = (hasSelectedPreset && preset?.preset?.options) || attributes?.options || {};
-    const filteredControls = rawOptions.controls || [];
-
-    const options = {
-      ...rawOptions,
-      controls: filteredControls,
-      seekTime: parseInt(rawOptions.seekTime) || 10,
-      hideControls: rawOptions.autoHideControl !== false,
-      youtube: { noCookie: true },
-    };
+    // Only known options of known types (see utils/playerOptions.js).
+    const options = { ...plyrOptions, youtube: { noCookie: true } };
 
     // The player is created only once the YouTube API is ready. If this effect is cleaned up first
     // (the block re-renders while its preset loads, or is removed), no player is created, so the
@@ -204,9 +189,8 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
       });
 
       player.on("ready", () => {
-        player.currentTime = attributes.startTime || 0;
-        const speed = rawOptions?.speed?.selected || 1;
-        player.speed = speed;
+        const startTime = parseInt(attributes.startTime, 10);
+        player.currentTime = startTime > 0 ? startTime : 0;
       });
     };
 
@@ -235,13 +219,11 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
   // ----------------------------
   useEffect(() => {
     const player = playerRef.current;
-    if (!player || !(preset?.preset?.thumbInPause ?? attributes.thumbInPause))
+    if (!player || !thumbInPause)
       return;
 
     const handlePause = () => {
-      if (preset?.preset?.thumbInPause ?? attributes.thumbInPause) {
-        setShowPoster(true);
-      }
+      setShowPoster(true);
     };
     const handlePlay = () => {
       setShowPoster(false);
@@ -258,26 +240,17 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
         /* ignore */
       }
     };
-  }, [preset?.preset?.thumbInPause]);
-
-  useEffect(() => {
-    if (preset?.preset?.options?.autoplay) {
-      setShowPoster(false);
-    }
-  }, []);
+  }, [thumbInPause]);
 
   // ----------------------------
-  // ✅ Repeat or Reset on End
+  // ✅ Reset on End
   // ----------------------------
   useEffect(() => {
     const player = playerRef.current;
     if (!player) return;
 
     const handleEnded = () => {
-      if (preset?.preset?.options?.repeat || attributes.options?.repeat) {
-        player.currentTime = 0;
-        player.play();
-      } else if (preset?.preset?.options?.resetOnEnd) {
+      if (plyrOptions.resetOnEnd) {
         player.currentTime = 0;
       }
     };
@@ -290,7 +263,7 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
         /* ignore */
       }
     };
-  }, [preset?.preset?.options?.repeat, preset?.preset?.options?.resetOnEnd]);
+  }, [plyrOptions.resetOnEnd]);
 
   // ----------------------------
   // ✅ Set Plyr source dynamically
@@ -315,7 +288,7 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
   // ✅ Floating mini player
   // ----------------------------
   useEffect(() => {
-    const wrapper = containerRef.current?.querySelector(".ytWrapper");
+    const wrapper = containerRef.current?.querySelector(".ytplayer-wrapper");
     const handleScroll = () => {
       if (!containerRef.current || isClosed) return;
 
@@ -344,9 +317,6 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
     setIsClosed(true);
   };
 
-  const rawHideYoutubeUI = (hasSelectedPreset && preset?.preset?.hideYoutubeUI !== undefined) ? preset.preset.hideYoutubeUI : attributes.hideYoutubeUI;
-  const isHideYoutubeUI = (rawHideYoutubeUI === true || rawHideYoutubeUI === "true" || rawHideYoutubeUI == "1");
-
   if (!source || !embedUrl) return null;
 
   // ----------------------------
@@ -359,10 +329,7 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
       className={`ytPlayer ${align ? `ytplayer-align-${align}` : ""} ${className || ""}`}
     >
       <div
-        className={`ytWrapper ${isFloating ? "ytplayer-floating" : ""} ${isHideYoutubeUI ? "ytplayer-hide-yt-ui" : ""} ${(hasSelectedPreset && preset?.preset?.hideControlsWhenPause !== undefined ? (preset.preset.hideControlsWhenPause == "1" || preset.preset.hideControlsWhenPause === true) : attributes.hideControlsWhenPause)
-            ? "ytplayer-hide-controls-paused"
-            : ""
-          } `}
+        className={`ytplayer-wrapper ${isFloating ? "ytplayer-floating" : ""}`}
         style={{
           borderRadius:
             preset?.preset?.plyrStyle?.borderRadius ||
@@ -383,18 +350,11 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
           <div
             className={`plyr__poster ${showPoster ? "ytplayer-poster-visible" : ""}`}
             style={{
-              backgroundImage: `url(${isCustomBanner ? bannerUrl : finalThumbnail
-                })`,
+              backgroundImage: finalThumbnail ? `url(${finalThumbnail})` : undefined,
             }}
           >
           </div>
         </div>
-
-        {isBrandLogo && brandUrl && (
-          <div className="ytplayer-brand-logo">
-            <img src={brandUrl} alt="" />
-          </div>
-        )}
 
         {isFloating && (
           <button

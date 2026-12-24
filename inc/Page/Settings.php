@@ -111,7 +111,6 @@ class Settings {
                         'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
                         'Custom Seek Time'    => 'Set custom seek duration in seconds when rewinding or fast forwarding.',
                         'Auto-Hide Switch'    => 'Turn off the automatic hiding of the control bar.',
-                        'Hide YouTube UI'     => 'Hide default YouTube interface and branding elements.',
                     ))
                 )
             ),

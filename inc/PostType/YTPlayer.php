@@ -110,7 +110,7 @@ class YTPlayer{
                 'publicly_queryable' => false,
                 'exclude_from_search' => true,
                 'menu_position' => 81,
-                'menu_icon' => set_url_scheme( YTPLAYER_PLUGIN_DIR . 'assets/img/icon.png' ),
+                'menu_icon' => 'dashicons-video-alt3',
                 'has_archive' => false,
                 'hierarchical' => false,
                 'capability_type' => 'page',
@@ -147,7 +147,7 @@ class YTPlayer{
         <div class="ytplayer-shortcode-box">
             <label><?php esc_html_e('Copy and paste this shortcode into your posts, pages and widget', 'yt-player'); ?></label>
             <div class="ytplayer-shortcode-area">
-                <button class="button button-bplugins button-large ytplayer-shortcode-copy"
+                <button class="button button-large ytplayer-shortcode-copy"
                         data-shortcode="<?php echo esc_attr($shortcode) ?>"><span class="ytplayer-copy-text"><?php echo esc_html($shortcode); ?></span></button>
                 <svg class='ytplayer-shortcode-copy' data-type="icon"
                      data-shortcode='<?php echo esc_attr($shortcode) ?>'
@@ -284,7 +284,6 @@ class YTPlayer{
                         'Video Loop & Auto Play'      => 'Automatically loop playback and auto-start video when loaded.',
                         'Default Muted & Seek Time'   => 'Mute audio output by default and customize rewind/fast-forward seek duration.',
                         'Auto-Hide & Click-to-Play Switches' => 'Turn off the automatic hiding of the control bar or click-to-play.',
-                        'Hide YouTube UI'             => 'Hide default YouTube interface elements for a cleaner video presentation.',
                         'Custom Brand Logo Overlay'   => 'Display your brand logo on top of the video with flexible position, width and border radius.',
                         'Custom Video Thumbnail'      => 'Replace the YouTube poster image with your own thumbnail banner.',
                     ))

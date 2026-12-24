@@ -29,7 +29,7 @@ const RotatingLines = ({
         width={width}
         viewBox="0 0 100 100"
         style={{
-          animation: `ytp-rotating-lines-spin ${animationDuration}s linear infinite`,
+          animation: `ytplayer-rotating-lines-spin ${animationDuration}s linear infinite`,
         }}
       >
         <circle
@@ -45,7 +45,7 @@ const RotatingLines = ({
         />
       </svg>
       <style>{`
-        @keyframes ytp-rotating-lines-spin {
+        @keyframes ytplayer-rotating-lines-spin {
           100% { transform: rotate(360deg); }
         }
       `}</style>

@@ -1,22 +1,18 @@
-/* eslint-disable no-console */
-document.addEventListener("DOMContentLoaded", () => {
+import { readPlayerData, shortcodePlyrOptions } from './utils/playerOptions';
+
+// [ytplayer_video], [ytp] and [ytplayer id] players. Only players the plugin printed settings for are started.
+const startPlayers = () => {
   window.ytplayerInstances = window.ytplayerInstances || [];
 
-  // ".ytp-player" is the class of versions before 2.1.10: a page cache can still serve that markup.
-  document.querySelectorAll(".ytplayer-player, .ytp-player").forEach((el) => {
-    let extraOptions = {};
-    try {
-      const dataOptions = el.getAttribute("data-options");
-      if (dataOptions) {
-        extraOptions = JSON.parse(dataOptions);
-      }
-    } catch (e) {
-      console.error("Failed to parse Plyr data-options", e);
+  document.querySelectorAll(".ytplayer-player[id]").forEach((el) => {
+    const data = readPlayerData(el);
+    const embed = data && el.querySelector(".plyr__video-embed");
+    if (!embed || typeof window.Plyr !== "function") {
+      return;
     }
 
-
-    const player = new Plyr(el.querySelector(".plyr__video-embed"), {
-      ...extraOptions,
+    const player = new window.Plyr(embed, {
+      ...shortcodePlyrOptions(data),
       youtube: {
         noCookie: true,
         rel: 0,
@@ -41,4 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
-});
+};
+
+document.addEventListener("DOMContentLoaded", startPlayers);
+document.addEventListener("ytplayer:mount", startPlayers);
