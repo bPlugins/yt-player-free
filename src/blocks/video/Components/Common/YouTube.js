@@ -295,7 +295,8 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
       const rect = containerRef.current.getBoundingClientRect();
       if (!playerRef.current?.playing) return;
 
-      if (rect.top < -100) {
+      // On screens narrower than 396 px the mini player would be under YouTube's 200 px minimum, so it stays in place.
+      if (rect.top < -100 && window.innerWidth >= 396) {
         if (!isFloating) {
           containerRef.current.style.height = `${containerRef.current.offsetHeight}px`;
         }

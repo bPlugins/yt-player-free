@@ -281,9 +281,9 @@ class YTPlayer{
                 array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        'Video Loop & Auto Play'      => 'Automatically loop playback and auto-start video when loaded.',
+                        'Loop & Auto Play Switches'   => 'Turn on loop and auto play for this player on this screen. The free [ytplayer_video autoplay="1"] shortcode already starts a video by itself.',
                         'Default Muted & Seek Time'   => 'Mute audio output by default and customize rewind/fast-forward seek duration.',
-                        'Auto-Hide & Click-to-Play Switches' => 'Turn off the automatic hiding of the control bar or click-to-play.',
+                        'Auto-Hide & Click-to-Play Switches' => 'Switches on this screen to turn off the automatic hiding of the control bar or click-to-play.',
                         'Custom Brand Logo Overlay'   => 'Display your brand logo on top of the video with flexible position, width and border radius.',
                         'Custom Video Thumbnail'      => 'Replace the YouTube poster image with your own thumbnail banner.',
                     ))
@@ -317,7 +317,7 @@ class YTPlayer{
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
                         'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
-                        'Pause State Controls'                    => 'Display custom thumbnail image or hide control bar when video is paused.',
+                        'Pause State Switches'                    => 'Switches to show a thumbnail image or hide the control bar when the video is paused.',
                         'Large Play Button Styling'               => 'Adjust the large play button colour, icon size, padding and border radius.',
                     ))
                 )

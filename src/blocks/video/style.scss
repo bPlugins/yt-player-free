@@ -80,7 +80,8 @@
     position: fixed !important;
     bottom: 20px !important;
     right: 20px !important;
-    width: 300px !important;
+    // YouTube needs an embedded player of at least 200 x 200 px: 356 px at 16:9 is 200 px high.
+    width: 356px !important;
     max-width: calc(100vw - 40px) !important;
     height: auto !important;
     aspect-ratio: 16 / 9 !important;

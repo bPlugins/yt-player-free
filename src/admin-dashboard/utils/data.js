@@ -50,6 +50,7 @@ export const dashboardInfo = (info) => {
             "<strong>Security:</strong> Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.",
             "<strong>Fix:</strong> The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.",
             "<strong>Fix:</strong> Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.",
+            "<strong>Change:</strong> As YouTube requires, shortcode autoplay starts once more than half of the player is visible, only one video per page starts by itself, and the floating mini player is at least 200 px high (it stays in place on screens under 396 px). Pro notes name only the settings Pro adds.",
             "<strong>New:</strong> [ytplayer_video] works like [ytp]; [ytp] keeps working.",
             "<strong>Update:</strong> SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.",
             "<strong>Tweak:</strong> Class names, admin page names and scripts use the \"ytplayer\" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.",
@@ -146,7 +147,6 @@ export const dashboardInfo = (info) => {
       "Auto play and muted-start settings in the block and on the player screen.",
       "Add Restart, Rewind and Fast Forward controls and set your own seek time.",
       "Style the large play button: colour, icon size, padding and border radius.",
-      "Hide the default YouTube interface and branding for a cleaner, distraction-free video experience.",
     ],
     startButton: {
       label: "Start Now",
@@ -458,10 +458,10 @@ export const productInfo = {
                     "title": "Upload Custom Thumbnails"
                 },
                 {
-                    "title": "Auto-Repeat Playback"
+                    "title": "Auto-Repeat Setting"
                 },
                 {
-                    "title": "Show Thumbnail When Paused"
+                    "title": "Thumbnail When Paused Setting"
                 },
                 {
                     "title": "Hide Controls on Pause"

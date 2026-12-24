@@ -35,12 +35,15 @@ export const blockPlyrOptions = (raw) => {
 	};
 };
 
-/** [ytplayer_video] / [ytp] and [ytplayer id] players (the plugin prints controls, autoplay and loop). */
+/**
+ * [ytplayer_video] / [ytp] and [ytplayer id] players (the plugin prints controls, autoplay and loop). Autoplay is not
+ * passed to Plyr: frontend.js starts the player once more than half of it is visible.
+ */
 export const shortcodePlyrOptions = (raw) => {
 	const options = isObject(raw) ? raw : {};
 	return {
 		controls: freeControls(options.controls),
-		autoplay: toBool(options.autoplay),
+		autoplay: false,
 		loop: { active: toBool(options.loop) },
 		hideControls: true,
 		clickToPlay: true,

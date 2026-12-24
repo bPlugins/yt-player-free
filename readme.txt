@@ -28,8 +28,8 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 - **Fast & Lightweight** - Built with modern HTML5 standard and Plyr framework for optimal page loading performance.
 - **Control Customization** - Choose which controls to show or hide for basic playback.
 - **Presets** - Create, edit and save player presets in the block and reuse them on other videos.
-- **Floating Mini Player** - A video in the YouTube Player block keeps playing in a small corner window while visitors scroll down the page.
-- **Auto Play in the Shortcode** - `[ytplayer_video autoplay="1"]https://youtu.be/VIDEO_ID[/ytplayer_video]` starts the video when the page loads (browsers may block sound until the visitor interacts).
+- **Floating Mini Player** - A video in the YouTube Player block keeps playing in a small corner window while visitors scroll down the page (on screens at least 396 px wide, so the player stays within YouTube's minimum size).
+- **Auto Play in the Shortcode** - `[ytplayer_video autoplay="1"]https://youtu.be/VIDEO_ID[/ytplayer_video]` starts the video once more than half of the player is visible. Only one video per page starts by itself, as YouTube requires (browsers may block sound until the visitor interacts).
 - **Brand Colour** - Set the colour of the player controls for your site.
 
 === YT Player Pro ===
@@ -196,6 +196,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Security**: Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.
 - **Fix**: The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.
 - **Fix**: Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.
+- **Change**: As YouTube requires, shortcode autoplay starts once more than half of the player is visible, only one video per page starts by itself, and the floating mini player is at least 200 px high (it stays in place on screens under 396 px). Pro notes name only the settings Pro adds.
 - **New**: [ytplayer_video] works like [ytp]; [ytp] keeps working.
 - **Update**: SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.
 - **Tweak**: Class names, admin page names and scripts use the "ytplayer" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.
