@@ -40,25 +40,18 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
-        version: "2.1.10 - 24 Dec, 2026",
+        version: "2.1.10 - 26 Dec, 2026",
         type: "fix",
         list: [
-            "<strong>Fix:</strong> The free player no longer applies Pro-only settings saved by YT Player Pro (loop, click to play, right-click menu, reset on end, start time), and [ytplayer_video autoplay=\"false\"] no longer starts the video.",
-            "<strong>Security:</strong> Each settings field keeps only the type of value it expects, and markup in a post can no longer use Plyr's full-screen class to cover the page.",
-            "<strong>Fix:</strong> The dashboard's Our Plugins page works on WordPress 6.5.",
-            "<strong>Tweak:</strong> All editor texts can be translated, the editor's tab, notice and preset class names use the \"ytplayer\" prefix, and unused styles and code are removed.",
-            "<strong>Security:</strong> Players start only with the settings the plugin prints, and only known player options of known types reach the player, so markup or settings typed into a post cannot run script. Preset data is sanitized when it is read.",
-            "<strong>Removed:</strong> The free plugin no longer shows Pro features (brand logo, custom thumbnail, extra control buttons, hide controls on pause). The Hide YouTube UI option is removed, as it cropped YouTube's player.",
-            "<strong>Tweak:</strong> The plugin uses its own icons instead of YouTube's logo, and the editor's class names and spacing helpers use the \"ytplayer\" prefix.",
-            "<strong>Security:</strong> Block styles accept only plain CSS values, the front end prints only the block settings the player needs, and the settings framework escapes its output and checks the nonce before it reads a request.",
-            "<strong>Security:</strong> Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.",
-            "<strong>Fix:</strong> The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.",
-            "<strong>Fix:</strong> Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.",
-            "<strong>Change:</strong> As YouTube requires, shortcode autoplay starts once more than half of the player is visible, only one video per page starts by itself, and the floating mini player is at least 200 px high (it stays in place on screens under 396 px). Pro notes name only the settings Pro adds.",
-            "<strong>New:</strong> [ytplayer_video] works like [ytp]; [ytp] keeps working.",
-            "<strong>Update:</strong> SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.",
-            "<strong>Tweak:</strong> Class names, admin page names and scripts use the \"ytplayer\" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.",
-            "<strong>Removed:</strong> Lock and crown icons, the unused link field, Chosen and flatpickr styles, block attributes, old AJAX names and other unused files.",
+            "<strong>Security:</strong> Settings, presets and block styles are sanitized, and output is escaped.",
+            "<strong>Security:</strong> Players use only the settings the plugin prints.",
+            "<strong>Fix:</strong> The free player no longer applies Pro-only settings, and autoplay=\"false\" works.",
+            "<strong>Fix:</strong> The Freemius opt-in shows once, and only on plugin screens.",
+            "<strong>Change:</strong> Autoplay and the mini player follow YouTube's rules.",
+            "<strong>New:</strong> [ytplayer_video] works like [ytp].",
+            "<strong>Update:</strong> SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8.",
+            "<strong>Tweak:</strong> All texts can be translated, and class names use the \"ytplayer\" prefix.",
+            "<strong>Removed:</strong> Pro features, the Hide YouTube UI option, crown and lock icons and unused files."
         ],
       },
       {

@@ -190,23 +190,16 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
-= 2.1.10 - 24 Dec, 2026 =
-- **Fix**: The free player no longer applies Pro-only settings saved by YT Player Pro (loop, click to play, right-click menu, reset on end, start time), and [ytplayer_video autoplay="false"] no longer starts the video.
-- **Security**: Each settings field keeps only the type of value it expects, and markup in a post can no longer use Plyr's full-screen class to cover the page.
-- **Fix**: The dashboard's Our Plugins page works on WordPress 6.5.
-- **Tweak**: All editor texts can be translated, the editor's tab, notice and preset class names use the "ytplayer" prefix, and unused styles and code are removed.
-- **Security**: Players start only with the settings the plugin prints, and only known player options of known types reach the player, so markup or settings typed into a post cannot run script. Preset data is sanitized when it is read.
-- **Removed**: The free plugin no longer shows Pro features (brand logo, custom thumbnail, extra control buttons, hide controls on pause). The Hide YouTube UI option is removed, as it cropped YouTube's player.
-- **Tweak**: The plugin uses its own icons instead of YouTube's logo, and the editor's class names and spacing helpers use the "ytplayer" prefix.
-- **Security**: Block styles accept only plain CSS values, the front end prints only the block settings the player needs, and the settings framework escapes its output and checks the nonce before it reads a request.
-- **Security**: Preset requests use POST, a preset cannot be saved empty, and the players' REST route is limited to users who can edit them.
-- **Fix**: The Freemius opt-in shows once, its notice appears only on the Plugins and YT Player screens, and opening a post no longer marks it as changed.
-- **Fix**: Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.
-- **Change**: As YouTube requires, shortcode autoplay starts once more than half of the player is visible, only one video per page starts by itself, and the floating mini player is at least 200 px high (it stays in place on screens under 396 px). Pro notes name only the settings Pro adds.
-- **New**: [ytplayer_video] works like [ytp]; [ytp] keeps working.
-- **Update**: SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.
-- **Tweak**: Class names, admin page names and scripts use the "ytplayer" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.
-- **Removed**: Lock and crown icons, the unused link field, Chosen and flatpickr styles, block attributes, old AJAX names and other unused files.
+= 2.1.10 - 26 Dec, 2026 =
+- **Security**: Settings, presets and block styles are sanitized, and output is escaped.
+- **Security**: Players use only the settings the plugin prints.
+- **Fix**: The free player no longer applies Pro-only settings, and autoplay="false" works.
+- **Fix**: The Freemius opt-in shows once, and only on plugin screens.
+- **Change**: Autoplay and the mini player follow YouTube's rules.
+- **New**: [ytplayer_video] works like [ytp].
+- **Update**: SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8.
+- **Tweak**: All texts can be translated, and class names use the "ytplayer" prefix.
+- **Removed**: Pro features, the Hide YouTube UI option, crown and lock icons and unused files.
 
 = 2.1.9 - 14 Dec, 2026 =
 - **Security**: The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field.
