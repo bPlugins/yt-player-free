@@ -26,7 +26,8 @@ $ytplayer_preset_id = !empty($attributes['presetID']) ? $attributes['presetID'] 
 $ytplayer_preset    = (new Presets())->get($ytplayer_preset_id);
 $ytplayer_preset    = is_array($ytplayer_preset) && isset($ytplayer_preset['preset']) && is_array($ytplayer_preset['preset']) ? $ytplayer_preset['preset'] : array();
 
-// Only the settings the free player uses are printed, each with a known type.
+// Only the settings the free player uses are printed, each with a known type. Pro-only settings saved by
+// YT Player Pro (start time, thumbnail when paused, click to play and the other player options) are not.
 $ytplayer_attributes = array(
 	'uniqueId'       => $ytplayer_id,
 	'presetID'       => !empty($attributes['presetID']) && is_scalar($attributes['presetID']) ? (string) absint($attributes['presetID']) : '',
@@ -34,15 +35,12 @@ $ytplayer_attributes = array(
 	'source'         => isset($attributes['source']) && is_string($attributes['source']) ? Utils::youtubeId($attributes['source']) : '',
 	'ytWrapperStyle' => array('width' => $ytplayer_size(isset($attributes['ytWrapperStyle']['width']) ? $attributes['ytWrapperStyle']['width'] : '', 'px|%|em|rem|vw')),
 	'options'        => Utils::blockPlayerOptions(isset($attributes['options']) ? $attributes['options'] : array()),
-	'startTime'      => isset($attributes['startTime']) && is_numeric($attributes['startTime']) ? absint($attributes['startTime']) : 0,
-	'thumbInPause'   => isset($attributes['thumbInPause']) && Utils::toBool($attributes['thumbInPause']),
 	'plyrStyle'      => array('borderRadius' => $ytplayer_size(isset($attributes['plyrStyle']['borderRadius']) ? $attributes['plyrStyle']['borderRadius'] : '')),
 	'brandColor'     => Utils::safeColor(Utils::getOptionDeep('ytp_option', 'brandColor', '#00AFFA'), ''),
 );
 $ytplayer_preset_data = array(
 	'preset' => array(
 		'options'      => Utils::blockPlayerOptions(isset($ytplayer_preset['options']) ? $ytplayer_preset['options'] : array()),
-		'thumbInPause' => isset($ytplayer_preset['thumbInPause']) && Utils::toBool($ytplayer_preset['thumbInPause']),
 		'plyrStyle'    => array('borderRadius' => $ytplayer_size(isset($ytplayer_preset['plyrStyle']['borderRadius']) ? $ytplayer_preset['plyrStyle']['borderRadius'] : '')),
 	),
 );

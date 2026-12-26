@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "@wordpress/element";
+import { __ } from "@wordpress/i18n";
 import { blockPlyrOptions } from "../../utils/playerOptions";
 // eslint-disable-next-line no-unused-vars
 let i = 1;
@@ -62,7 +63,7 @@ const Preview = ({ uniqueId: rawId, preset }) => {
         <div
           id={uniqueId}
           ref={domRef}
-          className="ytPreview ytplayer-wrapper ytPlayer"
+          className="ytplayer-preview ytplayer-wrapper ytPlayer"
         >
           <video></video>
         </div>
@@ -80,9 +81,8 @@ const Preview = ({ uniqueId: rawId, preset }) => {
             display: "block",
           }}
         >
-          <strong>Note:</strong> This is not a real video, it&apos;s a random
-          thumbnail image. This is a preview to show the controls and will not
-          play here.
+          <strong>{__("Note:", 'yt-player')}</strong>{" "}
+          {__("This is not a real video, it's a random thumbnail image. This is a preview to show the controls and will not play here.", 'yt-player')}
         </div>
       </div>
     </>

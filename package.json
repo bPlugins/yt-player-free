@@ -9,7 +9,7 @@
     "start": "wp-scripts start",
     "sync": "browser-sync start -p localhost/freemius --files ",
     "preview": "npm-run-all --parallel watch start",
-    "i18n-pot": "wp i18n make-pot . languages/yt-player.pot --exclude=\"build,node_modules,vendor,.git,bundled,zip\" && copy .\\languages\\yt-player.pot .\\languages\\yt-player-en_US.po",
+    "i18n-pot": "wp i18n make-pot . languages/yt-player.pot --exclude=\"src,node_modules,vendor,.git,bundled,zip,bin\" && node -e \"require('fs').copyFileSync('languages/yt-player.pot','languages/yt-player-en_US.po')\"",
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
@@ -20,7 +20,7 @@
   "dependencies": {
     "immer": "^11.2.26",
     "react-router-dom": "^7.18.8",
-    "sweetalert2": "^11.26.28"
+    "sweetalert2": "^11.26.33"
   },
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",

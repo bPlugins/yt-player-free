@@ -27,22 +27,44 @@ class Utils{
         return array_values(array_intersect(array_filter($controls, 'is_string'), self::FREE_CONTROLS));
     }
 
+    /** Settings-screen sanitizers (Codestar 'sanitize' callbacks): each field keeps only the type it expects. */
+    public static function sanitizeText($value){
+        return is_scalar($value) ? sanitize_text_field((string) $value) : '';
+    }
+
+    public static function sanitizeControls($value){
+        return self::freeControls(is_array($value) ? $value : array());
+    }
+
+    public static function sanitizeDimension($value){
+        $value = is_array($value) ? $value : array();
+        $width = isset($value['width']) && is_scalar($value['width']) && is_numeric($value['width']) ? 0 + $value['width'] : '';
+        $unit  = isset($value['unit']) && in_array($value['unit'], array('%', 'px', 'em', 'rem', 'vw'), true) ? $value['unit'] : '%';
+        return array('width' => '' === $width ? '' : abs($width), 'unit' => $unit);
+    }
+
+    public static function sanitizeColor($value){
+        return self::safeColor($value, '#00AFFA');
+    }
+
+    public static function sanitizeSwitch($value){
+        return self::toBool($value) ? '1' : '0';
+    }
+
     /** true for true, 1, "1" and "true". */
     public static function toBool($value){
         return true === $value || 1 === $value || '1' === $value || 'true' === $value;
     }
 
     /**
-     * Block and preset player options: only the options the free plugin has, with known types.
-     * Others (autoplay, muted, repeat, seek time, speed, icon URLs, texts) are never printed.
+     * Block and preset player options: only the control bar buttons, the one player option the free plugin has a
+     * setting for. Pro-only options saved by YT Player Pro (click to play, right-click menu, reset on end, loop,
+     * autoplay, start time) are not printed, so the free player always uses Plyr's defaults for them.
      */
     public static function blockPlayerOptions($options){
         $options = is_array($options) ? $options : array();
         return array(
-            'controls'           => self::freeControls(isset($options['controls']) ? $options['controls'] : array()),
-            'clickToPlay'        => array_key_exists('clickToPlay', $options) ? self::toBool($options['clickToPlay']) : true,
-            'disableContextMenu' => array_key_exists('disableContextMenu', $options) ? self::toBool($options['disableContextMenu']) : true,
-            'resetOnEnd'         => isset($options['resetOnEnd']) && self::toBool($options['resetOnEnd']),
+            'controls' => self::freeControls(isset($options['controls']) ? $options['controls'] : array()),
         );
     }
 
@@ -172,7 +194,7 @@ class Utils{
         $html = '
         <div class="ytplayer-pro-notice-box" style="margin-top: 20px; padding: 25px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
             <h4 class="ytplayer-pro-notice-title" style="margin: 0 0 20px 0; color: #00b2ff; font-size: 18px; display: flex; align-items: center; gap: 10px;">
-                <span>🚀</span> ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
+                ' . esc_html__('Available in YT Player Pro', 'yt-player') . '
             </h4>
             <ul class="ytplayer-pro-notice-list" style="list-style: none; padding: 0; margin: 0 0 25px 0; display: grid; grid-template-columns: repeat(1, 1fr); gap: 15px;">';
         foreach ($features as $title => $desc) {

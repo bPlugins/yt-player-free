@@ -106,6 +106,46 @@ class ScopeSharedEditorCss {
   }
 }
 
+// Shared bpl-tools styles come with rules for components this plugin never renders (date and gradient pickers,
+// pricing switchers, spinners, demo galleries, unused spacing helpers). A rule is dropped when one of its bpl-tools
+// class names (bPl*, CalendarDay*, DayPicker*, flex1-6, pricing*, fc*, the prefixed spacing helpers and the generic
+// names of its tab, list and notice parts) appears in none of the
+// plugin's built scripts. WordPress and Plyr class names are never touched.
+const SHARED_CLASS = /^(?:bPl[A-Z][\w-]*|bpl[A-Z][\w-]*|CalendarDay[\w-]*|DayPicker[\w-]*|flex[1-6]|ytplayer-(?:gap|m[tblr])\d+|pricing[A-Z][\w-]*|fc[A-Z][\w-]*|activeTab|addItem|duplicateItem|removeItem|itemAction|rateUs|help(?:Item|Tooltip)?|danger|small|css-[\w-]+)$/;
+class DropUnusedSharedCss {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap("DropUnusedSharedCss", (compilation) => {
+      const { Compilation, sources } = compiler.webpack;
+      compilation.hooks.processAssets.tap({ name: "DropUnusedSharedCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 3 }, (assets) => {
+        const scripts = Object.keys(assets).filter((name) => name.endsWith(".js")).map((name) => assets[name].source().toString()).join("\n");
+        const used = new Map();
+        const isUsed = (cls) => {
+          if (!used.has(cls)) {
+            used.set(cls, new RegExp(`(?<![\\w-])${cls}(?![\\w-])`).test(scripts));
+          }
+          return used.get(cls);
+        };
+        const keep = (selector) => [...selector.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)].every(([, cls]) => !SHARED_CLASS.test(cls) || isUsed(cls));
+        Object.keys(assets).filter((name) => name.endsWith(".css")).forEach((name) => {
+          const css = assets[name].source().toString();
+          let out = css;
+          // Rules inside @media blocks are handled the same way; an @media block left empty goes away.
+          for (let i = 0; i < 2; i++) {
+            out = out.replace(/(?<=^|[{};])([^{};@]+)\{([^{}]*)\}/g, (match, selectors, body) => {
+              const kept = selectors.split(",").filter(keep);
+              return kept.length ? kept.join(",") + "{" + body + "}" : "";
+            });
+            out = out.replace(/@media[^{}]*\{\s*\}/g, "");
+          }
+          if (out !== css) {
+            compilation.updateAsset(name, new sources.RawSource(out));
+          }
+        });
+      });
+    });
+  }
+}
+
 // Immer's minified error message points to a bit.ly short link. The built files point to the same page on GitHub
 // instead, so no URL shortener is shipped.
 class ReplaceShortLinks {
@@ -166,6 +206,7 @@ module.exports = {
     new ESLintPlugin(),
     new StripRemoteFontImports(),
     new ScopeSharedEditorCss(),
+    new DropUnusedSharedCss(),
     new ReplaceShortLinks(),
     freeDashboardIcons
   ],

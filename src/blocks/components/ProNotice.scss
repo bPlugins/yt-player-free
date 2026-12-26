@@ -1,0 +1,24 @@
+// Own names for the notice parts (the bpl-tools Notice styles use the generic names "icon" and "info").
+// Pro notes keep the plain notice look.
+.bPlNotice {
+  .ytplayer-notice-icon {
+    flex-shrink: 0;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+    margin-top: 2px;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  &.ytplayer-notice-info {
+    color: #146ef5;
+    background-color: #146ef50a;
+    border-left-color: #146ef5;
+  }
+}

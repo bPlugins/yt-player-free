@@ -1,7 +1,7 @@
 import { setAutoFreeze } from "immer";
 import { useEffect, useRef, useState } from "react";
 import { __ } from "@wordpress/i18n";
-import { blockPlyrOptions, toBool } from "../../../../utils/playerOptions";
+import { blockPlyrOptions } from "../../../../utils/playerOptions";
 
 setAutoFreeze(false);
 
@@ -84,7 +84,6 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
 
   const [isFloating, setIsFloating] = useState(false);
   const [isClosed, setIsClosed] = useState(false);
-  const [showPoster, setShowPoster] = useState(false);
   // render.php falls back to the Default preset (id 1) whenever presetID is
   // empty, so preset?.preset is always populated even when the user never
   // actually chose a preset. Only let the preset's own values override the
@@ -100,9 +99,7 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
   // ✅ Compute videoId + embedUrl + thumbnail
   // ----------------------------
   const { id: videoId, embedUrl } = parseYouTubeSource(source || "");
-  const finalThumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "";
   const presetValues = (hasSelectedPreset && preset?.preset) || {};
-  const thumbInPause = toBool(presetValues.thumbInPause ?? attributes.thumbInPause);
   const plyrOptions = blockPlyrOptions(presetValues.options || attributes?.options);
 
   // Helper for adding params to URL
@@ -188,10 +185,6 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
         });
       });
 
-      player.on("ready", () => {
-        const startTime = parseInt(attributes.startTime, 10);
-        player.currentTime = startTime > 0 ? startTime : 0;
-      });
     };
 
     const stopWaiting = whenYouTubeApiReady(start);
@@ -213,57 +206,6 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
       }
     };
   }, [attributes?.options, preset?.preset?.options, Boolean(embedUrl)]);
-
-  // ----------------------------
-  // ✅ Poster show/hide on pause/play
-  // ----------------------------
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!player || !thumbInPause)
-      return;
-
-    const handlePause = () => {
-      setShowPoster(true);
-    };
-    const handlePlay = () => {
-      setShowPoster(false);
-    };
-
-    player.on("pause", handlePause);
-    player.on("play", handlePlay);
-
-    return () => {
-      try {
-        player.off("pause", handlePause);
-        player.off("play", handlePlay);
-      } catch (e) {
-        /* ignore */
-      }
-    };
-  }, [thumbInPause]);
-
-  // ----------------------------
-  // ✅ Reset on End
-  // ----------------------------
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!player) return;
-
-    const handleEnded = () => {
-      if (plyrOptions.resetOnEnd) {
-        player.currentTime = 0;
-      }
-    };
-
-    player.on("ended", handleEnded);
-    return () => {
-      try {
-        player.off("ended", handleEnded);
-      } catch (e) {
-        /* ignore */
-      }
-    };
-  }, [plyrOptions.resetOnEnd]);
 
   // ----------------------------
   // ✅ Set Plyr source dynamically
@@ -348,13 +290,6 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
             allow="autoplay"
           ></iframe>
 
-          <div
-            className={`plyr__poster ${showPoster ? "ytplayer-poster-visible" : ""}`}
-            style={{
-              backgroundImage: finalThumbnail ? `url(${finalThumbnail})` : undefined,
-            }}
-          >
-          </div>
         </div>
 
         {isFloating && (

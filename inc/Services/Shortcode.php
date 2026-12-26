@@ -45,7 +45,8 @@ class Shortcode {
         // The script starts the player only with these settings (see Utils::playerData()).
         $data_options = [
             'controls' => Utils::freeControls($controls),
-            'autoplay' => (bool) $autoplay,
+            // autoplay="false", "0", "no" or "off" turns it off; any other value keeps it on, as before.
+            'autoplay' => is_scalar($autoplay) && !in_array(strtolower(trim((string) $autoplay)), array('', '0', 'false', 'no', 'off'), true),
         ];
         
         ?>
@@ -120,10 +121,10 @@ class Shortcode {
         ?>
         <div>
             <?php 
-                // Players saved on the old player screen: controls and loop were free settings there.
+                // Players saved on the player screen: only the control bar buttons are a free setting there.
+                // Loop is a Pro-only switch (read-only in every free version), so it is not printed.
                 $data_options = [
                     'controls' => Utils::freeControls(isset($option['controls']) ? $option['controls'] : []),
-                    'loop' => isset($option['loop']) && Utils::toBool($option['loop']),
                 ];
             ?>
             <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" style="width: <?php echo esc_attr($width); ?>;">

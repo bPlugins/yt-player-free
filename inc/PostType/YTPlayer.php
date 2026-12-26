@@ -57,7 +57,7 @@ class YTPlayer{
         if (class_exists('\CSF')) {
             $prefix = '_ytp';
             \CSF::createMetabox($prefix, array(
-                'title'     => 'YouTube Player Options',
+                'title'     => __('YouTube Player Options', 'yt-player'),
                 'post_type' => 'ytplayer',
                 'data_type' => 'serialize',
                 'context'   => 'normal',
@@ -258,20 +258,22 @@ class YTPlayer{
     public function configure($prefix){
 
         \CSF::createSection($prefix, array(
-            'title'  => 'General',
+            'title'  => __('General', 'yt-player'),
             'icon'   => 'fas fa-cog',
             'fields' => array(
                 array(
                     'id' => 'source',
-                    'title' => 'Video URL/ID',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeText'),
+                    'title' => __('Video URL/ID', 'yt-player'),
                     'type'  => 'text',
-                    'desc' => 'Enter a valid YouTube video URL or video ID (e.g., https://www.youtube.com/watch?v=... or dQw4w9WgXcQ).'
+                    'desc' => __('Enter a valid YouTube video URL or video ID (e.g., https://www.youtube.com/watch?v=... or dQw4w9WgXcQ).', 'yt-player')
                 ),
                 array(
                     'id' => 'width',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeDimension'),
                     'type' => 'dimensions',
-                    'title' => 'Player Width',
-                    'desc' => 'Set the width of the video player container in percentage (%) or pixels (px).',
+                    'title' => __('Player Width', 'yt-player'),
+                    'desc' => __('Set the width of the video player container in percentage (%) or pixels (px).', 'yt-player'),
                     'height' => false,
                     'default' => [
                         'unit' => '%',
@@ -281,44 +283,45 @@ class YTPlayer{
                 array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        'Loop & Auto Play Switches'   => 'Turn on loop and auto play for this player on this screen. The free [ytplayer_video autoplay="1"] shortcode already starts a video by itself.',
-                        'Default Muted & Seek Time'   => 'Mute audio output by default and customize rewind/fast-forward seek duration.',
-                        'Auto-Hide & Click-to-Play Switches' => 'Switches on this screen to turn off the automatic hiding of the control bar or click-to-play.',
-                        'Custom Brand Logo Overlay'   => 'Display your brand logo on top of the video with flexible position, width and border radius.',
-                        'Custom Video Thumbnail'      => 'Replace the YouTube poster image with your own thumbnail banner.',
+                        __('Loop & Auto Play Switches', 'yt-player')   => __('Turn on loop and auto play for this player on this screen. The free [ytplayer_video autoplay="1"] shortcode already starts a video by itself.', 'yt-player'),
+                        __('Default Muted & Seek Time', 'yt-player')   => __('Mute audio output by default and customize rewind/fast-forward seek duration.', 'yt-player'),
+                        __('Auto-Hide & Click-to-Play Switches', 'yt-player') => __('Switches on this screen to turn off the automatic hiding of the control bar or click-to-play.', 'yt-player'),
+                        __('Custom Brand Logo Overlay', 'yt-player')   => __('Display your brand logo on top of the video with flexible position, width and border radius.', 'yt-player'),
+                        __('Custom Video Thumbnail', 'yt-player')      => __('Replace the YouTube poster image with your own thumbnail banner.', 'yt-player'),
                     ))
                 )
             )
         ));
 
         \CSF::createSection($prefix, array(
-            'title'  => 'Controls & UI',
+            'title'  => __('Controls & UI', 'yt-player'),
             'icon'   => 'fas fa-sliders-h',
             'fields' => array(
                 array(
                     'id' => 'controls',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeControls'),
                     'type' => 'button_set',
-                    'title' => 'Controls',
-                    'desc' => 'Select control bar elements to display in the player.',
+                    'title' => __('Controls', 'yt-player'),
+                    'desc' => __('Select control bar elements to display in the player.', 'yt-player'),
                     'multiple' => true,
                     'options' => array(
-                      'play-large' => 'Play Large',
-                      'play' => 'Play',
-                      'progress' => 'Progressbar',
-                      'duration' => 'Duration',
-                      'current-time' => 'Current Time',
-                      'mute' => 'Mute Button',
-                      'volume' => 'Volume Control',
-                      'fullscreen' => 'Fullscreen'
+                      'play-large' => __('Play Large', 'yt-player'),
+                      'play' => __('Play', 'yt-player'),
+                      'progress' => __('Progressbar', 'yt-player'),
+                      'duration' => __('Duration', 'yt-player'),
+                      'current-time' => __('Current Time', 'yt-player'),
+                      'mute' => __('Mute Button', 'yt-player'),
+                      'volume' => __('Volume Control', 'yt-player'),
+                      'fullscreen' => __('Fullscreen', 'yt-player')
                     ),
                     'default' => ['play-large', 'play', 'progress', 'duration', 'current-time', 'mute', 'volume', 'fullscreen']
                 ),
                 array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
-                        'Pause State Switches'                    => 'Switches to show a thumbnail image or hide the control bar when the video is paused.',
-                        'Large Play Button Styling'               => 'Adjust the large play button colour, icon size, padding and border radius.',
+                        __('Restart, Rewind & Fast Forward Controls', 'yt-player') => __('Add restart, rewind, and fast-forward buttons to the control bar.', 'yt-player'),
+                        __('Pause State Switches', 'yt-player')                    => __('Switches to show a thumbnail image or hide the control bar when the video is paused.', 'yt-player'),
+                        __('Large Play Button Styling', 'yt-player')               => __('Adjust the large play button colour, icon size, padding and border radius.', 'yt-player'),
                     ))
                 )
             )

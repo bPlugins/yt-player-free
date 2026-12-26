@@ -20,6 +20,9 @@ class YTPlayer_Free_Blocks
         wp_register_script('yt-player-plyr', YTPLAYER_PLUGIN_DIR . 'public/js/plyr.js', [], YTPLAYER_PLUGIN_VERSION, true);
         wp_add_inline_script('yt-player-plyr', \YTPlayer\Helper\Utils::plyrDefaultsScript());
         wp_register_style('yt-player-plyr-style', YTPLAYER_PLUGIN_DIR . 'public/css/plyr.css', [], YTPLAYER_PLUGIN_VERSION);
+        // Plyr's fallback full-screen class is not scoped to its own player, so any element with that class in a post
+        // would cover the page. Plyr's real container always has the .plyr class, so only other elements are reset.
+        wp_add_inline_style('yt-player-plyr-style', ':not(.plyr).plyr--fullscreen-fallback{position:static!important;inset:auto!important;z-index:auto!important;width:auto!important;height:auto!important}');
     }
 
     public function onInit()

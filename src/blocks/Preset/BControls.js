@@ -7,14 +7,14 @@ const BControls = ({ setPreset, preset }) => {
   const { controls = [] } = preset?.preset?.options || [];
 
   const proControlsList = [
-    { label: "Large Play Button", key: "play-large" },
-    { label: "Play", key: "play" },
-    { label: "Progress", key: "progress" },
-    { label: "Current Time", key: "current-time" },
-    { label: "Duration", key: "duration" },
-    { label: "Mute", key: "mute" },
-    { label: "Volume", key: "volume" },
-    { label: "Fullscreen", key: "fullscreen" },
+    { label: __("Large Play Button", 'yt-player'), key: "play-large" },
+    { label: __("Play", 'yt-player'), key: "play" },
+    { label: __("Progress", 'yt-player'), key: "progress" },
+    { label: __("Current Time", 'yt-player'), key: "current-time" },
+    { label: __("Duration", 'yt-player'), key: "duration" },
+    { label: __("Mute", 'yt-player'), key: "mute" },
+    { label: __("Volume", 'yt-player'), key: "volume" },
+    { label: __("Fullscreen", 'yt-player'), key: "fullscreen" },
   ];
 
   const controlsList = proControlsList;

@@ -19,6 +19,7 @@ import { useWPAjaxMutation } from "../../../../../lib/wp-utils";
 
 import RotatingLines from "../../Common/RotatingLines";
 import "../../../../../../../bpl-tools/Components/style.scss";
+import "./Settings.scss";
 import { tabController } from "../../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
 
@@ -49,13 +50,13 @@ const Settings = ({ setAttributes, attributes }) => {
 
   const handleDeletePreset = async (id) => {
     Swal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to revert this!",
+      title: __("Are you sure?", 'yt-player'),
+      text: __("You won't be able to revert this!", 'yt-player'),
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
       cancelButtonColor: "#3085d6",
-      confirmButtonText: "Yes, delete it!",
+      confirmButtonText: __("Yes, delete it!", 'yt-player'),
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
@@ -63,7 +64,7 @@ const Settings = ({ setAttributes, attributes }) => {
           setAttributes({ presets: presets.filter((item) => item.id !== id) });
 
           // Success alert
-          Swal.fire("Deleted!", "Your preset has been deleted.", "success");
+          Swal.fire(__("Deleted!", 'yt-player'), __("Your preset has been deleted.", 'yt-player'), "success");
         } catch (error) {
           Swal.fire(__("Error", "yt-player"), __("The preset could not be deleted.", "yt-player"), "error");
         }
@@ -101,7 +102,7 @@ const Settings = ({ setAttributes, attributes }) => {
         </PanelBody>
       )}
 
-      <TabPanel className="bPlTabPanel" activeClass="activeTab" tabs={generalStyleTabs} onSelect={tabController}>
+      <TabPanel className="bPlTabPanel" activeClass="ytplayer-active-tab" tabs={generalStyleTabs} onSelect={tabController}>
         {(tab) => {
           return (
             <>
@@ -115,7 +116,7 @@ const Settings = ({ setAttributes, attributes }) => {
                       label={__("Video source", "yt-player")}
                       value={source}
                       onChange={(source) => setAttributes({ source })}
-                      placeholder="Youtube video link"
+                      placeholder={__("YouTube video link", 'yt-player')}
                     />
 
                     <ProNotice>
@@ -128,7 +129,7 @@ const Settings = ({ setAttributes, attributes }) => {
 
                   <PanelBody title={__("Presets", "yt-player")}>
                     <div
-                      className={`ytplayer-presets ${isDeleting ? "presetDeleting" : ""
+                      className={`ytplayer-presets ${isDeleting ? "ytplayer-preset-deleting" : ""
                         }`}
                     >
                       {presets?.length ? (
@@ -212,7 +213,7 @@ const Settings = ({ setAttributes, attributes }) => {
                       variant="primary"
                     >
                       <p style={{ fontWeight: "bold", fontSize: "14px" }}>
-                        Create New Preset
+                        {__("Create New Preset", 'yt-player')}
                       </p>
                     </Button>
                   </PanelBody>

@@ -1,0 +1,7 @@
+// The active tab, with the plugin's own class name (the bpl-tools
+// tab styles use the generic name "activeTab").
+.bPlTabPanel .components-tab-panel__tabs .ytplayer-active-tab {
+  font-weight: bold;
+  background-color: rgba(#146ef5, 0.15);
+  border-bottom: 3px solid #ff7a00;
+}

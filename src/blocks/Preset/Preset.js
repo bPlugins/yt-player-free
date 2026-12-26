@@ -71,7 +71,7 @@ const Preset = ({ attributes, setAttributes }) => {
     setNotice({});
 
     if (!preset.name) {
-      return setNotice({ type: "error", message: "Name field is required" });
+      return setNotice({ type: "error", message: __("Name field is required", 'yt-player') });
     }
 
     try {
@@ -98,16 +98,16 @@ const Preset = ({ attributes, setAttributes }) => {
 
         setTimeout(() => {
           Swal.fire({
-            title: "Success!",
-            text: "Preset has been updated successfully.",
+            title: __("Success!", 'yt-player'),
+            text: __("Preset has been updated successfully.", 'yt-player'),
             icon: "success",
             confirmButtonColor: "#3085d6",
-            confirmButtonText: "OK",
+            confirmButtonText: __("OK", 'yt-player'),
           });
         }, 300);
       }
     } catch (error) {
-      setNotice({ type: "error", message: "Failed" });
+      setNotice({ type: "error", message: __("The preset could not be saved.", 'yt-player') });
     }
   };
 

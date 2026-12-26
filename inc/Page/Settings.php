@@ -34,7 +34,7 @@ class Settings {
         }
         if (class_exists('\CSF')) {
             \CSF::createOptions($this->prefix, array(
-                'menu_title' => 'Settings',
+                'menu_title' => __('Settings', 'yt-player'),
                 'menu_slug' => 'ytplayer-settings',
                 'menu_parent' => 'edit.php?post_type=ytplayer',
                 'menu_type' => 'submenu',
@@ -61,7 +61,7 @@ class Settings {
     function quickPlayer(){
         \CSF::createSection($this->prefix, array(
             // 'parent' => 'ytp_playerio',
-            'title' => 'Quick Player',
+            'title' => __('Quick Player', 'yt-player'),
             'fields' => array(
                 array(
                     'type' => 'content',
@@ -78,27 +78,29 @@ class Settings {
                 ),
                 array(
                     'id' => 'controls',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeControls'),
                     'type' => 'button_set',
-                    'title' => 'Controls',
-                    'desc' => 'Select control bar elements to display in the player.',
+                    'title' => __('Controls', 'yt-player'),
+                    'desc' => __('Select control bar elements to display in the player.', 'yt-player'),
                     'multiple' => true,
                     'options' => array(
-                      'play-large' => 'Play Large',
-                      'play' => 'Play',
-                      'progress' => 'Progressbar',
-                      'duration' => 'Duration',
-                      'current-time' => 'Current Time',
-                      'mute' => 'Mute Button',
-                      'volume' => 'Volume Control',
-                      'fullscreen' => 'Fullscreen'
+                      'play-large' => __('Play Large', 'yt-player'),
+                      'play' => __('Play', 'yt-player'),
+                      'progress' => __('Progressbar', 'yt-player'),
+                      'duration' => __('Duration', 'yt-player'),
+                      'current-time' => __('Current Time', 'yt-player'),
+                      'mute' => __('Mute Button', 'yt-player'),
+                      'volume' => __('Volume Control', 'yt-player'),
+                      'fullscreen' => __('Fullscreen', 'yt-player')
                     ),
                     'default' => ['play-large', 'play', 'progress', 'duration', 'current-time', 'mute', 'volume', 'fullscreen']
                 ),
                 array(
                     'id' => 'width',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeDimension'),
                     'type' => 'dimensions',
-                    'title' => 'Player Width',
-                    'desc' => 'Set player container width in percentage (%) or pixels (px).',
+                    'title' => __('Player Width', 'yt-player'),
+                    'desc' => __('Set player container width in percentage (%) or pixels (px).', 'yt-player'),
                     'height' => false,
                     'default' => [
                         'unit' => '%',
@@ -108,9 +110,9 @@ class Settings {
                 array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        'Restart, Rewind & Fast Forward Controls' => 'Add restart, rewind, and fast-forward buttons to the control bar.',
-                        'Custom Seek Time'    => 'Set custom seek duration in seconds when rewinding or fast forwarding.',
-                        'Auto-Hide Switch'    => 'Turn off the automatic hiding of the control bar.',
+                        __('Restart, Rewind & Fast Forward Controls', 'yt-player') => __('Add restart, rewind, and fast-forward buttons to the control bar.', 'yt-player'),
+                        __('Custom Seek Time', 'yt-player')    => __('Set custom seek duration in seconds when rewinding or fast forwarding.', 'yt-player'),
+                        __('Auto-Hide Switch', 'yt-player')    => __('Turn off the automatic hiding of the control bar.', 'yt-player'),
                     ))
                 )
             ),
@@ -120,12 +122,13 @@ class Settings {
     public function branding(){
         \CSF::createSection($this->prefix, array(
             // 'parent' => 'ytp_playerio',
-            'title' => 'Branding',
+            'title' => __('Branding', 'yt-player'),
             'fields' => array(
                 array(
                     'id' => 'brandColor',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeColor'),
                     'type' => 'color',
-                    'title' => 'Brand Color',
+                    'title' => __('Brand Color', 'yt-player'),
                     'default' => '#00AFFA'
                 ),
             ),
@@ -135,12 +138,13 @@ class Settings {
     public function shortcode(){
         \CSF::createSection($this->prefix, array(
             // 'parent' => 'ytp_playerio',
-            'title' => 'Shortcode',
+            'title' => __('Shortcode', 'yt-player'),
             'fields' => array(
                 array(
                     'id' => 'gutenbergEnabled',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeSwitch'),
                     'type' => 'switcher',
-                    'title' => 'Gutenberg Enabled for Shortcode Generator',
+                    'title' => __('Gutenberg Enabled for Shortcode Generator', 'yt-player'),
                     'default' => false
                 ),
             ),

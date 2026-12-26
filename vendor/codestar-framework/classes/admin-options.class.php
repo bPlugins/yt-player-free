@@ -227,7 +227,8 @@ if ( ! class_exists( 'CSF_Options' ) ) {
       if ( current_user_can( $this->args['menu_capability'] ) && wp_verify_nonce( $nonce, 'csf_options_nonce' ) ) {
 
         $importing  = false;
-        $section_id = ( ! empty( $transient['section'] ) ) ? $transient['section'] : '';
+        // bPlugins change: the section is a 1-based number, so any other value (text, array) becomes 0 and is ignored.
+        $section_id = ( ! empty( $transient['section'] ) && is_scalar( $transient['section'] ) ) ? absint( $transient['section'] ) : 0;
 
         if ( ! $ajax && ! empty( $response[ 'csf_import_data' ] ) ) {
 

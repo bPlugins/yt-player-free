@@ -37,6 +37,8 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advanced control over video playback, branding, and layout:
 
 - **Auto Play & Muted Start Settings** - Turn on auto play and a muted start in the block and on the player screen.
+- **Loop, Click to Play & Auto-Hide Switches** - Turn on loop, turn off click to play or the right-click menu, and keep the control bar visible.
+- **Thumbnail When Paused** - Show the video thumbnail while the video is paused.
 - **Add a Brand Logo on Videos** - Display your custom logo as an overlay on videos with adjustable position, size, and transparency.
 - **Upload Custom Banner Thumbnails** - Replace default YouTube video previews with your own custom branded cover image.
 - **Custom Seek Time Interval** - Set custom seek time jump intervals (in seconds) for forward and rewind buttons.
@@ -81,8 +83,8 @@ The full, human-readable source code of this plugin (including the React/JavaScr
 How to build it:
 
 1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0). Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/yt-player`). The small parts of the bPlugins `wp-utils` library the block uses are included in this repository (`src/lib/wp-utils`, under the plugin's licence), so nothing else is needed.
-2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/`.
-3. `public/js/plyr.js` and `public/css/plyr.css` are the unmodified Plyr release files (see "Third-Party Libraries").
+2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` (the translation step needs WP-CLI and is skipped without it).
+3. `public/css/plyr.css` is the unmodified Plyr release file and `public/js/plyr.js` is the release file without its source-map comment (see "Third-Party Libraries").
 
 == External Services ==
 
@@ -109,9 +111,9 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 
 * **GitHub:** [https://github.com/sampotts/plyr](https://github.com/sampotts/plyr)
 * **License:** MIT
-* **Purpose:** The video player.
+* **Purpose:** The video player (the upstream file; only its source-map comment is removed, as the map is not shipped).
 
-= SweetAlert2 11.26.28 =
+= SweetAlert2 11.26.33 =
 
 * **GitHub:** [https://github.com/sweetalert2/sweetalert2](https://github.com/sweetalert2/sweetalert2)
 * **License:** MIT
@@ -144,7 +146,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 = wp-utils (bPlugins) =
 * **Source**: included in this plugin's repository, `src/lib/wp-utils` (see Source Code)
 * **License**: bPlugins' own code, distributed with this plugin under the plugin's licence (GPLv3 or later)
-* **Purpose**: Small helpers for the block: preset requests, colour and size controls and CSS generation.
+* **Purpose**: Small helpers for the block's preset requests.
 
 
 == Frequently Asked Questions ==
@@ -189,6 +191,10 @@ Please report security bugs found in the source code of the Video Player for You
 == Changelog ==
 
 = 2.1.10 - 24 Dec, 2026 =
+- **Fix**: The free player no longer applies Pro-only settings saved by YT Player Pro (loop, click to play, right-click menu, reset on end, start time), and [ytplayer_video autoplay="false"] no longer starts the video.
+- **Security**: Each settings field keeps only the type of value it expects, and markup in a post can no longer use Plyr's full-screen class to cover the page.
+- **Fix**: The dashboard's Our Plugins page works on WordPress 6.5.
+- **Tweak**: All editor texts can be translated, the editor's tab, notice and preset class names use the "ytplayer" prefix, and unused styles and code are removed.
 - **Security**: Players start only with the settings the plugin prints, and only known player options of known types reach the player, so markup or settings typed into a post cannot run script. Preset data is sanitized when it is read.
 - **Removed**: The free plugin no longer shows Pro features (brand logo, custom thumbnail, extra control buttons, hide controls on pause). The Hide YouTube UI option is removed, as it cropped YouTube's player.
 - **Tweak**: The plugin uses its own icons instead of YouTube's logo, and the editor's class names and spacing helpers use the "ytplayer" prefix.
@@ -198,7 +204,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Fix**: Each player has its own id, the brand colour applies only to YT Player players, and Editors get the public pricing link.
 - **Change**: As YouTube requires, shortcode autoplay starts once more than half of the player is visible, only one video per page starts by itself, and the floating mini player is at least 200 px high (it stays in place on screens under 396 px). Pro notes name only the settings Pro adds.
 - **New**: [ytplayer_video] works like [ytp]; [ytp] keeps working.
-- **Update**: SweetAlert2 11.26.28, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.
+- **Update**: SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8. The settings framework no longer bundles Chosen, flatpickr and Font Awesome.
 - **Tweak**: Class names, admin page names and scripts use the "ytplayer" prefix. Old page links redirect, and stored settings and shortcodes are unchanged.
 - **Removed**: Lock and crown icons, the unused link field, Chosen and flatpickr styles, block attributes, old AJAX names and other unused files.
 

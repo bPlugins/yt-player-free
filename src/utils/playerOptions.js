@@ -20,31 +20,33 @@ export const toBool = (value) => value === true || value === 1 || value === '1' 
 export const freeControls = (controls) => (Array.isArray(controls) ? controls.filter((c) => typeof c === 'string' && FREE_CONTROLS.includes(c)) : []);
 
 /**
- * Block and preset settings. Options the free plugin has no setting for (autoplay, muted, repeat, seek time,
- * auto-hide) keep Plyr's defaults.
+ * Block and preset settings. Only the control bar buttons come from the saved settings: options the free plugin has
+ * no setting for (Pro-only click to play, right-click menu, reset on end, loop, autoplay, muted, seek time,
+ * auto-hide) always use Plyr's defaults, even when YT Player Pro saved a value.
  */
 export const blockPlyrOptions = (raw) => {
 	const options = isObject(raw) ? raw : {};
 	return {
 		controls: freeControls(options.controls),
-		clickToPlay: 'clickToPlay' in options ? toBool(options.clickToPlay) : true,
-		disableContextMenu: 'disableContextMenu' in options ? toBool(options.disableContextMenu) : true,
-		resetOnEnd: toBool(options.resetOnEnd),
+		clickToPlay: true,
+		disableContextMenu: true,
+		resetOnEnd: false,
 		hideControls: true,
 		seekTime: 10,
 	};
 };
 
 /**
- * [ytplayer_video] / [ytp] and [ytplayer id] players (the plugin prints controls, autoplay and loop). Autoplay is not
- * passed to Plyr: frontend.js starts the player once more than half of it is visible.
+ * [ytplayer_video] / [ytp] and [ytplayer id] players (the plugin prints controls and, for the shortcode, autoplay).
+ * Autoplay is not passed to Plyr: frontend.js starts the player once more than half of it is visible. Loop is a
+ * Pro-only setting, so it is always off here.
  */
 export const shortcodePlyrOptions = (raw) => {
 	const options = isObject(raw) ? raw : {};
 	return {
 		controls: freeControls(options.controls),
 		autoplay: false,
-		loop: { active: toBool(options.loop) },
+		loop: { active: false },
 		hideControls: true,
 		clickToPlay: true,
 		disableContextMenu: true,

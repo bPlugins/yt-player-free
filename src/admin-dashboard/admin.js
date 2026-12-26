@@ -1,4 +1,7 @@
 import React from "react-dom";
+// The Our Plugins page reads installed plugins from the "core" data store. Importing core-data adds wp-core-data
+// to the script's dependencies, so the store exists on every supported WordPress version (6.5 and newer).
+import "@wordpress/core-data";
 import "./admin.scss";
 import App from "./Components/App";
 import { dashboardInfo } from "./utils/data";

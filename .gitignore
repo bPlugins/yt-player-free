@@ -3,3 +3,6 @@ node_modules
 .history 
 bundled
 zip
+
+# en_US script translations made by "npm run i18n" (not shipped)
+languages/*.json
