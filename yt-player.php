@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
- * Plugin URI:  http://bplugins.com
+ * Plugin URI:  https://bplugins.com/products/yt-player/
  * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
  * Version: 2.1.10
  * Author: bPlugins

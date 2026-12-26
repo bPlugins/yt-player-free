@@ -291,8 +291,10 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
           ></iframe>
 
         </div>
+      </div>
 
-        {isFloating && (
+      {isFloating && (
+        <div className="ytplayer-mini-bar">
           <button
             className="ytplayer-close-mini"
             onClick={closeMiniPlayer}
@@ -312,8 +314,8 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

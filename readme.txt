@@ -98,7 +98,7 @@ The Demos page of the admin-only dashboard links to live player demos on bblocks
 Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
 
 = Freemius =
-Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version. The "Buy Now" buttons on the dashboard Pricing and Feature Comparison tabs open the Freemius checkout (checkout.freemius.com) in a new tab. Data is sent only if you opt in, or when you open the checkout or activate a license.
+Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version. The "Buy Now" buttons on the dashboard Pricing and Feature Comparison tabs open the Freemius checkout (checkout.freemius.com) in a new tab. Data is sent only if you opt in, or when you open the checkout, activate a license or submit the deactivation form. If you submit the feedback form when you deactivate the plugin, your answer and an anonymous site ID are sent to Freemius when the plugin is deleted, even if you did not opt in.
 Terms: https://freemius.com/terms/ – Privacy Policy: https://freemius.com/privacy/
 
 The pricing, feature-compare and "Our Plugins" screens in the dashboard are bundled with the plugin; they make no request to bPlugins. Dashboard images (logo and banner) are local files.

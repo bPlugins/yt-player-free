@@ -51,4 +51,4 @@ $ytplayer_handles = isset($block->block_type->view_script_handles) ? (array) $bl
 ?>
 <div <?php echo get_block_wrapper_attributes(array('id' => $ytplayer_id)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>></div>
 <?php
-echo Utils::playerData($ytplayer_id, array('attributes' => $ytplayer_attributes, 'preset' => $ytplayer_preset_data), reset($ytplayer_handles) ?: 'yt-player-video-view-script'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script tag built by wp_get_inline_script_tag() from JSON-encoded data.
+Utils::printPlayerData($ytplayer_id, array('attributes' => $ytplayer_attributes, 'preset' => $ytplayer_preset_data), reset($ytplayer_handles) ?: 'yt-player-video-view-script');

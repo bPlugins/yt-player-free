@@ -42,7 +42,7 @@ class Shortcode {
         $width = Utils::getOptionDeep('ytp_option','width',['width' => 100, 'unit' => '%']);
         $controls = Utils::getOptionDeep('ytp_option', 'controls', []);
 
-        // The script starts the player only with these settings (see Utils::playerData()).
+        // The script starts the player only with these settings (see Utils::printPlayerData()).
         $data_options = [
             'controls' => Utils::freeControls($controls),
             // autoplay="false", "0", "no" or "off" turns it off; any other value keeps it on, as before.
@@ -63,7 +63,7 @@ class Shortcode {
             </div>
         </div>
         <?php 
-        echo Utils::playerData($element_id, $data_options, 'yt-player-frontend'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script tag built by wp_get_inline_script_tag() from JSON-encoded data.
+        Utils::printPlayerData($element_id, $data_options, 'yt-player-frontend');
         $output=ob_get_clean(); return $output; 
     }
 
@@ -140,7 +140,7 @@ class Shortcode {
             </div>
         </div>
         <?php
-        echo Utils::playerData($element_id, $data_options, 'yt-player-frontend'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script tag built by wp_get_inline_script_tag() from JSON-encoded data.
+        Utils::printPlayerData($element_id, $data_options, 'yt-player-frontend');
         $output=ob_get_clean(); return $output; 
     }
 }

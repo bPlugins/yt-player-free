@@ -101,10 +101,20 @@
     }
   }
 
+  // A bar above the mini player: YouTube allows nothing on top of its player.
+  .ytplayer-mini-bar {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + 356px * 9 / 16 + 6px);
+    width: 356px;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
   .ytplayer-close-mini {
-    position: absolute;
-    top: 5px;
-    right: 5px;
+    pointer-events: auto;
     color: rgb(12, 9, 9);
     background: white;
     border: none;
@@ -117,6 +127,5 @@
     cursor: pointer;
     border-radius: 50%;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-    z-index: 1000;
   }
 }
