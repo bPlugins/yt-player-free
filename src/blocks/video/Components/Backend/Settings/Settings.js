@@ -121,7 +121,7 @@ const Settings = ({ setAttributes, attributes }) => {
 
                     <ProNotice>
                         {__(
-                          "Brand Logo Overlay, Custom Thumbnail Banner & Advanced Video Controls are available in the Pro version.",
+                          "Brand Logo Overlay and Custom Thumbnail Banner are available in the Pro version.",
                           "yt-player"
                         )}
                       </ProNotice>

@@ -12,7 +12,7 @@ class Presets {
     function register(){
         // The Default preset is saved once, on the first load after the table exists, whoever makes the request
         // (also WP-CLI and REST installs). Blocks then always find a stored preset on the front end.
-        if (!get_option($this->preset_key)) {
+        if (!get_option($this->preset_key) && \YTPlayer\Database\Presets::isReady()) {
             $this->insertDefaultPresets();
         }
     }
@@ -20,16 +20,13 @@ class Presets {
     // Writes the default presets straight to the table (no user check: this is the plugin's own seed data).
     private function insertDefaultPresets(){
         global $wpdb;
-        $table_name = $wpdb->prefix . 'yt_player_presets';
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time check that the plugin's own table exists.
-        if ($table_name !== $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table_name)))) {
-            return;
-        }
+        $table_name = $wpdb->prefix . \YTPlayer\Database\Presets::NAME;
         foreach ($this->getPresets() as $preset) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-time seed of the plugin's own table.
             $exists = $wpdb->get_var($wpdb->prepare('SELECT id FROM %i WHERE name = %s', $table_name, $preset['name']));
-            if (!$exists) {
-                $wpdb->insert($table_name, array('name' => $preset['name'], 'preset' => $preset['preset'])); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            // Marked as done only when the row is there; otherwise the next request tries again.
+            if (!$exists && !$wpdb->insert($table_name, array('name' => $preset['name'], 'preset' => $preset['preset']))) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+                return;
             }
         }
         update_option($this->preset_key, true);

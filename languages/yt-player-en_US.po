@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch 2.1.10\n"
+"Project-Id-Version: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch 2.1.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yt-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T08:27:47+00:00\n"
+"POT-Creation-Date: 2026-12-31T09:44:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yt-player\n"
@@ -39,14 +39,24 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: inc/Helper/Utils.php:197
+#. translators: %s: database table name
+#: inc/Database/Init.php:38
+#, php-format
+msgid "YT Player could not create its database table %s, so presets cannot be saved. Your players keep working with their own settings. Please ask your host to give the WordPress database user the CREATE permission. The plugin tries again every hour, and when you activate it again."
+msgstr ""
+
+#: inc/Helper/Utils.php:194
 msgid "Available in YT Player Pro"
 msgstr ""
 
-#: inc/Helper/Utils.php:213
+#: inc/Helper/Utils.php:210
 #: build/blocks/video/index.js:1
 #: build/dashboard.js:33
 msgid "See Pro plans"
+msgstr ""
+
+#: inc/Model/Presets.php:14
+msgid "Presets cannot be saved: the database table of YT Player is missing."
 msgstr ""
 
 #: inc/Page/Dashboard.php:30
@@ -80,57 +90,57 @@ msgid "Simply copy the shortcode above and place your YouTube video URL between 
 msgstr ""
 
 #: inc/Page/Settings.php:83
-#: inc/PostType/YTPlayer.php:304
+#: inc/PostType/YTPlayer.php:326
 msgid "Controls"
 msgstr ""
 
 #: inc/Page/Settings.php:84
-#: inc/PostType/YTPlayer.php:305
+#: inc/PostType/YTPlayer.php:327
 msgid "Select control bar elements to display in the player."
 msgstr ""
 
 #: inc/Page/Settings.php:87
-#: inc/PostType/YTPlayer.php:308
+#: inc/PostType/YTPlayer.php:330
 msgid "Play Large"
 msgstr ""
 
 #: inc/Page/Settings.php:88
-#: inc/PostType/YTPlayer.php:309
+#: inc/PostType/YTPlayer.php:331
 msgid "Play"
 msgstr ""
 
 #: inc/Page/Settings.php:89
-#: inc/PostType/YTPlayer.php:310
+#: inc/PostType/YTPlayer.php:332
 msgid "Progressbar"
 msgstr ""
 
 #: inc/Page/Settings.php:90
-#: inc/PostType/YTPlayer.php:311
+#: inc/PostType/YTPlayer.php:333
 msgid "Duration"
 msgstr ""
 
 #: inc/Page/Settings.php:91
-#: inc/PostType/YTPlayer.php:312
+#: inc/PostType/YTPlayer.php:334
 msgid "Current Time"
 msgstr ""
 
 #: inc/Page/Settings.php:92
-#: inc/PostType/YTPlayer.php:313
+#: inc/PostType/YTPlayer.php:335
 msgid "Mute Button"
 msgstr ""
 
 #: inc/Page/Settings.php:93
-#: inc/PostType/YTPlayer.php:314
+#: inc/PostType/YTPlayer.php:336
 msgid "Volume Control"
 msgstr ""
 
 #: inc/Page/Settings.php:94
-#: inc/PostType/YTPlayer.php:315
+#: inc/PostType/YTPlayer.php:337
 msgid "Fullscreen"
 msgstr ""
 
 #: inc/Page/Settings.php:102
-#: inc/PostType/YTPlayer.php:275
+#: inc/PostType/YTPlayer.php:289
 msgid "Player Width"
 msgstr ""
 
@@ -139,44 +149,34 @@ msgid "Set player container width in percentage (%) or pixels (px)."
 msgstr ""
 
 #: inc/Page/Settings.php:113
-#: inc/PostType/YTPlayer.php:322
-msgid "Restart, Rewind & Fast Forward Controls"
-msgstr ""
-
-#: inc/Page/Settings.php:113
-#: inc/PostType/YTPlayer.php:322
-msgid "Add restart, rewind, and fast-forward buttons to the control bar."
-msgstr ""
-
-#: inc/Page/Settings.php:114
 msgid "Custom Seek Time"
 msgstr ""
 
-#: inc/Page/Settings.php:114
+#: inc/Page/Settings.php:113
 msgid "Set custom seek duration in seconds when rewinding or fast forwarding."
 msgstr ""
 
-#: inc/Page/Settings.php:115
+#: inc/Page/Settings.php:114
 msgid "Auto-Hide Switch"
 msgstr ""
 
-#: inc/Page/Settings.php:115
+#: inc/Page/Settings.php:114
 msgid "Turn off the automatic hiding of the control bar."
 msgstr ""
 
-#: inc/Page/Settings.php:125
+#: inc/Page/Settings.php:124
 msgid "Branding"
 msgstr ""
 
-#: inc/Page/Settings.php:131
+#: inc/Page/Settings.php:130
 msgid "Brand Color"
 msgstr ""
 
-#: inc/Page/Settings.php:141
+#: inc/Page/Settings.php:140
 msgid "Shortcode"
 msgstr ""
 
-#: inc/Page/Settings.php:147
+#: inc/Page/Settings.php:146
 msgid "Gutenberg Enabled for Shortcode Generator"
 msgstr ""
 
@@ -184,158 +184,168 @@ msgstr ""
 msgid "Sorry, you are not allowed to view players."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:60
+#: inc/PostType/YTPlayer.php:74
 msgid "YouTube Player Options"
 msgstr ""
 
 #. translators: 1: Review URL
-#: inc/PostType/YTPlayer.php:81
+#: inc/PostType/YTPlayer.php:95
 #, php-format
 msgid "If you like <strong>YT Player</strong> please leave us a <a href=\"%1$s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:93
-#: inc/PostType/YTPlayer.php:96
-#: inc/PostType/YTPlayer.php:97
+#: inc/PostType/YTPlayer.php:107
+#: inc/PostType/YTPlayer.php:110
+#: inc/PostType/YTPlayer.php:111
 msgid "YT Player"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:95
+#: inc/PostType/YTPlayer.php:109
 msgid "YT Players"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:98
+#: inc/PostType/YTPlayer.php:112
 msgid "ShortCode Generator"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:99
+#: inc/PostType/YTPlayer.php:113
 msgid "Add New ShortCode"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:100
+#: inc/PostType/YTPlayer.php:114
 msgid "Add new shortCode"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:101
+#: inc/PostType/YTPlayer.php:115
 #: build/blocks/video/index.js:1
 msgid "Edit"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:102
+#: inc/PostType/YTPlayer.php:116
 msgid "New"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:103
+#: inc/PostType/YTPlayer.php:117
 msgid "View"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:104
+#: inc/PostType/YTPlayer.php:118
 msgid "Search"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:105
+#: inc/PostType/YTPlayer.php:119
 msgid "Sorry, we couldn't find any item you are looking for."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:148
+#: inc/PostType/YTPlayer.php:162
 msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:170
+#: inc/PostType/YTPlayer.php:184
 msgid "ShortCode"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:171
+#: inc/PostType/YTPlayer.php:185
 msgid "Date"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:186
+#: inc/PostType/YTPlayer.php:200
 #: build/post.js:1
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:194
+#: inc/PostType/YTPlayer.php:208
 msgid "updated "
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:254
+#: inc/PostType/YTPlayer.php:268
 msgid "Save"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:261
+#: inc/PostType/YTPlayer.php:275
 #: build/blocks/video/index.js:1
 msgid "General"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:267
+#: inc/PostType/YTPlayer.php:281
 msgid "Video URL/ID"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:269
+#: inc/PostType/YTPlayer.php:283
 msgid "Enter a valid YouTube video URL or video ID (e.g., https://www.youtube.com/watch?v=... or dQw4w9WgXcQ)."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:276
+#: inc/PostType/YTPlayer.php:290
 msgid "Set the width of the video player container in percentage (%) or pixels (px)."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:286
-msgid "Loop & Auto Play Switches"
+#: inc/PostType/YTPlayer.php:301
+#: build/blocks/video/index.js:1
+msgid "Autoplay"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:286
-msgid "Turn on loop and auto play for this player on this screen. The free [ytplayer_video autoplay=\"1\"] shortcode already starts a video by itself."
+#: inc/PostType/YTPlayer.php:302
+#: build/blocks/video/index.js:1
+msgid "Starts the video once more than half of the player is visible. Only one video per page starts by itself, and browsers may block one with sound until the visitor clicks on the page."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:287
+#: inc/PostType/YTPlayer.php:308
+msgid "Loop Switch"
+msgstr ""
+
+#: inc/PostType/YTPlayer.php:308
+msgid "Start the video again when it ends."
+msgstr ""
+
+#: inc/PostType/YTPlayer.php:309
 msgid "Default Muted & Seek Time"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:287
+#: inc/PostType/YTPlayer.php:309
 msgid "Mute audio output by default and customize rewind/fast-forward seek duration."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:288
+#: inc/PostType/YTPlayer.php:310
 msgid "Auto-Hide & Click-to-Play Switches"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:288
+#: inc/PostType/YTPlayer.php:310
 msgid "Switches on this screen to turn off the automatic hiding of the control bar or click-to-play."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:289
+#: inc/PostType/YTPlayer.php:311
 msgid "Custom Brand Logo Overlay"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:289
+#: inc/PostType/YTPlayer.php:311
 msgid "Display your brand logo on top of the video with flexible position, width and border radius."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:290
+#: inc/PostType/YTPlayer.php:312
 msgid "Custom Video Thumbnail"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:290
+#: inc/PostType/YTPlayer.php:312
 msgid "Replace the YouTube poster image with your own thumbnail banner."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:297
+#: inc/PostType/YTPlayer.php:319
 msgid "Controls & UI"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:323
+#: inc/PostType/YTPlayer.php:344
 msgid "Pause State Switches"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:323
+#: inc/PostType/YTPlayer.php:344
 msgid "Switches to show a thumbnail image or hide the control bar when the video is paused."
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:324
+#: inc/PostType/YTPlayer.php:345
 msgid "Large Play Button Styling"
 msgstr ""
 
-#: inc/PostType/YTPlayer.php:324
+#: inc/PostType/YTPlayer.php:345
 msgid "Adjust the large play button colour, icon size, padding and border radius."
 msgstr ""
 
@@ -348,7 +358,7 @@ msgid "YT Player Pro"
 msgstr ""
 
 #: build/blocks/video/index.js:1
-msgid "Pro adds a brand logo overlay, a custom thumbnail banner and more player controls."
+msgid "Pro adds a brand logo overlay, a custom thumbnail banner and more player settings."
 msgstr ""
 
 #: build/blocks/video/index.js:1
@@ -377,7 +387,7 @@ msgid "YouTube video link"
 msgstr ""
 
 #: build/blocks/video/index.js:1
-msgid "Brand Logo Overlay, Custom Thumbnail Banner & Advanced Video Controls are available in the Pro version."
+msgid "Brand Logo Overlay and Custom Thumbnail Banner are available in the Pro version."
 msgstr ""
 
 #: build/blocks/video/index.js:1
@@ -437,7 +447,7 @@ msgid "Width"
 msgstr ""
 
 #: build/blocks/video/index.js:1
-msgid "Pro settings options like Repeat, Autoplay, Muted and Custom Seek Time are available in the Pro version."
+msgid "Repeat, Muted and Custom Seek Time settings are available in the Pro version."
 msgstr ""
 
 #: build/blocks/video/index.js:1
@@ -473,6 +483,10 @@ msgid "Name field is required"
 msgstr ""
 
 #: build/blocks/video/index.js:1
+msgid "The preset could not be saved."
+msgstr ""
+
+#: build/blocks/video/index.js:1
 msgid "Success!"
 msgstr ""
 
@@ -482,10 +496,6 @@ msgstr ""
 
 #: build/blocks/video/index.js:1
 msgid "OK"
-msgstr ""
-
-#: build/blocks/video/index.js:1
-msgid "The preset could not be saved."
 msgstr ""
 
 #: build/blocks/video/index.js:1

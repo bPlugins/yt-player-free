@@ -76,7 +76,9 @@ const Preset = ({ attributes, setAttributes }) => {
 
     try {
       const response = await saveData(preset);
-      if (response) {
+      if (response?.errors) {
+        setNotice({ type: "error", message: Object.values(response.errors)[0]?.[0] || __("The preset could not be saved.", 'yt-player') });
+      } else if (response) {
         let updatedPresets;
         if (myPresets.find((item) => item?.id === preset.id)) {
           updatedPresets = produce(myPresets, (draft) => {

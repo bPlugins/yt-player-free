@@ -1,12 +1,11 @@
 const { __ } = wp.i18n;
 const { PanelBody, PanelRow, FormToggle } = wp.components;
 import "../../../../bpl-tools/Components/style.scss";
-import ProNotice from "../components/ProNotice";
 
 const BControls = ({ setPreset, preset }) => {
   const { controls = [] } = preset?.preset?.options || [];
 
-  const proControlsList = [
+  const controlsList = [
     { label: __("Large Play Button", 'yt-player'), key: "play-large" },
     { label: __("Play", 'yt-player'), key: "play" },
     { label: __("Progress", 'yt-player'), key: "progress" },
@@ -17,9 +16,7 @@ const BControls = ({ setPreset, preset }) => {
     { label: __("Fullscreen", 'yt-player'), key: "fullscreen" },
   ];
 
-  const controlsList = proControlsList;
-
-  const controlsSchema = proControlsList.map((item) => item.key);
+  const controlsSchema = controlsList.map((item) => item.key);
 
   const handleControl = (control) => {
     let newControls = [...controls];
@@ -60,12 +57,6 @@ const BControls = ({ setPreset, preset }) => {
           </PanelRow>
         );
       })}
-      <ProNotice>
-          {__(
-            "Restart, Rewind, and Fast Forward controls are available in the Pro version.",
-            "yt-player"
-          )}
-        </ProNotice>
     </PanelBody>
   );
 };

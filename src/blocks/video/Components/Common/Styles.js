@@ -26,7 +26,7 @@ const Styles = ({ attributes, preset }) => {
 
   const ytWrapperSl = `#${uniqueId} .ytplayer-wrapper`;
 
-  // The large play button keeps the plugin's default look (its styling is a Pro option).
+  // The large play button keeps the plugin's default look.
   const overlayCss = `
         #${uniqueId} .plyr .plyr__control--overlaid {
           padding: 15px;

@@ -3,7 +3,7 @@
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
  * Plugin URI:  https://bplugins.com/products/yt-player/
  * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
- * Version: 2.1.10
+ * Version: 2.1.11
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3 or later
@@ -29,7 +29,7 @@ if (function_exists('ytp_fs')) {
         define('YTPLAYER_DIR_PATH', plugin_dir_path(__FILE__));
     }
     if (!defined('YTPLAYER_PLUGIN_VERSION')) {
-        define('YTPLAYER_PLUGIN_VERSION', '2.1.10');
+        define('YTPLAYER_PLUGIN_VERSION', '2.1.11');
     }
     if (!defined('YTPLAYER_IMPORT_VER')) {
         define('YTPLAYER_IMPORT_VER', '1.0.0');
@@ -138,6 +138,13 @@ if (function_exists('ytp_fs')) {
     }
 
     require_once plugin_dir_path(__FILE__) . '/youtube-player.php';
+
+    // The database table is created on activation (and checked again on later loads, see YTPlayer\Database\Init).
+    register_activation_hook(__FILE__, function () {
+        if (class_exists('YTPlayer\\Database\\Init')) {
+            YTPlayer\Database\Init::activate();
+        }
+    });
 
     // Runs only when this copy loads, so it never starts the services of another copy (such as Pro).
     add_action('plugins_loaded', function () {

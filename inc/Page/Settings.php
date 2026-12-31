@@ -110,7 +110,6 @@ class Settings {
                 array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        __('Restart, Rewind & Fast Forward Controls', 'yt-player') => __('Add restart, rewind, and fast-forward buttons to the control bar.', 'yt-player'),
                         __('Custom Seek Time', 'yt-player')    => __('Set custom seek duration in seconds when rewinding or fast forwarding.', 'yt-player'),
                         __('Auto-Hide Switch', 'yt-player')    => __('Turn off the automatic hiding of the control bar.', 'yt-player'),
                     ))

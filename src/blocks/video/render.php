@@ -26,8 +26,7 @@ $ytplayer_preset_id = !empty($attributes['presetID']) ? $attributes['presetID'] 
 $ytplayer_preset    = (new Presets())->get($ytplayer_preset_id);
 $ytplayer_preset    = is_array($ytplayer_preset) && isset($ytplayer_preset['preset']) && is_array($ytplayer_preset['preset']) ? $ytplayer_preset['preset'] : array();
 
-// Only the settings the free player uses are printed, each with a known type. Pro-only settings saved by
-// YT Player Pro (start time, thumbnail when paused, click to play and the other player options) are not.
+// The settings the player uses, each with a known type.
 $ytplayer_attributes = array(
 	'uniqueId'       => $ytplayer_id,
 	'presetID'       => !empty($attributes['presetID']) && is_scalar($attributes['presetID']) ? (string) absint($attributes['presetID']) : '',
@@ -38,12 +37,14 @@ $ytplayer_attributes = array(
 	'plyrStyle'      => array('borderRadius' => $ytplayer_size(isset($attributes['plyrStyle']['borderRadius']) ? $attributes['plyrStyle']['borderRadius'] : '')),
 	'brandColor'     => Utils::safeColor(Utils::getOptionDeep('ytp_option', 'brandColor', '#00AFFA'), ''),
 );
-$ytplayer_preset_data = array(
-	'preset' => array(
-		'options'      => Utils::blockPlayerOptions(isset($ytplayer_preset['options']) ? $ytplayer_preset['options'] : array()),
-		'plyrStyle'    => array('borderRadius' => $ytplayer_size(isset($ytplayer_preset['plyrStyle']['borderRadius']) ? $ytplayer_preset['plyrStyle']['borderRadius'] : '')),
-	),
-);
+// Without a stored preset the player uses the settings saved in the block itself.
+$ytplayer_preset_data = array();
+if (isset($ytplayer_preset['options'])) {
+	$ytplayer_preset_data['preset'] = array(
+		'options'   => Utils::blockPlayerOptions($ytplayer_preset['options']),
+		'plyrStyle' => array('borderRadius' => $ytplayer_size(isset($ytplayer_preset['plyrStyle']['borderRadius']) ? $ytplayer_preset['plyrStyle']['borderRadius'] : '')),
+	);
+}
 
 $ytplayer_handles = isset($block->block_type->view_script_handles) ? (array) $block->block_type->view_script_handles : array();
 

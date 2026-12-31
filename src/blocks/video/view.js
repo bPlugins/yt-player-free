@@ -17,7 +17,7 @@ const startPlayers = () => {
 
     createRoot(el).render(<>
       <Styles attributes={attributes} preset={preset} />
-      <YouTube attributes={attributes} className="ytplayer-view" withId={false} preset={preset} />
+      <YouTube attributes={attributes} className="ytplayer-view" withId={false} canAutoplay={true} preset={preset} />
     </>);
   });
 };

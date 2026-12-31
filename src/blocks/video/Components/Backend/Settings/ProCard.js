@@ -7,7 +7,7 @@ import "../../../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss";
 const ProCard = ({ planLink }) => (
   <div className="bPlAdvertiseCard ytplayer-get-pro">
     <h4>{__("YT Player Pro", "yt-player")}</h4>
-    <p>{__("Pro adds a brand logo overlay, a custom thumbnail banner and more player controls.", "yt-player")}</p>
+    <p>{__("Pro adds a brand logo overlay, a custom thumbnail banner and more player settings.", "yt-player")}</p>
 
     <Button variant="primary" href={planLink} target="_blank" rel="noopener noreferrer">
       {__("See Pro plans", "yt-player")}

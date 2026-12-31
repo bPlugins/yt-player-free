@@ -33,7 +33,21 @@ class YTPlayer{
 
             add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_scripts']);
 
-            
+            add_action('load-post.php', [$this, 'normalize_autoplay']);
+        }
+    }
+
+    // Players made with version 1.x stored autoplay as "on" or "off". The switch on the player screen reads any text
+    // as "on", so the value is changed to "1" or "0" before the screen opens.
+    public function normalize_autoplay() {
+        $post_id = isset($_GET['post']) && is_scalar($_GET['post']) ? absint(wp_unslash($_GET['post'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (!$post_id || $this->post_type !== get_post_type($post_id) || !current_user_can('edit_post', $post_id)) {
+            return;
+        }
+        $option = get_post_meta($post_id, '_ytp', true);
+        if (is_array($option) && isset($option['autoplay']) && in_array($option['autoplay'], array('on', 'off', 'true', 'false'), true)) {
+            $option['autoplay'] = \YTPlayer\Helper\Utils::sanitizeSwitch($option['autoplay']);
+            update_post_meta($post_id, '_ytp', wp_slash($option));
         }
     }
 
@@ -281,9 +295,17 @@ class YTPlayer{
                     ]
                 ),
                 array(
+                    'id' => 'autoplay',
+                    'sanitize' => array('YTPlayer\Helper\Utils', 'sanitizeSwitch'),
+                    'type' => 'switcher',
+                    'title' => __('Autoplay', 'yt-player'),
+                    'desc' => __('Starts the video once more than half of the player is visible. Only one video per page starts by itself, and browsers may block one with sound until the visitor clicks on the page.', 'yt-player'),
+                    'default' => '0',
+                ),
+                array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        __('Loop & Auto Play Switches', 'yt-player')   => __('Turn on loop and auto play for this player on this screen. The free [ytplayer_video autoplay="1"] shortcode already starts a video by itself.', 'yt-player'),
+                        __('Loop Switch', 'yt-player')                 => __('Start the video again when it ends.', 'yt-player'),
                         __('Default Muted & Seek Time', 'yt-player')   => __('Mute audio output by default and customize rewind/fast-forward seek duration.', 'yt-player'),
                         __('Auto-Hide & Click-to-Play Switches', 'yt-player') => __('Switches on this screen to turn off the automatic hiding of the control bar or click-to-play.', 'yt-player'),
                         __('Custom Brand Logo Overlay', 'yt-player')   => __('Display your brand logo on top of the video with flexible position, width and border radius.', 'yt-player'),
@@ -319,7 +341,6 @@ class YTPlayer{
                 array(
                     'type'    => 'content',
                     'content' => \YTPlayer\Helper\Utils::proFeatureHtml(array(
-                        __('Restart, Rewind & Fast Forward Controls', 'yt-player') => __('Add restart, rewind, and fast-forward buttons to the control bar.', 'yt-player'),
                         __('Pause State Switches', 'yt-player')                    => __('Switches to show a thumbnail image or hide the control bar when the video is paused.', 'yt-player'),
                         __('Large Play Button Styling', 'yt-player')               => __('Adjust the large play button colour, icon size, padding and border radius.', 'yt-player'),
                     ))

@@ -32,7 +32,7 @@ class Import{
                 'source' => $oldMeta['source'],
                 'width' => in_array($oldMeta['width'], ['', '0', ' ', 0]) ? ['width' => 100, 'unit' => '%'] : ['width' => $oldMeta['width'], 'unit' => 'px'],
                 'controls' => self::getControls($oldMeta),
-                'autoplay' => $oldMeta['autoplay'],
+                'autoplay' => Utils::sanitizeSwitch($oldMeta['autoplay']),
                 'muted' => '0',
                 'seekTime' => $oldMeta['seekTime'],
                 'startTime' => $oldMeta['startTime'],

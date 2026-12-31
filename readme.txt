@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shamim10
 Tags: plyr, Youtube video player, youtube embed, video player, YouTube
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.1.10
+Stable tag: 2.1.11
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -29,21 +29,20 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 - **Control Customization** - Choose which controls to show or hide for basic playback.
 - **Presets** - Create, edit and save player presets in the block and reuse them on other videos.
 - **Floating Mini Player** - A video in the YouTube Player block keeps playing in a small corner window while visitors scroll down the page (on screens at least 396 px wide, so the player stays within YouTube's minimum size).
-- **Auto Play in the Shortcode** - `[ytplayer_video autoplay="1"]https://youtu.be/VIDEO_ID[/ytplayer_video]` starts the video once more than half of the player is visible. Only one video per page starts by itself, as YouTube requires (browsers may block sound until the visitor interacts).
+- **Autoplay** - Turn it on for a player, a preset, or with `[ytplayer_video autoplay="1"]https://youtu.be/VIDEO_ID[/ytplayer_video]`. The video starts once more than half of the player is visible. Only one video per page starts by itself, as YouTube requires (browsers may block sound until the visitor interacts).
 - **Brand Colour** - Set the colour of the player controls for your site.
 
 === YT Player Pro ===
 
 The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advanced control over video playback, branding, and layout:
 
-- **Auto Play & Muted Start Settings** - Turn on auto play and a muted start in the block and on the player screen.
+- **Muted Start** - Start the video without sound.
 - **Loop, Click to Play & Auto-Hide Switches** - Turn on loop, turn off click to play or the right-click menu, and keep the control bar visible.
 - **Thumbnail When Paused** - Show the video thumbnail while the video is paused.
 - **Add a Brand Logo on Videos** - Display your custom logo as an overlay on videos with adjustable position, size, and transparency.
 - **Upload Custom Banner Thumbnails** - Replace default YouTube video previews with your own custom branded cover image.
-- **Custom Seek Time Interval** - Set custom seek time jump intervals (in seconds) for forward and rewind buttons.
+- **Custom Seek Time Interval** - Set how many seconds the player jumps forward or back.
 - **Hide Controls on Pause** - Keep the player ultra-clean by hiding control bars when the video is paused.
-- **Restart, Rewind & Fast Forward** - More buttons for the control bar.
 - **Large Play Button Styling** - Colour, icon size, padding and border radius of the large play button.
 
 See the [Pro version](https://bplugins.com/products/yt-player/pricing/) for details and pricing.
@@ -78,7 +77,7 @@ https://youtu.be/NGvVtSXcZK4
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.10`: https://github.com/bPlugins/yt-player-free/tree/v2.1.10).
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/yt-player-free (release tag `v2.1.11`: https://github.com/bPlugins/yt-player-free/tree/v2.1.11).
 
 How to build it:
 
@@ -190,10 +189,15 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
+= 2.1.11 - 31 Dec, 2026 =
+- **Fix**: The presets table is created on activation, and its version is saved only after the table is found.
+- **Fix**: [ytplayer] and the block use the saved autoplay setting and all saved control buttons.
+- **New**: Autoplay switch on the player screen and in presets.
+
 = 2.1.10 - 26 Dec, 2026 =
 - **Security**: Settings, presets and block styles are sanitized, and output is escaped.
 - **Security**: Players use only the settings the plugin prints.
-- **Fix**: The free player no longer applies Pro-only settings, and autoplay="false" works.
+- **Fix**: autoplay="false" works in the shortcode.
 - **Fix**: The Freemius opt-in shows once, and only on plugin screens.
 - **Change**: Autoplay and the mini player follow YouTube's rules.
 - **New**: [ytplayer_video] works like [ytp].
@@ -237,7 +241,7 @@ Please report security bugs found in the source code of the Video Player for You
 
 = 2.1.1 - 6 Sep, 2026 =
 - **Security**: Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.
-- **Fix**: Aligned the Gutenberg Preset modal controls with the admin settings. Restart, Rewind and Fast Forward controls are part of YT Player Pro.
+- **Fix**: Aligned the Gutenberg Preset modal controls with the admin settings.
 - **Fix**: Cleaned up default player control schema to exclude Pro controls by default on Free player instances.
 - **Fix**: (Pro) Resolved `hideYoutubeUI` boolean evaluation (`"false"` / `"0"` string handling) to prevent accidental YouTube UI hiding and iframe cropping.
 - **Fix**: Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.

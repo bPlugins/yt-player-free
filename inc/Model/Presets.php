@@ -7,11 +7,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Presets {
 
-    protected $table_name = 'yt_player_presets';
+    protected $table_name = \YTPlayer\Database\Presets::NAME;
+
+    /** The table can be missing when the database user may not create tables; players then use their own settings. */
+    private static function noTable(){
+        return new \WP_Error('no_table', __('Presets cannot be saved: the database table of YT Player is missing.', 'yt-player'));
+    }
 
     public function createOrUpdate($args){
         if(!current_user_can('manage_options')){
             return new \WP_Error('forbidden', 'permission denied');
+        }
+        if(!\YTPlayer\Database\Presets::isReady()){
+            return self::noTable();
         }
 
         global $wpdb;
@@ -70,6 +78,9 @@ class Presets {
         if ( is_array( $id ) ) {
             $id = $id['id'] ?? null;
         }
+        if(!\YTPlayer\Database\Presets::isReady()){
+            return [];
+        }
 
         global $wpdb;
         $table_name = $wpdb->prefix.$this->table_name;
@@ -113,6 +124,9 @@ class Presets {
         if(!current_user_can('manage_options')){
             return new \WP_Error('forbidden', 'permission denied');
         }
+        if(!\YTPlayer\Database\Presets::isReady()){
+            return self::noTable();
+        }
 
         global $wpdb;
         $table_name = $wpdb->prefix.$this->table_name;
@@ -122,6 +136,9 @@ class Presets {
     function fetchPresets(){
         if(!current_user_can('manage_options')){
             return new \WP_Error('forbidden', 'permission denied');
+        }
+        if(!\YTPlayer\Database\Presets::isReady()){
+            return [];
         }
 
         global $wpdb;

@@ -1,7 +1,8 @@
 import { setAutoFreeze } from "immer";
 import { useEffect, useRef, useState } from "react";
 import { __ } from "@wordpress/i18n";
-import { blockPlyrOptions } from "../../../../utils/playerOptions";
+import { autoplayWhenVisible, claimAutoplay } from "../../../../utils/autoplay";
+import { blockPlyrOptions, toBool } from "../../../../utils/playerOptions";
 
 setAutoFreeze(false);
 
@@ -75,7 +76,8 @@ const whenYouTubeApiReady = (cb) => {
 
 // withId: the block editor puts the block id on this element; on the front end the block
 // wrapper printed by render.php already has it, so it is not repeated here.
-const YouTube = ({ attributes, className, preset, withId = true }) => {
+// canAutoplay: true on the front end only; a player never starts by itself in the editor.
+const YouTube = ({ attributes, className, preset, withId = true, canAutoplay = false }) => {
   const {
     align = "",
     uniqueId,
@@ -100,7 +102,8 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
   // ----------------------------
   const { id: videoId, embedUrl } = parseYouTubeSource(source || "");
   const presetValues = (hasSelectedPreset && preset?.preset) || {};
-  const plyrOptions = blockPlyrOptions(presetValues.options || attributes?.options);
+  const playerSettings = presetValues.options || attributes?.options;
+  const plyrOptions = blockPlyrOptions(playerSettings);
 
   // Helper for adding params to URL
   function appendParams(urlStr, params) {
@@ -185,6 +188,9 @@ const YouTube = ({ attributes, className, preset, withId = true }) => {
         });
       });
 
+      if (canAutoplay && toBool(playerSettings?.autoplay) && claimAutoplay()) {
+        autoplayWhenVisible(containerRef.current, player);
+      }
     };
 
     const stopWaiting = whenYouTubeApiReady(start);

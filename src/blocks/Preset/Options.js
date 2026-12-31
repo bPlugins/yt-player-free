@@ -1,21 +1,28 @@
-import { Panel, PanelBody, __experimentalUnitControl as UnitControl } from "@wordpress/components";
+import { Panel, PanelBody, ToggleControl, __experimentalUnitControl as UnitControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
 import "../../../../bpl-tools/Components/style.scss";
 import BControls from "./BControls";
 import ProNotice from "../components/ProNotice";
+import { toBool } from "../../utils/playerOptions";
 
 const Options = ({ preset, setPreset }) => {
-  const { plyrStyle = {} } = preset?.preset || {};
+  const { plyrStyle = {}, options = {} } = preset?.preset || {};
 
   return (
     <>
       <Panel>
         <BControls preset={preset} setPreset={setPreset} />
         <PanelBody title={__("Settings", 'yt-player')} initialOpen={false} className="bPlPanelBody">
+          <ToggleControl
+            label={__("Autoplay", "yt-player")}
+            help={__("Starts the video once more than half of the player is visible. Only one video per page starts by itself, and browsers may block one with sound until the visitor clicks on the page.", "yt-player")}
+            checked={toBool(options.autoplay)}
+            onChange={(autoplay) => setPreset({ options: { ...options, autoplay } })}
+          />
           <ProNotice>
               {__(
-                "Pro settings options like Repeat, Autoplay, Muted and Custom Seek Time are available in the Pro version.",
+                "Repeat, Muted and Custom Seek Time settings are available in the Pro version.",
                 "yt-player"
               )}
             </ProNotice>

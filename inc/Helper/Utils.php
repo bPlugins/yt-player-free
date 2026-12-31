@@ -16,15 +16,15 @@ class Utils{
     }
 
 
-    /** The control bar buttons of the free plugin. */
-    const FREE_CONTROLS = array('play-large', 'play', 'progress', 'current-time', 'duration', 'mute', 'volume', 'fullscreen');
+    /** The control bar buttons Plyr knows. */
+    const CONTROLS = array('play-large', 'restart', 'rewind', 'play', 'fast-forward', 'progress', 'current-time', 'duration', 'mute', 'volume', 'captions', 'settings', 'pip', 'airplay', 'fullscreen');
 
-    /** Control bar buttons limited to the free list. */
-    public static function freeControls($controls){
+    /** The saved control bar buttons, in their saved order, without unknown values. */
+    public static function knownControls($controls){
         if (!is_array($controls)) {
             return array();
         }
-        return array_values(array_intersect(array_filter($controls, 'is_string'), self::FREE_CONTROLS));
+        return array_values(array_intersect(array_filter($controls, 'is_string'), self::CONTROLS));
     }
 
     /** Settings-screen sanitizers (Codestar 'sanitize' callbacks): each field keeps only the type it expects. */
@@ -33,7 +33,7 @@ class Utils{
     }
 
     public static function sanitizeControls($value){
-        return self::freeControls(is_array($value) ? $value : array());
+        return self::knownControls($value);
     }
 
     public static function sanitizeDimension($value){
@@ -51,20 +51,17 @@ class Utils{
         return self::toBool($value) ? '1' : '0';
     }
 
-    /** true for true, 1, "1" and "true". */
+    /** true for true, 1, "1", "true" and "on" (players made with version 1.x stored "on" and "off"). */
     public static function toBool($value){
-        return true === $value || 1 === $value || '1' === $value || 'true' === $value;
+        return in_array($value, array(true, 1, '1', 'true', 'on'), true);
     }
 
-    /**
-     * Block and preset player options: only the control bar buttons, the one player option the free plugin has a
-     * setting for. Pro-only options saved by YT Player Pro (click to play, right-click menu, reset on end, loop,
-     * autoplay, start time) are not printed, so the free player always uses Plyr's defaults for them.
-     */
+    /** The player options of a block or a preset: the control bar buttons and autoplay. */
     public static function blockPlayerOptions($options){
         $options = is_array($options) ? $options : array();
         return array(
-            'controls' => self::freeControls(isset($options['controls']) ? $options['controls'] : array()),
+            'controls' => self::knownControls(isset($options['controls']) ? $options['controls'] : array()),
+            'autoplay' => self::toBool(isset($options['autoplay']) ? $options['autoplay'] : false),
         );
     }
 

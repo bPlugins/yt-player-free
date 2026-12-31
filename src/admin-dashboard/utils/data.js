@@ -40,12 +40,21 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
+        version: "2.1.11 - 31 Dec, 2026",
+        type: "fix",
+        list: [
+            "<strong>Fix:</strong> The presets table is created on activation, and its version is saved only after the table is found.",
+            "<strong>Fix:</strong> [ytplayer] and the block use the saved autoplay setting and all saved control buttons.",
+            "<strong>New:</strong> Autoplay switch on the player screen and in presets."
+        ],
+      },
+      {
         version: "2.1.10 - 26 Dec, 2026",
         type: "fix",
         list: [
             "<strong>Security:</strong> Settings, presets and block styles are sanitized, and output is escaped.",
             "<strong>Security:</strong> Players use only the settings the plugin prints.",
-            "<strong>Fix:</strong> The free player no longer applies Pro-only settings, and autoplay=\"false\" works.",
+            "<strong>Fix:</strong> autoplay=\"false\" works in the shortcode.",
             "<strong>Fix:</strong> The Freemius opt-in shows once, and only on plugin screens.",
             "<strong>Change:</strong> Autoplay and the mini player follow YouTube's rules.",
             "<strong>New:</strong> [ytplayer_video] works like [ytp].",
@@ -125,7 +134,7 @@ export const dashboardInfo = (info) => {
         type: "fix",
         list: [
           "<strong>Security:</strong> Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.",
-          "<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings. Restart, Rewind and Fast Forward controls are part of YT Player Pro.",
+          "<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings.",
           "<strong>Fix:</strong> Cleaned up default player control schema to exclude Pro controls by default on Free player instances.",
           "<strong>Fix:</strong> (Pro) Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping.",
           "<strong>Fix:</strong> Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.",
@@ -141,8 +150,8 @@ export const dashboardInfo = (info) => {
     proFeatures: [
       "Display your custom logo as an overlay on the video with adjustable position, size, and transparency.",
       "Replace the default YouTube preview with your own thumbnail image to better match your content.",
-      "Auto play and muted-start settings in the block and on the player screen.",
-      "Add Restart, Rewind and Fast Forward controls and set your own seek time.",
+      "Start the video muted, and loop it.",
+      "Set your own seek time for jumping forward and back.",
       "Style the large play button: colour, icon size, padding and border radius.",
     ],
     startButton: {

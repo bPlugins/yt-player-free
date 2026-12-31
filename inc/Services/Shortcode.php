@@ -44,7 +44,7 @@ class Shortcode {
 
         // The script starts the player only with these settings (see Utils::printPlayerData()).
         $data_options = [
-            'controls' => Utils::freeControls($controls),
+            'controls' => Utils::knownControls($controls),
             // autoplay="false", "0", "no" or "off" turns it off; any other value keeps it on, as before.
             'autoplay' => is_scalar($autoplay) && !in_array(strtolower(trim((string) $autoplay)), array('', '0', 'false', 'no', 'off'), true),
         ];
@@ -121,10 +121,10 @@ class Shortcode {
         ?>
         <div>
             <?php 
-                // Players saved on the player screen: only the control bar buttons are a free setting there.
-                // Loop is a Pro-only switch (read-only in every free version), so it is not printed.
+                // The settings saved on the player screen, printed the same way as for [ytplayer_video].
                 $data_options = [
-                    'controls' => Utils::freeControls(isset($option['controls']) ? $option['controls'] : []),
+                    'controls' => Utils::knownControls(isset($option['controls']) ? $option['controls'] : []),
+                    'autoplay' => Utils::toBool(isset($option['autoplay']) ? $option['autoplay'] : false),
                 ];
             ?>
             <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" style="width: <?php echo esc_attr($width); ?>;">

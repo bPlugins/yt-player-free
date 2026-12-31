@@ -6,58 +6,64 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
+/**
+ * Creates and updates the plugin's own database tables.
+ */
 class Table
 {
-    /**
-     * Create a database table
-     *
-     * @param string $name
-     * @param string $columns
-     * @param integer $version
-     * @param array $opts
-     * @return void
-     */
-    public function create($name, $columns, $version = 1, $opts = [])
-    {
-        $current_version = get_option("{$name}_database_version", 0);
+    /** Set for an hour after a failed attempt, so a table that can't be created is not tried again on every request. */
+    const RETRY_TRANSIENT = 'ytplayer_db_retry';
 
-        if ($version == $current_version) {
-            return;
+    /**
+     * Create or update a table with dbDelta(). The schema version is saved only after the table and its columns
+     * are found in the database, so a failed attempt (for example when the database user has no CREATE permission)
+     * is repeated later.
+     *
+     * @param string $name     Table name without the WordPress prefix.
+     * @param string $columns  Column and key lines in the format dbDelta() needs.
+     * @param string[] $required Column names that must exist afterwards.
+     * @param integer $version Schema version.
+     * @return bool Whether the table is ready.
+     */
+    public function create($name, $columns, $required, $version = 1)
+    {
+        $version_option = "{$name}_database_version";
+
+        if ((int) get_option($version_option, 0) === (int) $version) {
+            return true;
+        }
+        if (get_transient(self::RETRY_TRANSIENT)) {
+            return false;
         }
 
         global $wpdb;
+        $table           = $wpdb->prefix . sanitize_key($name);
+        $charset_collate = $wpdb->get_charset_collate();
 
-        $full_table_name = $wpdb->prefix . sanitize_key($name); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
-        $opts = wp_parse_args($opts, [
-            'upgrade_method' => 'dbDelta',
-            'table_options' => '',
-        ]);
+        // A database error is reported by the notice in Init::notice(), never printed into the page.
+        $suppress = $wpdb->suppress_errors(true);
+        dbDelta("CREATE TABLE $table (\n$columns\n) $charset_collate;"); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $ready = $this->hasColumns($table, $required);
+        $wpdb->suppress_errors($suppress);
 
-        $charset_collate = '';
-        if ($wpdb->has_cap('collation')) {
-            if (!empty($wpdb->charset)) {
-                $charset_collate = "DEFAULT CHARACTER SET $wpdb->charset";
-            }
-            if (!empty($wpdb->collate)) {
-                $charset_collate .= " COLLATE $wpdb->collate";
-            }
+        if (!$ready) {
+            delete_option($version_option);
+            set_transient(self::RETRY_TRANSIENT, 1, HOUR_IN_SECONDS);
+            return false;
         }
 
-        $table_options = $charset_collate . ' ' . $opts['table_options'];
-
-        // use dbDelta by default
-        if ('dbDelta' == $opts['upgrade_method']) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-            dbDelta("CREATE TABLE $full_table_name ( $columns ) $table_options"); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter
-            update_option("{$name}_database_version", $version);
-            return;
-        }
-
-        $wpdb->query("CREATE TABLE IF NOT EXISTS $full_table_name ( $columns ) $table_options;"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
-
-
-        update_option("{$name}_database_version", $version);
+        update_option($version_option, (int) $version);
+        delete_transient(self::RETRY_TRANSIENT);
+        return true;
     }
 
+    private function hasColumns($table, $required)
+    {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- checks the plugin's own table right after dbDelta().
+        $columns = $wpdb->get_col($wpdb->prepare('SHOW COLUMNS FROM %i', $table));
+        return !array_diff($required, (array) $columns);
+    }
 }
