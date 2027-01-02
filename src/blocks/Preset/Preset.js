@@ -78,7 +78,8 @@ const Preset = ({ attributes, setAttributes }) => {
       const response = await saveData(preset);
       if (response?.errors) {
         setNotice({ type: "error", message: Object.values(response.errors)[0]?.[0] || __("The preset could not be saved.", 'yt-player') });
-      } else if (response) {
+      } else if (preset.id ? typeof response === "number" : response) {
+        // An update answers with the number of changed rows, which is 0 when nothing was different.
         let updatedPresets;
         if (myPresets.find((item) => item?.id === preset.id)) {
           updatedPresets = produce(myPresets, (draft) => {
@@ -92,7 +93,7 @@ const Preset = ({ attributes, setAttributes }) => {
         // Update attributes and trigger re-render
         setAttributes({
           presets: updatedPresets,
-          editingPresetID: response,
+          editingPresetID: preset.id || response,
           presetUpdateKey: Date.now(), // Unique key to force re-render
         });
 
@@ -107,6 +108,9 @@ const Preset = ({ attributes, setAttributes }) => {
             confirmButtonText: __("OK", 'yt-player'),
           });
         }, 300);
+      } else {
+        // No answer, or the user may not save presets.
+        setNotice({ type: "error", message: __("The preset could not be saved. Only administrators can save presets.", 'yt-player') });
       }
     } catch (error) {
       setNotice({ type: "error", message: __("The preset could not be saved.", 'yt-player') });

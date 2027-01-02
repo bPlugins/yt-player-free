@@ -14,6 +14,21 @@ class Presets {
         return new \WP_Error('no_table', __('Presets cannot be saved: the database table of YT Player is missing.', 'yt-player'));
     }
 
+    private static function notSaved(){
+        return new \WP_Error('not_saved', __('The preset could not be saved.', 'yt-player'));
+    }
+
+    private static function nameTaken(){
+        return new \WP_Error('name_taken', __('A preset with this name already exists. Please choose another name.', 'yt-player'));
+    }
+
+    /** Preset names are unique in the table. */
+    private function nameIsUsed($name, $except_id = 0){
+        global $wpdb;
+        $used = $wpdb->get_var($wpdb->prepare('SELECT id FROM %i WHERE name = %s AND id != %d LIMIT 1', $wpdb->prefix.$this->table_name, $name, $except_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return (bool) $used;
+    }
+
     public function createOrUpdate($args){
         if(!current_user_can('manage_options')){
             return new \WP_Error('forbidden', 'permission denied');
@@ -54,8 +69,11 @@ class Presets {
             if ( ! isset( $args['preset'] ) || empty( $args['name'] ) ) {
                 return new \WP_Error('invalid', 'A preset needs a name and its settings.');
             }
-            $wpdb->insert($table_name, $args); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            return $wpdb->insert_id;
+            if ( $this->nameIsUsed( $args['name'] ) ) {
+                return self::nameTaken();
+            }
+            $inserted = $wpdb->insert($table_name, $args); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            return $inserted ? $wpdb->insert_id : self::notSaved();
         }
 
         $id = absint( $args['id'] );
@@ -66,7 +84,11 @@ class Presets {
         if ( ! $id || empty( $args ) ) {
             return new \WP_Error('invalid', 'Nothing to save.');
         }
-        return $wpdb->update($table_name, $args, ['id' => $id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        if ( isset( $args['name'] ) && $this->nameIsUsed( $args['name'], $id ) ) {
+            return self::nameTaken();
+        }
+        $updated = $wpdb->update($table_name, $args, ['id' => $id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return false === $updated ? self::notSaved() : $updated;
     }
 
     public function get($id){

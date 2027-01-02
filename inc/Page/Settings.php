@@ -42,7 +42,7 @@ class Settings {
                 // 'data_type' => 'unserialize',
                 'show_all_options' => false,
                 'save_defaults' => true,
-                'framework_title' => 'Settings',
+                'framework_title' => __('Settings', 'yt-player'),
                 'show_bar_menu' => false,
                 // 'menu_capability' => 'edit_posts'
             ));

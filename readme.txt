@@ -37,7 +37,7 @@ Use a simple shortcode to embed YouTube videos without needing iframe codes. Ide
 The [Pro version](https://bplugins.com/products/yt-player/pricing/) offers advanced control over video playback, branding, and layout:
 
 - **Muted Start** - Start the video without sound.
-- **Loop, Click to Play & Auto-Hide Switches** - Turn on loop, turn off click to play or the right-click menu, and keep the control bar visible.
+- **Loop, Click to Play & Auto-Hide Switches** - Turn on loop, choose whether click to play and the right-click menu are on, and keep the control bar visible.
 - **Thumbnail When Paused** - Show the video thumbnail while the video is paused.
 - **Add a Brand Logo on Videos** - Display your custom logo as an overlay on videos with adjustable position, size, and transparency.
 - **Upload Custom Banner Thumbnails** - Replace default YouTube video previews with your own custom branded cover image.
@@ -81,7 +81,7 @@ The full, human-readable source code of this plugin (including the React/JavaScr
 
 How to build it:
 
-1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0). Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/yt-player`). The small parts of the bPlugins `wp-utils` library the block uses are included in this repository (`src/lib/wp-utils`, under the plugin's licence), so nothing else is needed.
+1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0). Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/yt-player`). The small parts of the bPlugins `wp-utils` library the block uses are included in this repository (`src/lib/wp-utils`, under the plugin's licence), so nothing else is needed. When the plugin is built, the texts of bpl-tools get this plugin's text domain, so they can be translated (`bin/add-text-domain-loader.js`).
 2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` (the translation step needs WP-CLI and is skipped without it).
 3. `public/css/plyr.css` is the unmodified Plyr release file and `public/js/plyr.js` is the release file without its source-map comment (see "Third-Party Libraries").
 
@@ -123,7 +123,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** [http://codestarframework.com/](http://codestarframework.com/)
 * **License:** GPLv2 or later (the Premium edition has the same licence as the free edition on GitHub: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework))
 * **Purpose:** The options framework for the plugin's settings and player screens (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed; Chosen, flatpickr and Font Awesome were removed (section icons use WordPress Dashicons); permission checks, input sanitizing and output escaping were added; changes are marked "bPlugins").
-* **Includes:** jQuery Interdependencies 1.0 (MIT, field conditions) and serializeObject (MIT, form saving), inside `assets/js/plugins.js`.
+* **Includes:** jQuery Interdependencies 1.0 (MIT, field conditions) and serializeObject (BSD, form saving), inside `assets/js/plugins.js`.
 
 = Freemius SDK 2.13.5 =
 
@@ -189,10 +189,13 @@ Please report security bugs found in the source code of the Video Player for You
 
 == Changelog ==
 
-= 2.1.11 - 31 Dec, 2026 =
+= 2.1.11 - 2 Jan, 2027 =
 - **Fix**: The presets table is created on activation, and its version is saved only after the table is found.
 - **Fix**: [ytplayer] and the block use the saved autoplay setting and all saved control buttons.
+- **Fix**: A preset that cannot be saved or deleted shows an error.
+- **Security**: Text typed in a post cannot use the full-screen class to cover the page.
 - **New**: Autoplay switch on the player screen and in presets.
+- **Tweak**: The dashboard and block texts can be translated.
 
 = 2.1.10 - 26 Dec, 2026 =
 - **Security**: Settings, presets and block styles are sanitized, and output is escaped.
@@ -211,7 +214,7 @@ Please report security bugs found in the source code of the Video Player for You
 - **Privacy**: YouTube uses privacy-enhanced mode (youtube-nocookie.com). The dashboard loads nothing from bPlugins or Google Fonts, and player icons load from the plugin.
 - **Fix**: The player shows the controls saved in its settings. The free plugin has no premium checks or locked settings.
 - **Fix**: Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.
-- **Fix**: Player files load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.
+- **Fix**: Player scripts load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.
 - **Update**: Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.
 - **Tweak**: PHP namespaces, handles and the main option screens use the "YTPlayer" / "yt-player" prefix; stored settings and shortcodes are unchanged. Pro notes say "Available in YT Player Pro".
 - **Removed**: The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.

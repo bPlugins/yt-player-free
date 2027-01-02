@@ -31,15 +31,17 @@ class StripRemoteFontImports {
 }
 
 // The bpl-tools editor styles bundled into the blocks use generic names (spacing helpers such as .mt10 and .gap5,
-// bPl* animations) and a few rules for WordPress's own editor. In this plugin's copy the spacing helpers get a
+// the panel class bPlPanelBody, bPl* animations) and a few rules for WordPress's own editor. In this plugin's copy the helpers and the panel class get a
 // "ytplayer-" prefix in the editor CSS and in the editor script that uses them, bPl* animations are renamed with
 // "ytplayer-" (or removed when no rule uses them), the button rule applies only inside this plugin's panels and the
 // editor rules only to YT Player blocks. Rules for boxes this plugin never shows (block icon colour, sale and Pro
 // badges, "now editing" and info boxes, video modal) are dropped. bpl-tools itself is not changed.
 const YT_PLAYER_BLOCK_TYPES = '[data-type^="yt-player/"]';
-const DROP_SELECTOR = /bPlBlockIcon|\.onSale\b|bPlNowEditing|bPlInspectorInfo|bPlVideoModal|bPlAdvertiseCard\s*\.badge|\.bPlNotice\.premium|\.ytPlayer\.(left|center|right)\b/;
-const PREFIX_CLASS = /^(?:gap|m[tblr])\d+$/;
-const PREFIX_CLASS_IN_CSS = /\.((?:gap|m[tblr])\d+)(?![\w-])/g;
+const DROP_SELECTOR = /bPlBlockIcon|\.onSale\b|bPlNowEditing|bPlInspectorInfo|bPlVideoModal|bPlAdvertiseCard\s*\.badge|\.bPlNotice\.(?:premium|info|success|warning|error)\b|\.bPlButton\.(?:variant-danger|size-)|\.bPlTabPanel\.(?:mini|small)\b|\.ytPlayer\.(left|center|right)\b/;
+const PREFIX_CLASS = /^(?:(?:gap|m[tblr])\d+|bPlPanelBody)$/;
+const PREFIX_CLASS_IN_CSS = /\.((?:gap|m[tblr])\d+|bPlPanelBody)(?![\w-])/g;
+// Controls that no panel of this plugin with the bPlPanelBody class has.
+const DROP_PANEL_CONTROL = /bPlPanelBody[^,]*\.components-(?:datetime|radio|range|select|number|form-token|notice|unit|input)/;
 const isEditorBundle = (name) => /^blocks\/[\w-]+\/(index\.js|(style-)?index(-rtl)?\.css)$/.test(name.replace(/\\/g, "/"));
 // "mt20 mb5" -> "ytplayer-mt20 ytplayer-mb5" in a string of class names; other strings are not changed.
 const prefixClassString = (str) => str.split(" ").map((token) => (PREFIX_CLASS.test(token) ? `ytplayer-${token}` : token)).join(" ");
@@ -52,7 +54,7 @@ const scopeSharedSelector = (selector, editorBundle) => {
   }
   PREFIX_CLASS_IN_CSS.lastIndex = 0;
   if (s === ".components-button.has-icon .dashicon") {
-    return `:where(.bPlTabPanel,.bPlPanelBody,.ytplayer-preset-modal) ${s}`;
+    return `:where(.bPlTabPanel,.ytplayer-bPlPanelBody,.ytplayer-preset-modal) ${s}`;
   }
   if (s === ".edit-post-visual-editor .editor-styles-wrapper") {
     return `${s}:has(${YT_PLAYER_BLOCK_TYPES})`;
@@ -84,7 +86,7 @@ class ScopeSharedEditorCss {
           // A rule whose selectors are all dropped goes away; otherwise only the dropped selectors go.
           // The lookbehind does not consume the "}" of the previous rule, so every rule is checked.
           let scoped = css.replace(/(?<=^|[{};])([^{};@]+)\{([^{}]*)\}/g, (match, selectors, body) => {
-            const kept = selectors.split(",").filter((sel) => !DROP_SELECTOR.test(sel)).map((sel) => scopeSharedSelector(sel, isEditorBundle(name))).filter(Boolean);
+            const kept = selectors.split(",").filter((sel) => !DROP_SELECTOR.test(sel) && !DROP_PANEL_CONTROL.test(sel)).map((sel) => scopeSharedSelector(sel, isEditorBundle(name))).filter(Boolean);
             return kept.length ? kept.join(",") + "{" + body + "}" : "";
           });
           // bPl* animations: renamed with "ytplayer-"; an animation no rule uses any more is removed.
@@ -175,6 +177,16 @@ const freeDashboardIcons = new webpack.NormalModuleReplacementPlugin(/^(\.\.\/)+
   }
 });
 
+// Many strings of the shared bpl-tools components have no text domain. This rule adds "yt-player" to them while
+// bundling, so WordPress.org can translate them (see bin/add-text-domain-loader.js).
+const textDomainRule = {
+  test: /\.js$/,
+  include: path.resolve(__dirname, "../bpl-tools"),
+  exclude: /node_modules/,
+  enforce: "pre",
+  use: [require.resolve("./bin/add-text-domain-loader.js")],
+};
+
 // Plain texts instead of "unlock" wording in this plugin's copy of bpl-tools (see bin/free-text-loader.js).
 const freeTextRule = {
   test: /\.js$/,
@@ -193,7 +205,7 @@ module.exports = {
   },
   module: {
     ...defaultConfig.module,
-    rules: [freeTextRule, ...defaultConfig.module.rules],
+    rules: [freeTextRule, textDomainRule, ...defaultConfig.module.rules],
   },
   entry: {
     ...defaultConfig.entry(),

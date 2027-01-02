@@ -3,7 +3,7 @@ import { readPlayerData, shortcodePlyrOptions, toBool } from './utils/playerOpti
 
 // [ytplayer_video], [ytp] and [ytplayer id] players. Only players the plugin printed settings for are started.
 const startPlayers = () => {
-  window.ytplayerInstances = window.ytplayerInstances || [];
+  window.ytplayerInstances = Array.isArray(window.ytplayerInstances) ? window.ytplayerInstances : [];
 
   document.querySelectorAll(".ytplayer-player[id]").forEach((el) => {
     const data = readPlayerData(el);

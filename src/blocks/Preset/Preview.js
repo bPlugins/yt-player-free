@@ -4,7 +4,8 @@ import { blockPlyrOptions } from "../../utils/playerOptions";
 // eslint-disable-next-line no-unused-vars
 let i = 1;
 const Preview = ({ uniqueId: rawId, preset }) => {
-  const uniqueId = String(rawId || "").replace(/[^A-Za-z0-9_-]/g, "");
+  // Not the id of the block itself, which is on the page at the same time.
+  const uniqueId = `ytplayer-preset-preview-${String(rawId || "").replace(/[^A-Za-z0-9_-]/g, "")}`;
   const [player, setPlayer] = useState(null);
   // The same look as the player on the page: the round corners of the preset, and the default large play button.
   const radius = String(preset?.preset?.plyrStyle?.borderRadius || "").trim();
@@ -82,7 +83,7 @@ const Preview = ({ uniqueId: rawId, preset }) => {
           }}
         >
           <strong>{__("Note:", 'yt-player')}</strong>{" "}
-          {__("This is not a real video, it's a random thumbnail image. This is a preview to show the controls and will not play here.", 'yt-player')}
+          {__("This is a preview of the controls. No video plays here.", 'yt-player')}
         </div>
       </div>
     </>

@@ -60,7 +60,12 @@ const Settings = ({ setAttributes, attributes }) => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          await deletePreset({ id });
+          const deleted = await deletePreset({ id });
+          if (typeof deleted !== "number") {
+            // No answer, or the user may not delete presets.
+            Swal.fire(__("Error", "yt-player"), __("The preset could not be deleted. Only administrators can delete presets.", "yt-player"), "error");
+            return;
+          }
           setAttributes({ presets: presets.filter((item) => item.id !== id) });
 
           // Success alert

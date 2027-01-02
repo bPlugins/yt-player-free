@@ -13,7 +13,7 @@ export const dashboardInfo = (info) => {
     name: 'YT Player',
     displayName: 'YT Player - Embed and Customize Video Players',
     description:
-      "YT Player is a modern, lightweight, and fully customizable YouTube video player built for WordPress. Whether you’re adding a single video or creating a video-rich experience across posts, pages, or widget areas, this plugin makes it easy to embed YouTube videos with a sleek, accessible interface powered by HTML5 and the Plyr framework.",
+      __("YT Player is a modern, lightweight, and fully customizable YouTube video player built for WordPress. Whether you’re adding a single video or creating a video-rich experience across posts, pages, or widget areas, this plugin makes it easy to embed YouTube videos with a sleek, accessible interface powered by HTML5 and the Plyr framework.", 'yt-player'),
     slug,
     version,
     displayOurPlugins: true,
@@ -40,122 +40,125 @@ export const dashboardInfo = (info) => {
 
     changelogs: [
       {
-        version: "2.1.11 - 31 Dec, 2026",
+        version: "2.1.11 - 2 Jan, 2027",
         type: "fix",
         list: [
-            "<strong>Fix:</strong> The presets table is created on activation, and its version is saved only after the table is found.",
-            "<strong>Fix:</strong> [ytplayer] and the block use the saved autoplay setting and all saved control buttons.",
-            "<strong>New:</strong> Autoplay switch on the player screen and in presets."
+            __("<strong>Fix:</strong> The presets table is created on activation, and its version is saved only after the table is found.", 'yt-player'),
+            __("<strong>Fix:</strong> [ytplayer] and the block use the saved autoplay setting and all saved control buttons.", 'yt-player'),
+            __("<strong>Fix:</strong> A preset that cannot be saved or deleted shows an error.", 'yt-player'),
+            __("<strong>Security:</strong> Text typed in a post cannot use the full-screen class to cover the page.", 'yt-player'),
+            __("<strong>New:</strong> Autoplay switch on the player screen and in presets.", 'yt-player'),
+            __("<strong>Tweak:</strong> The dashboard and block texts can be translated.", 'yt-player')
         ],
       },
       {
         version: "2.1.10 - 26 Dec, 2026",
         type: "fix",
         list: [
-            "<strong>Security:</strong> Settings, presets and block styles are sanitized, and output is escaped.",
-            "<strong>Security:</strong> Players use only the settings the plugin prints.",
-            "<strong>Fix:</strong> autoplay=\"false\" works in the shortcode.",
-            "<strong>Fix:</strong> The Freemius opt-in shows once, and only on plugin screens.",
-            "<strong>Change:</strong> Autoplay and the mini player follow YouTube's rules.",
-            "<strong>New:</strong> [ytplayer_video] works like [ytp].",
-            "<strong>Update:</strong> SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8.",
-            "<strong>Tweak:</strong> All texts can be translated, and class names use the \"ytplayer\" prefix.",
-            "<strong>Removed:</strong> Pro features, the Hide YouTube UI option, crown and lock icons and unused files."
+            __("<strong>Security:</strong> Settings, presets and block styles are sanitized, and output is escaped.", 'yt-player'),
+            __("<strong>Security:</strong> Players use only the settings the plugin prints.", 'yt-player'),
+            __("<strong>Fix:</strong> autoplay=\"false\" works in the shortcode.", 'yt-player'),
+            __("<strong>Fix:</strong> The Freemius opt-in shows once, and only on plugin screens.", 'yt-player'),
+            __("<strong>Change:</strong> Autoplay and the mini player follow YouTube's rules.", 'yt-player'),
+            __("<strong>New:</strong> [ytplayer_video] works like [ytp].", 'yt-player'),
+            __("<strong>Update:</strong> SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8.", 'yt-player'),
+            __("<strong>Tweak:</strong> All texts can be translated, and class names use the \"ytplayer\" prefix.", 'yt-player'),
+            __("<strong>Removed:</strong> Pro features, the Hide YouTube UI option, crown and lock icons and unused files.", 'yt-player')
         ],
       },
       {
         version: "2.1.9 - 14 Dec, 2026",
         type: "fix",
         list: [
-            "<strong>Security:</strong> The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field.",
-            "<strong>Security:</strong> The [ytplayer] shortcode shows only published YT Player posts, the settings framework checks permissions, and SweetAlert2 is updated to 11.26.26.",
-            "<strong>Privacy:</strong> YouTube uses privacy-enhanced mode (youtube-nocookie.com). The dashboard loads nothing from bPlugins or Google Fonts, and player icons load from the plugin.",
-            "<strong>Fix:</strong> The player shows the controls saved in its settings. The free plugin has no premium checks or locked settings.",
-            "<strong>Fix:</strong> Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.",
-            "<strong>Fix:</strong> Player files load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.",
-            "<strong>Update:</strong> Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.",
-            "<strong>Tweak:</strong> PHP namespaces, handles and the main option screens use the \"YTPlayer\" / \"yt-player\" prefix; stored settings and shortcodes are unchanged. Pro notes say \"Available in YT Player Pro\".",
-            "<strong>Removed:</strong> The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.",
+            __("<strong>Security:</strong> The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field.", 'yt-player'),
+            __("<strong>Security:</strong> The [ytplayer] shortcode shows only published YT Player posts, the settings framework checks permissions, and SweetAlert2 is updated to 11.26.26.", 'yt-player'),
+            __("<strong>Privacy:</strong> YouTube uses privacy-enhanced mode (youtube-nocookie.com). The dashboard loads nothing from bPlugins or Google Fonts, and player icons load from the plugin.", 'yt-player'),
+            __("<strong>Fix:</strong> The player shows the controls saved in its settings. The free plugin has no premium checks or locked settings.", 'yt-player'),
+            __("<strong>Fix:</strong> Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout.", 'yt-player'),
+            __("<strong>Fix:</strong> Player scripts load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated.", 'yt-player'),
+            __("<strong>Update:</strong> Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed.", 'yt-player'),
+            __("<strong>Tweak:</strong> PHP namespaces, handles and the main option screens use the \"YTPlayer\" / \"yt-player\" prefix; stored settings and shortcodes are unchanged. Pro notes say \"Available in YT Player Pro\".", 'yt-player'),
+            __("<strong>Removed:</strong> The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files.", 'yt-player'),
         ],
       },
       {
         version: "2.1.8 - 2 Dec, 2026",
         type: "fix",
         list: [
-          "<strong>Tweak:</strong> Black Friday sale page and promotion banner (removed in 2.1.9).",
+          __("<strong>Tweak:</strong> Black Friday sale page and promotion banner (removed in 2.1.9).", 'yt-player'),
         ],
       },
       {
         version: "2.1.7 - 25 Nov, 2026",
         type: "fix",
         list: [
-          "<strong>Fix:</strong> Fixed the [ytp] shortcode's YouTube URL/ID parser so video IDs containing a lowercase \"s\" are no longer rejected, which previously caused the player to render with an empty video ID.",
+          __("<strong>Fix:</strong> Fixed the [ytp] shortcode's YouTube URL/ID parser so video IDs containing a lowercase \"s\" are no longer rejected, which previously caused the player to render with an empty video ID.", 'yt-player'),
         ],
       },
       {
         version: "2.1.6 - 17 Nov, 2026",
         type: "fix",
         list: [
-          "<strong>Tweak:</strong> Black Friday promotional banner and campaign notices (removed in 2.1.9).",
+          __("<strong>Tweak:</strong> Black Friday promotional banner and campaign notices (removed in 2.1.9).", 'yt-player'),
         ],
       },
       {
         version: "2.1.5 - 12 Nov, 2026",
         type: "fix",
         list: [
-          "<strong>Fix:</strong> Resolved an issue where Hide YouTube UI (Pro) and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.",
-          "<strong>Update:</strong> Updated the Freemius SDK to the latest version (2.13.5).",
-          "<strong>Improvement:</strong> Replaced a third-party loading-spinner dependency with a lightweight built-in version and tidied up code annotations, resolving issues flagged by the WordPress Plugin Check tool.",
+          __("<strong>Fix:</strong> Resolved an issue where Hide YouTube UI (Pro) and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings.", 'yt-player'),
+          __("<strong>Update:</strong> Updated the Freemius SDK to the latest version (2.13.5).", 'yt-player'),
+          __("<strong>Improvement:</strong> Replaced a third-party loading-spinner dependency with a lightweight built-in version and tidied up code annotations, resolving issues flagged by the WordPress Plugin Check tool.", 'yt-player'),
         ],
       },
       {
         version: "2.1.4 - 26 Oct, 2026",
         type: "fix",
         list: [
-          "<strong>Security:</strong> Moved the preset-read authorization check to the AJAX dispatcher so every action on the preset data model (including get/getPreset) requires administrator access, not just the previously-covered methods.",
+          __("<strong>Security:</strong> Moved the preset-read authorization check to the AJAX dispatcher so every action on the preset data model (including get/getPreset) requires administrator access, not just the previously-covered methods.", 'yt-player'),
         ],
       },
       {
         version: "2.1.3 - 26 Oct, 2026",
         type: "fix",
         list: [
-          "<strong>Security:</strong> Fixed broken access control in the legacy data import AJAX action — removed unauthenticated access and added nonce verification and an administrator capability check.",
+          __("<strong>Security:</strong> Fixed broken access control in the legacy data import AJAX action — removed unauthenticated access and added nonce verification and an administrator capability check.", 'yt-player'),
         ],
       },
       {
         version: "2.1.2 - 22 Sep, 2026",
         type: "fix",
         list: [
-          "<strong>Security:</strong> Added a missing capability check to the preset read endpoint so only administrators can retrieve saved preset configurations, matching the create/delete actions.",
+          __("<strong>Security:</strong> Added a missing capability check to the preset read endpoint so only administrators can retrieve saved preset configurations, matching the create/delete actions.", 'yt-player'),
         ],
       },
       {
         version: "2.1.1 - 6 Sep, 2026",
         type: "fix",
         list: [
-          "<strong>Security:</strong> Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.",
-          "<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings.",
-          "<strong>Fix:</strong> Cleaned up default player control schema to exclude Pro controls by default on Free player instances.",
-          "<strong>Fix:</strong> (Pro) Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping.",
-          "<strong>Fix:</strong> Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.",
-          "<strong>Fix:</strong> Separated preset overlay background color priority from global admin brand color for accurate custom background rendering.",
-          "<strong>Update:</strong> Pro controls appear when YT Player Pro is active, without a page reload.",
-          "<strong>UI/UX:</strong> Reorganized Block Editor inspector sidebar panel titles with intuitive naming (\"Basic Settings\", \"Player Controls\", \"Preset Controls\").",
-          "<strong>UI/UX:</strong> Standardized PRO badge styling and feature notice card layouts across settings panels and preset modals.",
-          "<strong>Maintenance:</strong> Cleaned up default preset schemas and removed deprecated source files.",
+          __("<strong>Security:</strong> Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping.", 'yt-player'),
+          __("<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings.", 'yt-player'),
+          __("<strong>Fix:</strong> Cleaned up default player control schema to exclude Pro controls by default on Free player instances.", 'yt-player'),
+          __("<strong>Fix:</strong> (Pro) Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping.", 'yt-player'),
+          __("<strong>Fix:</strong> Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering.", 'yt-player'),
+          __("<strong>Fix:</strong> Separated preset overlay background color priority from global admin brand color for accurate custom background rendering.", 'yt-player'),
+          __("<strong>Update:</strong> Pro controls appear when YT Player Pro is active, without a page reload.", 'yt-player'),
+          __("<strong>UI/UX:</strong> Reorganized Block Editor inspector sidebar panel titles with intuitive naming (\"Basic Settings\", \"Player Controls\", \"Preset Controls\").", 'yt-player'),
+          __("<strong>UI/UX:</strong> Standardized PRO badge styling and feature notice card layouts across settings panels and preset modals.", 'yt-player'),
+          __("<strong>Maintenance:</strong> Cleaned up default preset schemas and removed deprecated source files.", 'yt-player'),
         ],
       }
     ],
 
     proFeatures: [
-      "Display your custom logo as an overlay on the video with adjustable position, size, and transparency.",
-      "Replace the default YouTube preview with your own thumbnail image to better match your content.",
-      "Start the video muted, and loop it.",
-      "Set your own seek time for jumping forward and back.",
-      "Style the large play button: colour, icon size, padding and border radius.",
+      __("Display your custom logo as an overlay on the video with adjustable position, size, and transparency.", 'yt-player'),
+      __("Replace the default YouTube preview with your own thumbnail image to better match your content.", 'yt-player'),
+      __("Start the video muted, and loop it.", 'yt-player'),
+      __("Set your own seek time for jumping forward and back.", 'yt-player'),
+      __("Style the large play button: colour, icon size, padding and border radius.", 'yt-player'),
     ],
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", 'yt-player'),
       url: `${adminUrl}post-new.php?post_type=ytplayer`,
     },
   };
@@ -163,13 +166,13 @@ export const dashboardInfo = (info) => {
 
 // ─── Welcome page content ─────────────────────────────────────────────────────
 export const welcomeInfo = adminUrl => ({
-  keywords: ['Video Player', 'Custom Controls', 'Responsive', 'Lightweight', 'Accessible'],
-  keywordsLabel: 'Key Features',
+  keywords: [__('Video Player', 'yt-player'), __('Custom Controls', 'yt-player'), __('Responsive', 'yt-player'), __('Lightweight', 'yt-player'), __('Accessible', 'yt-player')],
+  keywordsLabel: __('Key Features', 'yt-player'),
   gettingStarted: {
     tabs: [
       {
         key: 'gutenberg',
-        label: 'Gutenberg',
+        label: __('Gutenberg', 'yt-player'),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -181,30 +184,30 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Insert the Block',
-            body: 'Click <strong>+</strong> in the editor and search for <strong>YT Player</strong> block.',
-            link: { url: `${adminUrl}post-new.php?post_type=page`, label: 'Add New Page' },
+            title: __('Insert the Block', 'yt-player'),
+            body: __('Click <strong>+</strong> in the editor and search for <strong>YT Player</strong> block.', 'yt-player'),
+            link: { url: `${adminUrl}post-new.php?post_type=page`, label: __('Add New Page', 'yt-player') },
           },
           {
             num: 2,
-            title: 'Video URL',
-            body: 'Paste your YouTube video URL or Video ID in the block settings.',
+            title: __('Video URL', 'yt-player'),
+            body: __('Paste your YouTube video URL or Video ID in the block settings.', 'yt-player'),
           },
           {
             num: 3,
-            title: 'Configure Player',
-            body: 'Pick the controls with a preset and set the width in the sidebar. Set the brand colour under <strong>YT Player &gt; Settings</strong>.',
+            title: __('Configure Player', 'yt-player'),
+            body: __('Pick the controls with a preset and set the width in the sidebar. Set the brand colour under <strong>YT Player &gt; Settings</strong>.', 'yt-player'),
           },
           {
             num: 4,
-            title: 'Publish Page',
-            body: 'Publish or update the page to see your customized video player live!',
+            title: __('Publish Page', 'yt-player'),
+            body: __('Publish or update the page to see your customized video player live!', 'yt-player'),
           },
         ],
       },
       {
         key: 'shortcode',
-        label: 'ShortCode',
+        label: __('ShortCode', 'yt-player'),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <polyline points="16 18 22 12 16 6" />
@@ -214,31 +217,31 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Create Player Post',
-            body: 'Go to <strong>YT Player › Add New</strong> in your admin menu.',
-            link: { url: `${adminUrl}post-new.php?post_type=ytplayer`, label: 'Create New' },
+            title: __('Create Player Post', 'yt-player'),
+            body: __('Go to <strong>YT Player › Add New</strong> in your admin menu.', 'yt-player'),
+            link: { url: `${adminUrl}post-new.php?post_type=ytplayer`, label: __('Create New', 'yt-player') },
           },
           {
             num: 2,
-            title: 'Build & Configure',
-            body: 'Provide the YouTube URL and customize the player options.',
+            title: __('Build & Configure', 'yt-player'),
+            body: __('Provide the YouTube URL and customize the player options.', 'yt-player'),
           },
           {
             num: 3,
-            title: 'Copy Shortcode',
-            body: 'Publish the post and copy the generated shortcode (e.g. <code>[ytplayer id=123]</code>).',
-            link: { url: `${adminUrl}edit.php?post_type=ytplayer`, label: 'All Players' },
+            title: __('Copy Shortcode', 'yt-player'),
+            body: __('Publish the post and copy the generated shortcode (e.g. <code>[ytplayer id=123]</code>).', 'yt-player'),
+            link: { url: `${adminUrl}edit.php?post_type=ytplayer`, label: __('All Players', 'yt-player') },
           },
           {
             num: 4,
-            title: 'Paste Anywhere',
-            body: 'Paste the shortcode into any post, page, widget, or page builder text element!',
+            title: __('Paste Anywhere', 'yt-player'),
+            body: __('Paste the shortcode into any post, page, widget, or page builder text element!', 'yt-player'),
           },
         ],
       },
       {
         key: 'elementor',
-        label: 'Elementor',
+        label: __('Elementor', 'yt-player'),
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
@@ -249,25 +252,25 @@ export const welcomeInfo = adminUrl => ({
         steps: [
           {
             num: 1,
-            title: 'Create Player Post',
-            body: 'First, go to <strong>YT Player › Add New</strong> to build your player and copy its shortcode.',
-            link: { url: `${adminUrl}post-new.php?post_type=ytplayer`, label: 'Create New' },
+            title: __('Create Player Post', 'yt-player'),
+            body: __('First, go to <strong>YT Player › Add New</strong> to build your player and copy its shortcode.', 'yt-player'),
+            link: { url: `${adminUrl}post-new.php?post_type=ytplayer`, label: __('Create New', 'yt-player') },
           },
           {
             num: 2,
-            title: 'Edit with Elementor',
-            body: 'Open your desired page or post and click <strong>Edit with Elementor</strong>.',
-            link: { url: `${adminUrl}edit.php?post_type=page`, label: 'All Pages' },
+            title: __('Edit with Elementor', 'yt-player'),
+            body: __('Open your desired page or post and click <strong>Edit with Elementor</strong>.', 'yt-player'),
+            link: { url: `${adminUrl}edit.php?post_type=page`, label: __('All Pages', 'yt-player') },
           },
           {
             num: 3,
-            title: 'Add Shortcode Widget',
-            body: 'In the Elementor sidebar, search for the <strong>Shortcode</strong> widget and drag it to your layout.',
+            title: __('Add Shortcode Widget', 'yt-player'),
+            body: __('In the Elementor sidebar, search for the <strong>Shortcode</strong> widget and drag it to your layout.', 'yt-player'),
           },
           {
             num: 4,
-            title: 'Paste Shortcode',
-            body: 'Paste the YT Player shortcode (e.g. <code>[ytplayer id=123]</code>) into the widget and click Update!',
+            title: __('Paste Shortcode', 'yt-player'),
+            body: __('Paste the YT Player shortcode (e.g. <code>[ytplayer id=123]</code>) into the widget and click Update!', 'yt-player'),
           },
         ],
       },
@@ -277,11 +280,11 @@ export const welcomeInfo = adminUrl => ({
 
 // ─── Demos page ───────────────────────────────────────────────────────────────
 export const demoInfo = {
-  allInOneLabel: "See All Demos",
+  allInOneLabel: __("See All Demos", 'yt-player'),
   allInOneLink: "https://bplugins.com/products/yt-player/#demos",
   demos: [
     {
-      title: "Default Preview",
+      title: __("Default Preview", 'yt-player'),
       url: "https://bblockswp.com/demo/default-preview-2/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -290,7 +293,7 @@ export const demoInfo = {
       ),
     },
     {
-      title: "Preview With Play Button",
+      title: __("Preview With Play Button", 'yt-player'),
       url: "https://bblockswp.com/demo/preview-play-button/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -299,7 +302,7 @@ export const demoInfo = {
       ),
     },
     {
-      title: "Custom Logo and Thumbnail (Pro)",
+      title: __("Custom Logo and Thumbnail (Pro)", 'yt-player'),
       url: "https://bblockswp.com/demo/custom-logo-and-thumbnail/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -308,7 +311,7 @@ export const demoInfo = {
       ),
     },
     {
-      title: "Play Button Hide Preview",
+      title: __("Play Button Hide Preview", 'yt-player'),
       url: "https://bblockswp.com/demo/play-button-hide-preview/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -317,7 +320,7 @@ export const demoInfo = {
       ),
     },
     {
-      title: "Timeline Video Preview (Pro)",
+      title: __("Timeline Video Preview (Pro)", 'yt-player'),
       url: "https://bblockswp.com/demo/timeline-video-player-preview/",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
@@ -353,7 +356,7 @@ export const pricingInfo = {
     null
   ],
   button: {
-    label: 'Buy Now ➜'
+    label: __('Buy Now ➜', 'yt-player')
   },
   featured: {
     selected: 3, // choose from licenses item
@@ -372,45 +375,45 @@ export const productInfo = {
         {
             "id": "9544",
             "name": "free",
-            "title": "Free",
+            "title": __("Free", 'yt-player'),
             "description": null,
             "features": [
                 {
-                    "title": "Easy YouTube Embed with Shortcode"
+                    "title": __("Easy YouTube Embed with Shortcode", 'yt-player')
                 },
                 {
-                    "title": "Works with YouTube Video ID or URL"
+                    "title": __("Works with YouTube Video ID or URL", 'yt-player')
                 },
                 {
-                    "title": "Fully Responsive Layout"
+                    "title": __("Fully Responsive Layout", 'yt-player')
                 },
                 {
-                    "title": "Fullscreen Support"
+                    "title": __("Fullscreen Support", 'yt-player')
                 },
                 {
-                    "title": "Fast &amp; Lightweight"
+                    "title": __("Fast &amp; Lightweight", 'yt-player')
                 },
                 {
-                    "title": "Shortcode Anywhere"
+                    "title": __("Shortcode Anywhere", 'yt-player')
                 },
                 {
-                    "title": "Toggle Player Controls"
+                    "title": __("Toggle Player Controls", 'yt-player')
                 },
                 {
-                    "title": "Keyboard &amp; Accessibility Support"
+                    "title": __("Keyboard &amp; Accessibility Support", 'yt-player')
                 },
                 {
-                    "title": "Floating Mini Player While Scrolling"
+                    "title": __("Floating Mini Player While Scrolling", 'yt-player')
                 },
                 {
-                    "title": "Save Preset Design"
+                    "title": __("Save Preset Design", 'yt-player')
                 }
             ]
         },
         {
             "id": "9545",
             "name": "pro",
-            "title": "Pro",
+            "title": __("Pro", 'yt-player'),
             "description": null,
             "pricing": [
                 {
@@ -434,52 +437,52 @@ export const productInfo = {
             ],
             "features": [
                 {
-                    "title": "Easy YouTube Embed with Shortcode"
+                    "title": __("Easy YouTube Embed with Shortcode", 'yt-player')
                 },
                 {
-                    "title": "Works with YouTube Video ID or URL"
+                    "title": __("Works with YouTube Video ID or URL", 'yt-player')
                 },
                 {
-                    "title": "Fully Responsive Layout"
+                    "title": __("Fully Responsive Layout", 'yt-player')
                 },
                 {
-                    "title": "Fullscreen Support"
+                    "title": __("Fullscreen Support", 'yt-player')
                 },
                 {
-                    "title": "Fast &amp; Lightweight"
+                    "title": __("Fast &amp; Lightweight", 'yt-player')
                 },
                 {
-                    "title": "Shortcode Anywhere"
+                    "title": __("Shortcode Anywhere", 'yt-player')
                 },
                 {
-                    "title": "Toggle Player Controls"
+                    "title": __("Toggle Player Controls", 'yt-player')
                 },
                 {
-                    "title": "Keyboard &amp; Accessibility Support"
+                    "title": __("Keyboard &amp; Accessibility Support", 'yt-player')
                 },
                 {
-                    "title": "Add a Brand Logo on Videos"
+                    "title": __("Add a Brand Logo on Videos", 'yt-player')
                 },
                 {
-                    "title": "Upload Custom Thumbnails"
+                    "title": __("Upload Custom Thumbnails", 'yt-player')
                 },
                 {
-                    "title": "Auto-Repeat Setting"
+                    "title": __("Auto-Repeat Setting", 'yt-player')
                 },
                 {
-                    "title": "Thumbnail When Paused Setting"
+                    "title": __("Thumbnail When Paused Setting", 'yt-player')
                 },
                 {
-                    "title": "Hide Controls on Pause"
+                    "title": __("Hide Controls on Pause", 'yt-player')
                 },
                 {
-                    "title": "Floating Mini Player While Scrolling"
+                    "title": __("Floating Mini Player While Scrolling", 'yt-player')
                 },
                 {
-                    "title": "Save Preset Design"
+                    "title": __("Save Preset Design", 'yt-player')
                 },
                 {
-                    "title": "Style the Large Play Button"
+                    "title": __("Style the Large Play Button", 'yt-player')
                 }
             ]
         }

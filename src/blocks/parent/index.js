@@ -1,11 +1,9 @@
 import { useEffect } from "@wordpress/element";
-
-// In your application's entrypoint
-const { __ } = wp.i18n;
-const { InnerBlocks, useBlockProps } = wp.blockEditor;
-const { useSelect, dispatch } = wp.data;
-const { Button, Placeholder } = wp.components;
-const { registerBlockType } = wp.blocks;
+import { __ } from "@wordpress/i18n";
+import { InnerBlocks, useBlockProps } from "@wordpress/block-editor";
+import { useSelect, dispatch } from "@wordpress/data";
+import { Button, Placeholder } from "@wordpress/components";
+import { createBlock, registerBlockType } from "@wordpress/blocks";
 
 import metadata from './block.json';
 
@@ -17,7 +15,7 @@ registerBlockType(metadata, {
 
     useEffect(() => {
       if (isSelected) {
-        wp.data.dispatch("core/edit-post")?.openGeneralSidebar("edit-post/block");
+        dispatch("core/edit-post")?.openGeneralSidebar("edit-post/block");
       }
     }, [isSelected]);
 
@@ -27,7 +25,7 @@ registerBlockType(metadata, {
 
     const insertBlockType = (type) => {
       // A new player starts without a video (see the video block's default variation).
-      const block = wp.blocks.createBlock(`yt-player/${type}`, { source: "" });
+      const block = createBlock(`yt-player/${type}`, { source: "" });
       return dispatch("core/block-editor").insertBlock(block, 0, clientId);
     };
 

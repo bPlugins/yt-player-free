@@ -1,10 +1,7 @@
-import { setAutoFreeze } from "immer";
 import { useEffect, useRef, useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { autoplayWhenVisible, claimAutoplay } from "../../../../utils/autoplay";
 import { blockPlyrOptions, toBool } from "../../../../utils/playerOptions";
-
-setAutoFreeze(false);
 
 // Hosts a video link can come from. Only the 11-character video id is used, so
 // the player iframe always points to youtube-nocookie.com.
@@ -173,7 +170,7 @@ const YouTube = ({ attributes, className, preset, withId = true, canAutoplay = f
       player = new Plyr(embedEl, options);
       playerRef.current = player;
 
-      window.ytplayerInstances = window.ytplayerInstances || [];
+      window.ytplayerInstances = Array.isArray(window.ytplayerInstances) ? window.ytplayerInstances : [];
       window.ytplayerInstances.push(player);
 
       player.on("play", () => {
@@ -204,7 +201,7 @@ const YouTube = ({ attributes, className, preset, withId = true, canAutoplay = f
       } catch (e) {
         /* ignore */
       }
-      window.ytplayerInstances = (window.ytplayerInstances || []).filter(
+      window.ytplayerInstances = (Array.isArray(window.ytplayerInstances) ? window.ytplayerInstances : []).filter(
         (p) => p !== player,
       );
       if (playerRef.current === player) {

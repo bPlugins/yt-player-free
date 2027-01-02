@@ -48,7 +48,6 @@ class Presets {
                     'options' => ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2', '4']
                 ]
             ],
-            'thumbInPause' => 'false',
             'plyrStyle' => [
                 'borderRadius' => '3px',
                 'plyr__control--overlaid' => [

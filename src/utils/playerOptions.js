@@ -13,7 +13,8 @@ const SAFE_ID = /^[A-Za-z][\w-]{0,99}$/;
 
 export const isSafeId = (id) => typeof id === 'string' && SAFE_ID.test(id);
 
-const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+// A plain object only: an element typed into a post with the same id as a global is not one.
+const isObject = (value) => Boolean(value) && value.constructor === Object;
 
 export const toBool = (value) => value === true || value === 1 || value === '1' || value === 'true' || value === 'on';
 
@@ -42,7 +43,7 @@ export const readPlayerData = (el) => {
 		return null;
 	}
 	const players = window.ytplayerPlayers;
-	const data = players && Object.prototype.hasOwnProperty.call(players, id) ? players[id] : null;
+	const data = isObject(players) && Object.prototype.hasOwnProperty.call(players, id) ? players[id] : null;
 	if (!isObject(data) || usedData.has(data)) {
 		return null;
 	}

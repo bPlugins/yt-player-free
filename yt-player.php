@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Video Player for YouTube – Embed Videos Your Visitors Will Love to Watch
  * Plugin URI:  https://bplugins.com/products/yt-player/
- * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for Wordpress.
+ * Description: A simple, accessible, fully customizable & user friendly YouTube Video Player for WordPress.
  * Version: 2.1.11
  * Author: bPlugins
  * Author URI: https://bplugins.com
@@ -122,13 +122,14 @@ if (function_exists('ytp_fs')) {
                 }
             }, 20);
 
-            // Only the first activation on a site opens the opt-in page; later activations stay on the Plugins screen.
+            // Only the first activation on a site opens the opt-in page; later activations stay on the Plugins screen,
+            // and so do sites that already answered the opt-in in an earlier version.
             ytp_fs()->add_filter('redirect_on_activation', function ($redirect) {
                 if (get_option('ytplayer_fs_redirected')) {
                     return false;
                 }
                 update_option('ytplayer_fs_redirected', 1, false);
-                return $redirect;
+                return (ytp_fs()->is_registered() || ytp_fs()->is_anonymous()) ? false : $redirect;
             });
 
             do_action('ytplayer_fs_loaded');

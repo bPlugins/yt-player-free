@@ -1,5 +1,5 @@
-const { __ } = wp.i18n;
-const { PanelBody, PanelRow, FormToggle } = wp.components;
+import { __ } from "@wordpress/i18n";
+import { FormToggle, PanelBody, PanelRow } from "@wordpress/components";
 import "../../../../bpl-tools/Components/style.scss";
 
 const BControls = ({ setPreset, preset }) => {
