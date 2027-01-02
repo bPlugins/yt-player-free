@@ -29,28 +29,18 @@ class StripRemoteFontImports {
   }
 }
 
-// Every bPlugins plugin with these shared editor styles has the panel class bPlPanelBody and bPl* animations. In this
-// plugin's copy the panel class gets a "ytplayer-" prefix in the editor CSS and in the editor script that uses it, and
+// Every bPlugins plugin with these shared editor styles has the bPl* classes and bPl* animations. In this plugin's
+// copy every bPl* class gets a "ytplayer-" prefix in the editor CSS and in the editor script that uses it, and
 // the animations are renamed with "ytplayer-" (or removed when no rule uses them). Rules for boxes this plugin never
 // shows (block icon colour, badges, "now editing" and info boxes) are dropped. bpl-tools itself is not changed.
 const DROP_SELECTOR = /bPlBlockIcon|bPlNowEditing|bPlInspectorInfo|bPlAdvertiseCardBadge|\.bPlNotice\.(?:premium|info|success|warning|error)\b|\.bPlButton\.(?:variant-danger|size-)|\.bPlTabPanel\.(?:mini|small)\b|\.ytPlayer\.(left|center|right)\b/;
-const PREFIX_CLASS = /^bPlPanelBody$/;
-const PREFIX_CLASS_IN_CSS = /\.(bPlPanelBody)(?![\w-])/g;
+const SHARED_NAME = /(?<![\w-])bPl(?=[A-Z])/g;
 // Controls that no panel of this plugin with the bPlPanelBody class has.
 const DROP_PANEL_CONTROL = /bPlPanelBody[^,]*\.components-(?:datetime|radio|range|select|number|form-token|notice|unit|input)/;
 const isEditorBundle = (name) => /^blocks\/[\w-]+\/(index\.js|(style-)?index(-rtl)?\.css)$/.test(name.replace(/\\/g, "/"));
-// "bPlPanelBody" -> "ytplayer-bPlPanelBody" in a string of class names; other strings are not changed.
-const prefixClassString = (str) => str.split(" ").map((token) => (PREFIX_CLASS.test(token) ? `ytplayer-${token}` : token)).join(" ");
-const scopeSharedSelector = (selector, editorBundle) => {
-  const s = selector.trim();
-  PREFIX_CLASS_IN_CSS.lastIndex = 0;
-  if (editorBundle && PREFIX_CLASS_IN_CSS.test(s)) {
-    PREFIX_CLASS_IN_CSS.lastIndex = 0;
-    return s.replace(PREFIX_CLASS_IN_CSS, ".ytplayer-$1");
-  }
-  PREFIX_CLASS_IN_CSS.lastIndex = 0;
-  return selector;
-};
+// "bPlButton" -> "ytplayer-bPlButton".
+const prefixSharedNames = (str) => str.replace(SHARED_NAME, "ytplayer-bPl");
+const scopeSharedSelector = (selector, editorBundle) => (editorBundle ? prefixSharedNames(selector) : selector);
 const KEYFRAMES_BLOCK = (name) => new RegExp(`@keyframes\\s+${name}\\s*\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`, "g");
 class ScopeSharedEditorCss {
   apply(compiler) {
@@ -59,11 +49,8 @@ class ScopeSharedEditorCss {
       compilation.hooks.processAssets.tap({ name: "ScopeSharedEditorCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
         Object.keys(assets).filter((name) => name.endsWith(".js") && isEditorBundle(name)).forEach((name) => {
           const js = assets[name].source().toString();
-          // The editor script uses the prefixed panel class name that the editor CSS has.
-          const cleaned = js.replace(/"([\w .-]*)"/g, (match, str) => {
-            const out = prefixClassString(str);
-            return out === str ? match : `"${out}"`;
-          });
+          // The editor script uses the prefixed class names that the editor CSS has (also inside template strings).
+          const cleaned = prefixSharedNames(js);
           if (cleaned !== js) {
             compilation.updateAsset(name, new sources.RawSource(cleaned));
           }
@@ -100,7 +87,7 @@ class ScopeSharedEditorCss {
 // class names (bPl*, CalendarDay*, DayPicker*, flex1-6, pricing*, fc* and the generic
 // names of its tab, list and notice parts) appears in none of the
 // plugin's built scripts. WordPress and Plyr class names are never touched.
-const SHARED_CLASS = /^(?:bPl[A-Z][\w-]*|bpl[A-Z][\w-]*|CalendarDay[\w-]*|DayPicker[\w-]*|flex[1-6]|pricing[A-Z][\w-]*|fc[A-Z][\w-]*|activeTab|addItem|duplicateItem|removeItem|itemAction|rateUs|help(?:Item|Tooltip)?|danger|small|css-[\w-]+)$/;
+const SHARED_CLASS = /^(?:(?:ytplayer-)?bPl[A-Z][\w-]*|bpl[A-Z][\w-]*|CalendarDay[\w-]*|DayPicker[\w-]*|flex[1-6]|pricing[A-Z][\w-]*|fc[A-Z][\w-]*|activeTab|addItem|duplicateItem|removeItem|itemAction|rateUs|help(?:Item|Tooltip)?|danger|small|css-[\w-]+)$/;
 class DropUnusedSharedCss {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap("DropUnusedSharedCss", (compilation) => {
@@ -114,6 +101,8 @@ class DropUnusedSharedCss {
           }
           return used.get(cls);
         };
+        // Editor styles for controls and button looks that no panel of this plugin shows.
+        const UNUSED_IN_EDITOR = /bPlPanelBody(?: hr\b|.*\.components-(?:checkbox-control|circular-option-picker|toggle-group-control))|bPlButton\.variant-secondary|bPlButton\.variant-primary\.(?:outline|white)|bPlNotice (?:\.icon|ul)\b/;
         const keep = (selector) => [...selector.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)].every(([, cls]) => !SHARED_CLASS.test(cls) || isUsed(cls));
         Object.keys(assets).filter((name) => name.endsWith(".css")).forEach((name) => {
           const css = assets[name].source().toString();
@@ -121,7 +110,7 @@ class DropUnusedSharedCss {
           // Rules inside @media blocks are handled the same way; an @media block left empty goes away.
           for (let i = 0; i < 2; i++) {
             out = out.replace(/(?<=^|[{};])([^{};@]+)\{([^{}]*)\}/g, (match, selectors, body) => {
-              const kept = selectors.split(",").filter(keep);
+              const kept = selectors.split(",").filter((sel) => keep(sel) && !(isEditorBundle(name) && UNUSED_IN_EDITOR.test(sel)));
               return kept.length ? kept.join(",") + "{" + body + "}" : "";
             });
             out = out.replace(/@media[^{}]*\{\s*\}/g, "");

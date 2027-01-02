@@ -12,9 +12,23 @@ class Presets {
     function register(){
         // The Default preset is saved once, on the first load after the table exists, whoever makes the request
         // (also WP-CLI and REST installs). Blocks then always find a stored preset on the front end.
-        if (!get_option($this->preset_key) && \YTPlayer\Database\Presets::isReady()) {
-            $this->insertDefaultPresets();
+        $done = get_option($this->preset_key);
+        if ('3' === (string) $done || !\YTPlayer\Database\Presets::isReady()) {
+            return;
         }
+        // Earlier versions could set this option although the Default preset was never saved. Checked once: a table
+        // with presets is left as it is.
+        if ($done && $this->hasPresets()) {
+            update_option($this->preset_key, '3');
+            return;
+        }
+        $this->insertDefaultPresets();
+    }
+
+    private function hasPresets(){
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- asked once after an update.
+        return (bool) $wpdb->get_var($wpdb->prepare('SELECT id FROM %i LIMIT 1', $wpdb->prefix . \YTPlayer\Database\Presets::NAME));
     }
 
     // Writes the default presets straight to the table (no user check: this is the plugin's own seed data).
@@ -29,7 +43,7 @@ class Presets {
                 return;
             }
         }
-        update_option($this->preset_key, true);
+        update_option($this->preset_key, '3');
     }
 
     // Default presets (new installs). Only the keys the block and the preset editor read are stored.

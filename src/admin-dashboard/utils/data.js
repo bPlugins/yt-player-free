@@ -47,7 +47,13 @@ export const dashboardInfo = (info) => {
             __("<strong>Fix:</strong> A preset that cannot be saved or deleted shows an error.", 'yt-player'),
             __("<strong>Security:</strong> Text typed in a post cannot use the full-screen class to cover the page.", 'yt-player'),
             __("<strong>New:</strong> Autoplay switch on the player screen and in presets.", 'yt-player'),
-            __("<strong>Tweak:</strong> The dashboard and block texts can be translated.", 'yt-player')
+            __("<strong>Tweak:</strong> The dashboard and block texts can be translated.", 'yt-player'),
+            __("<strong>Fix:</strong> Videos also start when a speed plugin delays the scripts.", 'yt-player'),
+            __("<strong>Fix:</strong> Players with a fixed width fit the phone screen.", 'yt-player'),
+            __("<strong>Fix:</strong> The plugin no longer stops the site when an old copy is active in another folder.", 'yt-player'),
+            __("<strong>Security:</strong> A box or player ID typed in a post cannot take over or change other players.", 'yt-player'),
+            __("<strong>Privacy:</strong> The deactivation form shows only after you opted in to Freemius.", 'yt-player'),
+            __("<strong>Note:</strong> Clear your page cache after the update.", 'yt-player')
         ],
       },
       {
@@ -210,7 +216,7 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 1,
             title: __('Create Player Post', 'yt-player'),
-            body: __('Go to <strong>YT Player › Add New</strong> in your admin menu.', 'yt-player'),
+            body: __('Go to <strong>YT Player › Add New ShortCode</strong> in your admin menu.', 'yt-player'),
             link: { url: `${adminUrl}post-new.php?post_type=ytplayer`, label: __('Create New', 'yt-player') },
           },
           {
@@ -245,7 +251,7 @@ export const welcomeInfo = adminUrl => ({
           {
             num: 1,
             title: __('Create Player Post', 'yt-player'),
-            body: __('First, go to <strong>YT Player › Add New</strong> to build your player and copy its shortcode.', 'yt-player'),
+            body: __('First, go to <strong>YT Player › Add New ShortCode</strong> to build your player and copy its shortcode.', 'yt-player'),
             link: { url: `${adminUrl}post-new.php?post_type=ytplayer`, label: __('Create New', 'yt-player') },
           },
           {

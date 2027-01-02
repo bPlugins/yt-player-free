@@ -97,7 +97,8 @@ The Demos page of the admin-only dashboard links to live player demos on bblocks
 Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
 
 = Freemius =
-Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version. The "Buy Now" buttons on the dashboard Pricing and Feature Comparison tabs open the Freemius checkout (checkout.freemius.com) in a new tab. Data is sent only if you opt in, or when you open the checkout, activate a license or submit the deactivation form. If you submit the feedback form when you deactivate the plugin, your answer and an anonymous site ID are sent to Freemius when the plugin is deleted, even if you did not opt in.
+Freemius handles the optional usage-data opt-in, licenses and the checkout for the Pro version. The "Buy Now" buttons on the dashboard Pricing and Feature Comparison tabs open the Freemius checkout (checkout.freemius.com) in a new tab. Data is sent only if you opt in, or when you open the checkout or activate a license. If you opt in, your name, email address, site address, site name, language and the WordPress, PHP and plugin versions are sent to Freemius, and the list of plugins and themes if you allow it on the opt-in screen. Only people who opted in see the feedback form when they deactivate the plugin; the answer is sent with the same site details when the plugin is deactivated or deleted. If you choose "Skip", nothing is sent.
+Hosts: api.freemius.com and wp.freemius.com (opt-in, license and feedback data) and checkout.freemius.com (checkout).
 Terms: https://freemius.com/terms/ – Privacy Policy: https://freemius.com/privacy/
 
 The pricing, feature-compare and "Our Plugins" screens in the dashboard are bundled with the plugin; they make no request to bPlugins. Dashboard images (logo and banner) are local files.
@@ -120,8 +121,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 
 = Codestar Framework Premium 2.3.1 =
 
-* **Source:** [http://codestarframework.com/](http://codestarframework.com/)
-* **License:** GPLv2 or later (the Premium edition has the same licence as the free edition on GitHub: [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework))
+* **GitHub (free edition):** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
+* **License:** GPLv2 or later (the Premium edition has the same licence as the free edition; its own website is no longer online)
 * **Purpose:** The options framework for the plugin's settings and player screens (bundled in `vendor/codestar-framework`; unused views, samples, the link field and language files were removed; Chosen, flatpickr and Font Awesome were removed (section icons use WordPress Dashicons); permission checks, input sanitizing and output escaping were added; changes are marked "bPlugins").
 * **Includes:** jQuery Interdependencies 1.0 (MIT, field conditions) and serializeObject (BSD, form saving), inside `assets/js/plugins.js`.
 
@@ -196,6 +197,12 @@ Please report security bugs found in the source code of the Video Player for You
 - **Security**: Text typed in a post cannot use the full-screen class to cover the page.
 - **New**: Autoplay switch on the player screen and in presets.
 - **Tweak**: The dashboard and block texts can be translated.
+- **Fix**: Videos also start when a speed plugin delays the scripts.
+- **Fix**: Players with a fixed width fit the phone screen.
+- **Fix**: The plugin no longer stops the site when an old copy is active in another folder.
+- **Security**: A box or player ID typed in a post cannot take over or change other players.
+- **Privacy**: The deactivation form shows only after you opted in to Freemius.
+- **Note**: Clear your page cache after the update.
 
 = 2.1.10 - 26 Dec, 2026 =
 - **Security**: Settings, presets and block styles are sanitized, and output is escaped.

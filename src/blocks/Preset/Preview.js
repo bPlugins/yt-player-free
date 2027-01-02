@@ -9,7 +9,7 @@ const Preview = ({ uniqueId: rawId, preset }) => {
   const [player, setPlayer] = useState(null);
   // The same look as the player on the page: the round corners of the preset, and the default large play button.
   const radius = String(preset?.preset?.plyrStyle?.borderRadius || "").trim();
-  const safeRadius = /^\d{1,4}(\.\d{1,3})?(px|%|em|rem)?$/.test(radius) ? radius : "";
+  const safeRadius = /^\d{1,4}(\.\d{1,3})?(px|%|em|rem|vw|vh)?$/.test(radius) ? radius : "";
   const CSS = `${safeRadius ? `#${uniqueId} .plyr { border-radius: ${safeRadius}; }` : ""}
     #${uniqueId} .plyr .plyr__control--overlaid { padding: 15px; border-radius: 50%; background: #00b2ff !important; }
     #${uniqueId} .plyr .plyr__control--overlaid svg { height: 25px; width: 25px; }`;

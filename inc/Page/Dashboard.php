@@ -44,6 +44,9 @@ class Dashboard{
           $target = admin_url( 'edit.php?post_type=ytplayer&page=ytplayer-dashboard' );
       } elseif ( 'ytplayer' === $post_type && 'ytp_options' === $page ) {
           $target = admin_url( 'edit.php?post_type=ytplayer&page=ytplayer-settings' );
+      } elseif ( 'yt-player-contact' === $page ) {
+          // Freemius would send the administrator, with the site address, to its contact form.
+          $target = admin_url( 'edit.php?post_type=ytplayer&page=ytplayer-dashboard' );
       } elseif ( 'yt-player-pricing' === $page ) {
           $target = admin_url( 'edit.php?post_type=ytplayer&page=ytplayer-dashboard#/pricing' );
       }

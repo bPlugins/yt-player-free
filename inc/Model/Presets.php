@@ -67,7 +67,7 @@ class Presets {
 
         if(!isset($args['id'])){
             if ( ! isset( $args['preset'] ) || empty( $args['name'] ) ) {
-                return new \WP_Error('invalid', 'A preset needs a name and its settings.');
+                return new \WP_Error('invalid', __('A preset needs a name and its settings.', 'yt-player'));
             }
             if ( $this->nameIsUsed( $args['name'] ) ) {
                 return self::nameTaken();
@@ -82,7 +82,7 @@ class Presets {
             unset( $args['name'] );
         }
         if ( ! $id || empty( $args ) ) {
-            return new \WP_Error('invalid', 'Nothing to save.');
+            return new \WP_Error('invalid', __('Nothing to save.', 'yt-player'));
         }
         if ( isset( $args['name'] ) && $this->nameIsUsed( $args['name'], $id ) ) {
             return self::nameTaken();

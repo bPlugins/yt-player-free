@@ -51,7 +51,7 @@ class Shortcode {
         
         ?>
         <div>
-            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" data-ytplayer-key="<?php echo esc_attr(Utils::playerKey()); ?>" style="width: <?php echo esc_attr(Utils::safeWidth($width)); ?>; max-width: 100%;">
                 <div class="plyr__video-embed ytplayer-embed">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"
@@ -127,7 +127,7 @@ class Shortcode {
                     'autoplay' => Utils::toBool(isset($option['autoplay']) ? $option['autoplay'] : false),
                 ];
             ?>
-            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" style="width: <?php echo esc_attr($width); ?>;">
+            <div id="<?php echo esc_attr($element_id); ?>" class="ytplayer-player" data-ytplayer-key="<?php echo esc_attr(Utils::playerKey()); ?>" style="width: <?php echo esc_attr($width); ?>; max-width: 100%;">
                 <div class="plyr__video-embed ytplayer-embed">
                     <iframe
                         src="<?php echo esc_url(add_query_arg('playsinline', '1', 'https://www.youtube-nocookie.com/embed/' . $video_id)); ?>"

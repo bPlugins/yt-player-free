@@ -11,7 +11,7 @@ const safeId = (value) => String(value || "").replace(/[^A-Za-z0-9_-]/g, "");
 // A size such as 3px, 0.5em or 10%.
 const safeSize = (value) => {
   const size = typeof value === "string" || typeof value === "number" ? String(value).trim() : "";
-  return /^\d{1,4}(\.\d{1,3})?(px|%|em|rem|vw)?$/.test(size) ? size : "";
+  return /^\d{1,4}(\.\d{1,3})?(px|%|em|rem|vw|vh)?$/.test(size) ? size : "";
 };
 
 const Styles = ({ attributes, preset }) => {
@@ -24,16 +24,19 @@ const Styles = ({ attributes, preset }) => {
   const borderRadius = safeSize((hasSelectedPreset && preset?.preset?.plyrStyle?.borderRadius) || attributes?.plyrStyle?.borderRadius);
   const width = safeSize(ytWrapperStyle?.width);
 
-  const ytWrapperSl = `#${uniqueId} .ytplayer-wrapper`;
+  // The id is typed by the author of the post, so the rules also ask for the class of this plugin's own player box.
+  // With the id alone, an id like "main" would change every player inside that part of the page.
+  const scope = `#${uniqueId}:where(.wp-block-yt-player-video,.ytPlayer)`;
+  const ytWrapperSl = `${scope} .ytplayer-wrapper`;
 
   // The large play button keeps the plugin's default look.
   const overlayCss = `
-        #${uniqueId} .plyr .plyr__control--overlaid {
+        ${scope} .plyr .plyr__control--overlaid {
           padding: 15px;
           border-radius: 50%;
           background: #00b2ff !important;
         }
-        #${uniqueId} .plyr .plyr__control--overlaid svg {
+        ${scope} .plyr .plyr__control--overlaid svg {
           height: 25px;
           width: 25px;
         }
@@ -42,28 +45,28 @@ const Styles = ({ attributes, preset }) => {
   const brandColor = safeColor(attributes?.brandColor || (typeof ytplayerData !== "undefined" && ytplayerData?.brandColor));
 
   const brandColorOverride = brandColor ? `
-        #${uniqueId} .plyr,
-        #${uniqueId}.ytPlayer .plyr,
-        .wp-block-yt-player-video#${uniqueId} .plyr,
-        #${uniqueId} {
+        ${scope} .plyr,
+        ${scope}.ytPlayer .plyr,
+        .wp-block-yt-player-video${scope} .plyr,
+        ${scope} {
           --plyr-color-main: ${brandColor} !important;
           --plyr-range-fill-background: ${brandColor} !important;
           --plyr-video-control-background-hover: ${brandColor} !important;
           --plyr-video-control-color-hover: #ffffff !important;
         }
-        #${uniqueId} .plyr input[type="range"],
-        #${uniqueId}.ytPlayer .plyr input[type="range"],
-        .wp-block-yt-player-video#${uniqueId} .plyr input[type="range"],
-        #${uniqueId} .plyr .plyr__progress input[type="range"],
-        #${uniqueId} .plyr .plyr__volume input[type="range"] {
+        ${scope} .plyr input[type="range"],
+        ${scope}.ytPlayer .plyr input[type="range"],
+        .wp-block-yt-player-video${scope} .plyr input[type="range"],
+        ${scope} .plyr .plyr__progress input[type="range"],
+        ${scope} .plyr .plyr__volume input[type="range"] {
           color: ${brandColor} !important;
         }
-        #${uniqueId} .plyr .plyr__control:not(.plyr__control--overlaid):hover,
-        #${uniqueId}.ytPlayer .plyr .plyr__control:not(.plyr__control--overlaid):hover,
-        .wp-block-yt-player-video#${uniqueId} .plyr .plyr__control:not(.plyr__control--overlaid):hover,
-        #${uniqueId} .plyr .plyr__control:not(.plyr__control--overlaid)[aria-expanded="true"],
-        #${uniqueId}.ytPlayer .plyr .plyr__control:not(.plyr__control--overlaid)[aria-expanded="true"],
-        .wp-block-yt-player-video#${uniqueId} .plyr .plyr__control:not(.plyr__control--overlaid)[aria-expanded="true"] {
+        ${scope} .plyr .plyr__control:not(.plyr__control--overlaid):hover,
+        ${scope}.ytPlayer .plyr .plyr__control:not(.plyr__control--overlaid):hover,
+        .wp-block-yt-player-video${scope} .plyr .plyr__control:not(.plyr__control--overlaid):hover,
+        ${scope} .plyr .plyr__control:not(.plyr__control--overlaid)[aria-expanded="true"],
+        ${scope}.ytPlayer .plyr .plyr__control:not(.plyr__control--overlaid)[aria-expanded="true"],
+        .wp-block-yt-player-video${scope} .plyr .plyr__control:not(.plyr__control--overlaid)[aria-expanded="true"] {
           background: ${brandColor} !important;
           color: #ffffff !important;
         }
@@ -76,7 +79,7 @@ const Styles = ({ attributes, preset }) => {
         ${ytWrapperSl} {
           ${width ? `width: ${width};` : ""}
         }
-        ${borderRadius ? `#${uniqueId} .plyr { border-radius: ${borderRadius}; }` : ""}
+        ${borderRadius ? `${scope} .plyr { border-radius: ${borderRadius}; }` : ""}
         ${overlayCss}
         ${brandColorOverride}
 	`,

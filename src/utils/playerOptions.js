@@ -47,6 +47,11 @@ export const readPlayerData = (el) => {
 	if (!isObject(data) || usedData.has(data)) {
 		return null;
 	}
+	// The plugin prints the same random key on the box and in its settings. A box without it was typed into a post.
+	// (Pages cached with 2.1.10 have no key in the settings.)
+	if (data.key && el.getAttribute('data-ytplayer-key') !== data.key) {
+		return null;
+	}
 	mountedEls.add(el);
 	usedData.add(data);
 	return data;

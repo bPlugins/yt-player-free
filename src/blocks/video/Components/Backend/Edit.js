@@ -78,7 +78,7 @@ const Edit = (props) => {
               strokeColor="#00b2ff"
               strokeWidth="5"
               animationDuration="0.75"
-              ariaLabel="rotating-lines-loading"
+              ariaLabel={__("Loading", "yt-player")}
               wrapperStyle={{}}
               wrapperClass=""
             />

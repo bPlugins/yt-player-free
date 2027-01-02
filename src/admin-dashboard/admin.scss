@@ -47,3 +47,9 @@
 		transform: translate(-50%, -50%) scale(0.95);
 	}
 }
+
+// The cards grow with their text, so the button below it keeps its height.
+body .bPlDashboardWelcome .contentRow .bPlDashboardWelcomeInfo .infoCard {
+	height: auto;
+	min-height: 180px;
+}

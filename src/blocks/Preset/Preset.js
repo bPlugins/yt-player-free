@@ -81,13 +81,14 @@ const Preset = ({ attributes, setAttributes }) => {
       } else if (preset.id ? typeof response === "number" : response) {
         // An update answers with the number of changed rows, which is 0 when nothing was different.
         let updatedPresets;
-        if (myPresets.find((item) => item?.id === preset.id)) {
-          updatedPresets = produce(myPresets, (draft) => {
+        const savedPresets = Array.isArray(myPresets) ? myPresets : [];
+        if (savedPresets.find((item) => item?.id === preset.id)) {
+          updatedPresets = produce(savedPresets, (draft) => {
             const index = draft.findIndex((item) => item.id === preset.id);
             draft.splice(index, 1, preset);
           });
         } else {
-          updatedPresets = [...myPresets, { ...preset, id: response }];
+          updatedPresets = [...savedPresets, { ...preset, id: response }];
         }
 
         // Update attributes and trigger re-render
@@ -110,7 +111,7 @@ const Preset = ({ attributes, setAttributes }) => {
         }, 300);
       } else {
         // No answer, or the user may not save presets.
-        setNotice({ type: "error", message: __("The preset could not be saved. Only administrators can save presets.", 'yt-player') });
+        setNotice({ type: "error", message: __("The preset could not be saved. Only administrators can save presets. If you are an administrator, save your post, reload this page and try again.", 'yt-player') });
       }
     } catch (error) {
       setNotice({ type: "error", message: __("The preset could not be saved.", 'yt-player') });

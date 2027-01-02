@@ -31,6 +31,12 @@ class YTPlayer_Free_Blocks
         register_block_type(__DIR__ . '/build/blocks/video');
         register_block_type(__DIR__ . '/build/blocks/parent');
 
+        // Plyr is a dependency of the view script, so it always comes first, also when a script optimizer delays both.
+        $view_script = wp_scripts()->query('yt-player-video-view-script');
+        if ($view_script && !in_array('yt-player-plyr', $view_script->deps, true)) {
+            $view_script->deps[] = 'yt-player-plyr';
+        }
+
         $player_data = [
             'plyrIcons' => YTPLAYER_PLUGIN_DIR . 'public/images/plyr.svg',
             'brandColor' => \YTPlayer\Helper\Utils::safeColor(\YTPlayer\Helper\Utils::getOptionDeep('ytp_option', 'brandColor', '#00AFFA')),

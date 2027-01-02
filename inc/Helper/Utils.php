@@ -76,12 +76,25 @@ class Utils{
     }
 
     /**
+     * A random key for this page view, printed on every player box and in its settings. The script starts a box only
+     * when both are the same, so a box typed into a post with the id of a real player cannot take that player over.
+     */
+    public static function playerKey(){
+        static $key = '';
+        if ('' === $key) {
+            $key = wp_generate_password(16, false);
+        }
+        return $key;
+    }
+
+    /**
      * Prints the settings of one player for the front-end script, keyed by the element id.
      * The script starts only players listed here, never one found in the page markup.
      * The data is added to the script handle; when that script has already been printed, an inline script is printed here.
      * An element with the id "ytplayerPlayers" typed into a post also answers to that global name, so only a plain object is kept.
      */
     public static function printPlayerData($id, $data, $handle){
+        $data['key'] = self::playerKey();
         $script = 'window.ytplayerPlayers=(window.ytplayerPlayers||0).constructor===Object?window.ytplayerPlayers:{};window.ytplayerPlayers[' . wp_json_encode((string) $id) . ']=' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) . ';';
         if (wp_script_is($handle, 'registered') && !wp_script_is($handle, 'done')) {
             wp_add_inline_script($handle, $script, 'before');

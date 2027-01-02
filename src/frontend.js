@@ -49,5 +49,10 @@ const startPlayers = () => {
   });
 };
 
-document.addEventListener("DOMContentLoaded", startPlayers);
+// A script optimizer can run this file after the page has loaded; then the event is already over.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startPlayers);
+} else {
+  startPlayers();
+}
 document.addEventListener("ytplayer:mount", startPlayers);

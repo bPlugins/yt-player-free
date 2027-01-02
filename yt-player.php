@@ -35,6 +35,21 @@ if (function_exists('ytp_fs')) {
         define('YTPLAYER_IMPORT_VER', '1.0.0');
     }
 
+    // Names used up to version 2.1.8. An old copy in another folder, active at the same time, still reads them and
+    // stops the whole site when they are missing.
+    if (!defined('YTP_PLUGIN_DIR')) {
+        define('YTP_PLUGIN_DIR', YTPLAYER_PLUGIN_DIR); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+    }
+    if (!defined('YTP_DIR_PATH')) {
+        define('YTP_DIR_PATH', YTPLAYER_DIR_PATH); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+    }
+    if (!defined('YTP_PLUGIN_VERSION')) {
+        define('YTP_PLUGIN_VERSION', YTPLAYER_PLUGIN_VERSION); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+    }
+    if (!defined('YTP_IMPORT_VER')) {
+        define('YTP_IMPORT_VER', YTPLAYER_IMPORT_VER); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+    }
+
     if (file_exists(dirname(__FILE__) . '/vendor/autoload.php')) {
         require_once(dirname(__FILE__) . '/vendor/autoload.php');
     }
@@ -105,6 +120,11 @@ if (function_exists('ytp_fs')) {
                     || false !== strpos($screen->id, 'ytplayer')
                     || false !== strpos($screen->id, 'yt-player');
             }, 10, 2);
+
+            // Without an opt-in nothing may go to Freemius, so the deactivation form is shown only after an opt-in.
+            ytp_fs()->add_filter('show_deactivation_feedback_form', function () {
+                return ytp_fs()->is_registered() && !Freemius::is_deactivation_snoozed();
+            });
 
             // Freemius forgets a "Skip" when the plugin is activated again and shows the opt-in once more. The
             // choice is read before Freemius's own activation code (priority 10) and given back after it.

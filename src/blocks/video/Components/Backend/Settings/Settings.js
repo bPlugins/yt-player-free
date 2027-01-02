@@ -185,7 +185,7 @@ const Settings = ({ setAttributes, attributes }) => {
                         <div className="ytplayer-presets-empty">
                           {presetsLoaded ? (
                             <ProNotice status="info">
-                              {__("No presets available. Managing presets requires administrator access.", "yt-player")}
+                              {__("No presets yet. Only administrators can create them.", "yt-player")}
                             </ProNotice>
                           ) : (
                             <RotatingLines
@@ -195,7 +195,7 @@ const Settings = ({ setAttributes, attributes }) => {
                               strokeColor="#00b2ff"
                               strokeWidth="5"
                               animationDuration="0.75"
-                              ariaLabel="rotating-lines-loading"
+                              ariaLabel={__("Loading", "yt-player")}
                               wrapperStyle={{}}
                               wrapperClass=""
                             />

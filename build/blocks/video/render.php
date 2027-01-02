@@ -16,7 +16,7 @@ $ytplayer_id = substr($ytplayer_id, 0, 90);
 $ytplayer_id = Utils::uniquePlayerId($ytplayer_id);
 
 // A size such as 3px, 0.5em or 10%.
-$ytplayer_size = static function ($value, $units = 'px|%|em|rem') {
+$ytplayer_size = static function ($value, $units = 'px|%|em|rem|vw|vh') {
 	$value = is_scalar($value) ? trim((string) $value) : '';
 	return preg_match('/^\d{1,4}(\.\d{1,3})?(' . $units . ')?$/', $value) ? $value : '';
 };
@@ -50,6 +50,6 @@ $ytplayer_handles = isset($block->block_type->view_script_handles) ? (array) $bl
 
 // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 ?>
-<div <?php echo get_block_wrapper_attributes(array('id' => $ytplayer_id)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>></div>
+<div <?php echo get_block_wrapper_attributes(array('id' => $ytplayer_id, 'data-ytplayer-key' => Utils::playerKey())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>></div>
 <?php
 Utils::printPlayerData($ytplayer_id, array('attributes' => $ytplayer_attributes, 'preset' => $ytplayer_preset_data), reset($ytplayer_handles) ?: 'yt-player-video-view-script');

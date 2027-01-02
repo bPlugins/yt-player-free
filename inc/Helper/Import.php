@@ -41,7 +41,7 @@ class Import{
                 'clickToPlay' => $oldMeta['clickToPlay'],
             ];
 
-            update_post_meta($player->ID, '_ytp', $data);
+            update_post_meta($player->ID, '_ytp', wp_slash($data));
         }
 
         // How many players this batch looked at; fewer than 200 means none are left.

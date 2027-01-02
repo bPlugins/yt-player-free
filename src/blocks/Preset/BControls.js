@@ -35,8 +35,11 @@ const BControls = ({ setPreset, preset }) => {
       }
     });
 
+    // Buttons this list does not show (restart, rewind, fast forward, settings) stay as they were saved.
+    const otherControls = controls.filter((item) => !controlsSchema.includes(item));
+
     setPreset({
-      options: { ...preset?.preset?.options, controls: tempControls },
+      options: { ...preset?.preset?.options, controls: [...tempControls, ...otherControls] },
     });
   };
 
