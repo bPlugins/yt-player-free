@@ -1,11 +1,18 @@
-$primaryColor: #4527a4;
+// WordPress editor rules for this plugin's blocks and settings panels only.
 
-.wp-block-vpb-video {
-  .vpbVideoPlayer {
-    > video {
-      display: none;
-    }
-  }
+// Full-width YT Player blocks use the whole editor width.
+.edit-post-visual-editor .editor-styles-wrapper:has([data-type^="yt-player/"]) {
+  max-width: inherit !important;
 }
 
+.block-editor-block-list__block[data-align="full"][data-type^="yt-player/"],
+.wp-block[data-align="full"][data-type^="yt-player/"] {
+  max-width: 100% !important;
+}
 
+// Icon buttons in the settings panels and the preset window.
+:where(.bPlTabPanel) .components-button.has-icon .dashicon,
+:where(.bPlPanelBody) .components-button.has-icon .dashicon,
+:where(.ytplayer-preset-modal) .components-button.has-icon .dashicon {
+  margin: 0;
+}

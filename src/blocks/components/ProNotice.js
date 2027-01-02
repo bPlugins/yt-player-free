@@ -1,9 +1,9 @@
-// A note in the block settings (by default about what Pro adds). Same look as the bpl-tools Notice, always with a
+// A note in the block settings (by default about what Pro adds). Same look as the bpl-tools info Notice, always with a
 // neutral info icon, never a crown.
 import '../../../../bpl-tools/Components/Notice/style.scss';
 import './ProNotice.scss';
 
-const ProNotice = ({ className = 'mt10', status = 'premium', children }) => (
+const ProNotice = ({ className = 'bPlMT10', status = 'info', children }) => (
 	<div className={`bPlNotice ytplayer-notice-${status} ${className}`}>
 		<div className='ytplayer-notice-icon'>
 			<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>

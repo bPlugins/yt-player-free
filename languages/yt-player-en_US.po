@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T02:39:50+00:00\n"
+"POT-Creation-Date: 2027-01-02T06:22:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yt-player\n"
@@ -51,7 +51,7 @@ msgstr ""
 
 #: inc/Helper/Utils.php:211
 #: build/blocks/video/index.js:1
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "See Pro plans"
 msgstr ""
 
@@ -257,7 +257,7 @@ msgid "Copy and paste this shortcode into your posts, pages and widget"
 msgstr ""
 
 #: inc/PostType/YTPlayer.php:184
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "ShortCode"
 msgstr ""
 
@@ -399,7 +399,7 @@ msgid "Copied!"
 msgstr ""
 
 #: build/blocks/video/index.js:1
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Copy Shortcode"
 msgstr ""
 
@@ -619,7 +619,7 @@ msgid "Search demos…"
 msgstr ""
 
 #: build/dashboard.js:18
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Clear search"
 msgstr ""
 
@@ -662,7 +662,7 @@ msgid "Save %d%%"
 msgstr ""
 
 #: build/dashboard.js:19
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Pricing"
 msgstr ""
 
@@ -819,6 +819,10 @@ msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/dashboard.js:22
+msgid "Buy Now"
+msgstr ""
+
+#: build/dashboard.js:22
 msgid "No plans available right now."
 msgstr ""
 
@@ -839,22 +843,22 @@ msgid "one-time"
 msgstr ""
 
 #: build/dashboard.js:22
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Compare"
 msgstr ""
 
 #: build/dashboard.js:22
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/dashboard.js:22
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Want the Pro features?"
 msgstr ""
 
 #: build/dashboard.js:22
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgid "Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee."
 msgstr ""
 
 #: build/dashboard.js:22
@@ -862,7 +866,7 @@ msgid "Get Pro now →"
 msgstr ""
 
 #: build/dashboard.js:22
-msgid "The Pro column lists what the Pro version adds."
+msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. translators: %d: Number of Pro-only features.
@@ -910,12 +914,12 @@ msgid "Feature"
 msgstr ""
 
 #: build/dashboard.js:24
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Free"
 msgstr ""
 
 #: build/dashboard.js:24
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Pro"
 msgstr ""
 
@@ -936,6 +940,10 @@ msgid "Not included"
 msgstr ""
 
 #: build/dashboard.js:24
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/dashboard.js:24
 msgid "Plugin active"
 msgstr ""
 
@@ -953,10 +961,6 @@ msgstr ""
 
 #: build/dashboard.js:26
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/dashboard.js:26
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/dashboard.js:26
@@ -1061,125 +1065,109 @@ msgstr ""
 msgid "Leave a Review"
 msgstr ""
 
-#. translators: %s: Plugin name.
-#: build/dashboard.js:28
-#, js-format
-msgid "What %s Pro adds"
-msgstr ""
-
-#: build/dashboard.js:28
-msgid "View Pricing Plan"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/dashboard.js:29
-#, js-format
-msgid "%s Pro features"
-msgstr ""
-
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
 msgstr ""
 
-#: build/dashboard.js:29
+#: build/dashboard.js:27
 msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
 msgstr ""
 
 #. translators: %s: Plugin rating, e.g. 4.5.
-#: build/dashboard.js:30
+#: build/dashboard.js:28
 #, js-format
 msgid "%s out of 5"
 msgstr ""
 
-#: build/dashboard.js:30
-#: build/dashboard.js:31
+#: build/dashboard.js:28
+#: build/dashboard.js:29
 msgid "Active"
 msgstr ""
 
-#: build/dashboard.js:30
+#: build/dashboard.js:28
 msgid "Activate in Plugins"
 msgstr ""
 
-#: build/dashboard.js:30
+#: build/dashboard.js:28
 msgid "View & Install"
 msgstr ""
 
 #. translators: %s: Number of active installations, e.g. 20k.
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 #, js-format
 msgid "%s+ active installs"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Made by bPlugins"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Discover more plugins from our team"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Search plugins…"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Sort by"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Popular"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "Top Rated"
 msgstr ""
 
-#: build/dashboard.js:31
+#: build/dashboard.js:29
 msgid "A–Z"
 msgstr ""
 
 #. translators: %d: Number of plugins. <search /> is replaced with the search term.
-#: build/dashboard.js:32
+#: build/dashboard.js:30
 #, js-format
 msgid "<strong>%d</strong> plugin matching \"<search />\""
 msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
@@ -1187,482 +1175,462 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of plugins.
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 #, js-format
 msgid "<strong>%d</strong> plugin"
 msgid_plural "<strong>%d</strong> plugins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "No plugins match"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Try a different keyword."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Plugin from bPlugins"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Toggle navigation"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Our Plugins"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Upgrade Pro"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Welcome"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Demos"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Feature Comparison"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "YT Player is a modern, lightweight, and fully customizable YouTube video player built for WordPress. Whether you’re adding a single video or creating a video-rich experience across posts, pages, or widget areas, this plugin makes it easy to embed YouTube videos with a sleek, accessible interface powered by HTML5 and the Plyr framework."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> The presets table is created on activation, and its version is saved only after the table is found."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> [ytplayer] and the block use the saved autoplay setting and all saved control buttons."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> A preset that cannot be saved or deleted shows an error."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Text typed in a post cannot use the full-screen class to cover the page."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>New:</strong> Autoplay switch on the player screen and in presets."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Tweak:</strong> The dashboard and block texts can be translated."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Settings, presets and block styles are sanitized, and output is escaped."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Players use only the settings the plugin prints."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> autoplay=\"false\" works in the shortcode."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> The Freemius opt-in shows once, and only on plugin screens."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Change:</strong> Autoplay and the mini player follow YouTube's rules."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>New:</strong> [ytplayer_video] works like [ytp]."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Update:</strong> SweetAlert2 11.26.33, Immer 11.2.26 and React Router 7.18.8."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Tweak:</strong> All texts can be translated, and class names use the \"ytplayer\" prefix."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Removed:</strong> Pro features, the Hide YouTube UI option, crown and lock icons and unused files."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> The block and shortcodes accept only YouTube video links or ids. Colours, sizes and generated CSS are checked, and the preset AJAX endpoint checks permission and sanitizes every field."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> The [ytplayer] shortcode shows only published YT Player posts, the settings framework checks permissions, and SweetAlert2 is updated to 11.26.26."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Privacy:</strong> YouTube uses privacy-enhanced mode (youtube-nocookie.com). The dashboard loads nothing from bPlugins or Google Fonts, and player icons load from the plugin."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> The player shows the controls saved in its settings. The free plugin has no premium checks or locked settings."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Shortcode players play inside the page on iPhone, new blocks start without a video, and block styles no longer affect other players or the editor layout."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Player scripts load only on pages with a player, the block editor shows no YouTube API error, other plugins' notices and meta boxes are left alone, and the Save button text can be translated."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Update:</strong> Plyr 3.8.5, Codestar Framework 2.3.1, React Router 7.18.7 and Immer 11.2.14. Old Plyr copies, hls.js and dash.js are removed."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Tweak:</strong> PHP namespaces, handles and the main option screens use the \"YTPlayer\" / \"yt-player\" prefix; stored settings and shortcodes are unchanged. Pro notes say \"Available in YT Player Pro\"."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Removed:</strong> The Black Friday page, the promo notice, the Freemius Upgrade submenu, the Import link, the unused [youtube_player] shortcode and unused files."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Tweak:</strong> Black Friday sale page and promotion banner (removed in 2.1.9)."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Fixed the [ytp] shortcode's YouTube URL/ID parser so video IDs containing a lowercase \"s\" are no longer rejected, which previously caused the player to render with an empty video ID."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Tweak:</strong> Black Friday promotional banner and campaign notices (removed in 2.1.9)."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Resolved an issue where Hide YouTube UI (Pro) and player controls (e.g. the progress bar) could be silently overridden by the Default preset on videos that never had a preset selected, instead of honoring the player's own settings."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Update:</strong> Updated the Freemius SDK to the latest version (2.13.5)."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Improvement:</strong> Replaced a third-party loading-spinner dependency with a lightweight built-in version and tidied up code annotations, resolving issues flagged by the WordPress Plugin Check tool."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Moved the preset-read authorization check to the AJAX dispatcher so every action on the preset data model (including get/getPreset) requires administrator access, not just the previously-covered methods."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Fixed broken access control in the legacy data import AJAX action — removed unauthenticated access and added nonce verification and an administrator capability check."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Added a missing capability check to the preset read endpoint so only administrators can retrieve saved preset configurations, matching the create/delete actions."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Security:</strong> Hardened player data attributes, shortcode parameters, and AJAX endpoints against XSS with enhanced sanitization and escaping."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Aligned the Gutenberg Preset modal controls with the admin settings."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Cleaned up default player control schema to exclude Pro controls by default on Free player instances."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> (Pro) Resolved hideYoutubeUI boolean evaluation (\"false\" / \"0\" string handling) to prevent accidental YouTube UI hiding and iframe cropping."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Enforced strict server-side and client-side Pro feature filtering across player preview, block editor, shortcode, and frontend rendering."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Fix:</strong> Separated preset overlay background color priority from global admin brand color for accurate custom background rendering."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Update:</strong> Pro controls appear when YT Player Pro is active, without a page reload."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>UI/UX:</strong> Reorganized Block Editor inspector sidebar panel titles with intuitive naming (\"Basic Settings\", \"Player Controls\", \"Preset Controls\")."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>UI/UX:</strong> Standardized PRO badge styling and feature notice card layouts across settings panels and preset modals."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "<strong>Maintenance:</strong> Cleaned up default preset schemas and removed deprecated source files."
 msgstr ""
 
-#: build/dashboard.js:33
-msgid "Display your custom logo as an overlay on the video with adjustable position, size, and transparency."
-msgstr ""
-
-#: build/dashboard.js:33
-msgid "Replace the default YouTube preview with your own thumbnail image to better match your content."
-msgstr ""
-
-#: build/dashboard.js:33
-msgid "Start the video muted, and loop it."
-msgstr ""
-
-#: build/dashboard.js:33
-msgid "Set your own seek time for jumping forward and back."
-msgstr ""
-
-#: build/dashboard.js:33
-msgid "Style the large play button: colour, icon size, padding and border radius."
-msgstr ""
-
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Start Now"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Video Player"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Custom Controls"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Responsive"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Lightweight"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Accessible"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Key Features"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Gutenberg"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Insert the Block"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Click <strong>+</strong> in the editor and search for <strong>YT Player</strong> block."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Add New Page"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Video URL"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Paste your YouTube video URL or Video ID in the block settings."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Configure Player"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Pick the controls with a preset and set the width in the sidebar. Set the brand colour under <strong>YT Player &gt; Settings</strong>."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Publish Page"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Publish or update the page to see your customized video player live!"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Create Player Post"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Go to <strong>YT Player › Add New</strong> in your admin menu."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Create New"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Build & Configure"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Provide the YouTube URL and customize the player options."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Publish the post and copy the generated shortcode (e.g. <code>[ytplayer id=123]</code>)."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "All Players"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Paste Anywhere"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Paste the shortcode into any post, page, widget, or page builder text element!"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Elementor"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "First, go to <strong>YT Player › Add New</strong> to build your player and copy its shortcode."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Edit with Elementor"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Open your desired page or post and click <strong>Edit with Elementor</strong>."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "All Pages"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Add Shortcode Widget"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "In the Elementor sidebar, search for the <strong>Shortcode</strong> widget and drag it to your layout."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Paste Shortcode"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Paste the YT Player shortcode (e.g. <code>[ytplayer id=123]</code>) into the widget and click Update!"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "See All Demos"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Default Preview"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Preview With Play Button"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Custom Logo and Thumbnail (Pro)"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Play Button Hide Preview"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Timeline Video Preview (Pro)"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Everything in the Free column works in this plugin. The Pro column lists what YT Player Pro adds."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "YT Player Pro is a separate plugin with every feature in the Pro column, updates and priority support, with a 14-day money-back guarantee."
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Buy Now ➜"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Easy YouTube Embed with Shortcode"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Works with YouTube Video ID or URL"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Fully Responsive Layout"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Fullscreen Support"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Fast &amp; Lightweight"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Shortcode Anywhere"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Toggle Player Controls"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Keyboard &amp; Accessibility Support"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Floating Mini Player While Scrolling"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Save Preset Design"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Add a Brand Logo on Videos"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Upload Custom Thumbnails"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Auto-Repeat Setting"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Thumbnail When Paused Setting"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Hide Controls on Pause"
 msgstr ""
 
-#: build/dashboard.js:33
+#: build/dashboard.js:31
 msgid "Style the Large Play Button"
 msgstr ""
 

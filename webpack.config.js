@@ -1,7 +1,6 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
-const webpack = require('webpack');
 const path = require('path');
 
 const plugins = defaultConfig.plugins.filter(p => {
@@ -30,20 +29,17 @@ class StripRemoteFontImports {
   }
 }
 
-// The bpl-tools editor styles bundled into the blocks use generic names (spacing helpers such as .mt10 and .gap5,
-// the panel class bPlPanelBody, bPl* animations) and a few rules for WordPress's own editor. In this plugin's copy the helpers and the panel class get a
-// "ytplayer-" prefix in the editor CSS and in the editor script that uses them, bPl* animations are renamed with
-// "ytplayer-" (or removed when no rule uses them), the button rule applies only inside this plugin's panels and the
-// editor rules only to YT Player blocks. Rules for boxes this plugin never shows (block icon colour, sale and Pro
-// badges, "now editing" and info boxes, video modal) are dropped. bpl-tools itself is not changed.
-const YT_PLAYER_BLOCK_TYPES = '[data-type^="yt-player/"]';
-const DROP_SELECTOR = /bPlBlockIcon|\.onSale\b|bPlNowEditing|bPlInspectorInfo|bPlVideoModal|bPlAdvertiseCard\s*\.badge|\.bPlNotice\.(?:premium|info|success|warning|error)\b|\.bPlButton\.(?:variant-danger|size-)|\.bPlTabPanel\.(?:mini|small)\b|\.ytPlayer\.(left|center|right)\b/;
-const PREFIX_CLASS = /^(?:(?:gap|m[tblr])\d+|bPlPanelBody)$/;
-const PREFIX_CLASS_IN_CSS = /\.((?:gap|m[tblr])\d+|bPlPanelBody)(?![\w-])/g;
+// Every bPlugins plugin with these shared editor styles has the panel class bPlPanelBody and bPl* animations. In this
+// plugin's copy the panel class gets a "ytplayer-" prefix in the editor CSS and in the editor script that uses it, and
+// the animations are renamed with "ytplayer-" (or removed when no rule uses them). Rules for boxes this plugin never
+// shows (block icon colour, badges, "now editing" and info boxes) are dropped. bpl-tools itself is not changed.
+const DROP_SELECTOR = /bPlBlockIcon|bPlNowEditing|bPlInspectorInfo|bPlAdvertiseCardBadge|\.bPlNotice\.(?:premium|info|success|warning|error)\b|\.bPlButton\.(?:variant-danger|size-)|\.bPlTabPanel\.(?:mini|small)\b|\.ytPlayer\.(left|center|right)\b/;
+const PREFIX_CLASS = /^bPlPanelBody$/;
+const PREFIX_CLASS_IN_CSS = /\.(bPlPanelBody)(?![\w-])/g;
 // Controls that no panel of this plugin with the bPlPanelBody class has.
 const DROP_PANEL_CONTROL = /bPlPanelBody[^,]*\.components-(?:datetime|radio|range|select|number|form-token|notice|unit|input)/;
 const isEditorBundle = (name) => /^blocks\/[\w-]+\/(index\.js|(style-)?index(-rtl)?\.css)$/.test(name.replace(/\\/g, "/"));
-// "mt20 mb5" -> "ytplayer-mt20 ytplayer-mb5" in a string of class names; other strings are not changed.
+// "bPlPanelBody" -> "ytplayer-bPlPanelBody" in a string of class names; other strings are not changed.
 const prefixClassString = (str) => str.split(" ").map((token) => (PREFIX_CLASS.test(token) ? `ytplayer-${token}` : token)).join(" ");
 const scopeSharedSelector = (selector, editorBundle) => {
   const s = selector.trim();
@@ -53,15 +49,6 @@ const scopeSharedSelector = (selector, editorBundle) => {
     return s.replace(PREFIX_CLASS_IN_CSS, ".ytplayer-$1");
   }
   PREFIX_CLASS_IN_CSS.lastIndex = 0;
-  if (s === ".components-button.has-icon .dashicon") {
-    return `:where(.bPlTabPanel,.ytplayer-bPlPanelBody,.ytplayer-preset-modal) ${s}`;
-  }
-  if (s === ".edit-post-visual-editor .editor-styles-wrapper") {
-    return `${s}:has(${YT_PLAYER_BLOCK_TYPES})`;
-  }
-  if (s === ".block-editor-block-list__block[data-align=full]" || s === ".wp-block[data-align=full]") {
-    return `${s}:is(${YT_PLAYER_BLOCK_TYPES})`;
-  }
   return selector;
 };
 const KEYFRAMES_BLOCK = (name) => new RegExp(`@keyframes\\s+${name}\\s*\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`, "g");
@@ -72,7 +59,7 @@ class ScopeSharedEditorCss {
       compilation.hooks.processAssets.tap({ name: "ScopeSharedEditorCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
         Object.keys(assets).filter((name) => name.endsWith(".js") && isEditorBundle(name)).forEach((name) => {
           const js = assets[name].source().toString();
-          // The editor script uses the prefixed spacing class names that the editor CSS has.
+          // The editor script uses the prefixed panel class name that the editor CSS has.
           const cleaned = js.replace(/"([\w .-]*)"/g, (match, str) => {
             const out = prefixClassString(str);
             return out === str ? match : `"${out}"`;
@@ -110,10 +97,10 @@ class ScopeSharedEditorCss {
 
 // Shared bpl-tools styles come with rules for components this plugin never renders (date and gradient pickers,
 // pricing switchers, spinners, demo galleries, unused spacing helpers). A rule is dropped when one of its bpl-tools
-// class names (bPl*, CalendarDay*, DayPicker*, flex1-6, pricing*, fc*, the prefixed spacing helpers and the generic
+// class names (bPl*, CalendarDay*, DayPicker*, flex1-6, pricing*, fc* and the generic
 // names of its tab, list and notice parts) appears in none of the
 // plugin's built scripts. WordPress and Plyr class names are never touched.
-const SHARED_CLASS = /^(?:bPl[A-Z][\w-]*|bpl[A-Z][\w-]*|CalendarDay[\w-]*|DayPicker[\w-]*|flex[1-6]|ytplayer-(?:gap|m[tblr])\d+|pricing[A-Z][\w-]*|fc[A-Z][\w-]*|activeTab|addItem|duplicateItem|removeItem|itemAction|rateUs|help(?:Item|Tooltip)?|danger|small|css-[\w-]+)$/;
+const SHARED_CLASS = /^(?:bPl[A-Z][\w-]*|bpl[A-Z][\w-]*|CalendarDay[\w-]*|DayPicker[\w-]*|flex[1-6]|pricing[A-Z][\w-]*|fc[A-Z][\w-]*|activeTab|addItem|duplicateItem|removeItem|itemAction|rateUs|help(?:Item|Tooltip)?|danger|small|css-[\w-]+)$/;
 class DropUnusedSharedCss {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap("DropUnusedSharedCss", (compilation) => {
@@ -167,16 +154,6 @@ class ReplaceShortLinks {
   }
 }
 
-// The bpl-tools dashboard components show a padlock or a crown on their "Upgrade Pro" buttons. In this plugin's build
-// every import of bpl-tools/Admin/utils/icons goes to src/admin-dashboard/utils/adminIcons.js instead, which shows an
-// arrow, so the padlock and crown are not bundled at all.
-const BPL_ADMIN_ICONS = path.resolve(__dirname, "../bpl-tools/Admin/utils/icons");
-const freeDashboardIcons = new webpack.NormalModuleReplacementPlugin(/^(\.\.\/)+utils\/icons(\.js)?$/, (resource) => {
-  if (path.resolve(resource.context, resource.request).replace(/\.js$/, "") === BPL_ADMIN_ICONS) {
-    resource.request = path.resolve(__dirname, "src/admin-dashboard/utils/adminIcons.js");
-  }
-});
-
 // Many strings of the shared bpl-tools components have no text domain. This rule adds "yt-player" to them while
 // bundling, so WordPress.org can translate them (see bin/add-text-domain-loader.js).
 const textDomainRule = {
@@ -185,14 +162,6 @@ const textDomainRule = {
   exclude: /node_modules/,
   enforce: "pre",
   use: [require.resolve("./bin/add-text-domain-loader.js")],
-};
-
-// Plain texts instead of "unlock" wording in this plugin's copy of bpl-tools (see bin/free-text-loader.js).
-const freeTextRule = {
-  test: /\.js$/,
-  include: path.resolve(__dirname, "../bpl-tools"),
-  enforce: "pre",
-  use: [require.resolve("./bin/free-text-loader.js")],
 };
 
 module.exports = {
@@ -205,7 +174,7 @@ module.exports = {
   },
   module: {
     ...defaultConfig.module,
-    rules: [freeTextRule, textDomainRule, ...defaultConfig.module.rules],
+    rules: [textDomainRule, ...defaultConfig.module.rules],
   },
   entry: {
     ...defaultConfig.entry(),
@@ -219,8 +188,7 @@ module.exports = {
     new StripRemoteFontImports(),
     new ScopeSharedEditorCss(),
     new DropUnusedSharedCss(),
-    new ReplaceShortLinks(),
-    freeDashboardIcons
+    new ReplaceShortLinks()
   ],
   optimization: {
     // Webpack's default minifier, but keep library licence banners and the "translators:" comments.

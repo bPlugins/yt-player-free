@@ -81,7 +81,7 @@ The full, human-readable source code of this plugin (including the React/JavaScr
 
 How to build it:
 
-1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0). Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/yt-player`). The small parts of the bPlugins `wp-utils` library the block uses are included in this repository (`src/lib/wp-utils`, under the plugin's licence), so nothing else is needed. When the plugin is built, the texts of bpl-tools get this plugin's text domain, so they can be translated (`bin/add-text-domain-loader.js`).
+1. The plugin uses the shared library bpl-tools 3.2.1 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v3.2.1). Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/yt-player`). The small parts of the bPlugins `wp-utils` library the block uses are included in this repository (`src/lib/wp-utils`, under the plugin's licence), so nothing else is needed. When the plugin is built, the texts of bpl-tools get this plugin's text domain, so they can be translated (`bin/add-text-domain-loader.js`).
 2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` (the translation step needs WP-CLI and is skipped without it).
 3. `public/css/plyr.css` is the unmodified Plyr release file and `public/js/plyr.js` is the release file without its source-map comment (see "Third-Party Libraries").
 
@@ -137,8 +137,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Immer 11.2.26** (MIT) – https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT) – https://github.com/remix-run/react-router
 
-= bpl-tools 2.3.0 =
-* **Source / GitHub**: https://github.com/bPlugins/bpl-tools (tag v2.3.0)
+= bpl-tools 3.2.1 =
+* **Source / GitHub**: https://github.com/bPlugins/bpl-tools (tag v3.2.1)
 * **License**: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * **Purpose**: Shared library with the admin dashboard components and common block editor controls. In this plugin it makes no request: pricing and feature data are bundled. Freemius is described under External Services.
 

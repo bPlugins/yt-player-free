@@ -19,6 +19,7 @@ import { useWPAjaxMutation } from "../../../../../lib/wp-utils";
 
 import RotatingLines from "../../Common/RotatingLines";
 import "../../../../../../../bpl-tools/Components/style.scss";
+import "../../../editor.scss";
 import "./Settings.scss";
 import { tabController } from "../../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";

@@ -91,7 +91,7 @@ YT Player incorporates the following open-source and third-party libraries:
 - **[SweetAlert2](https://github.com/sweetalert2/sweetalert2)** (MIT License): Beautiful modal alerts and confirm dialogs.
 - **[Freemius SDK](https://freemius.com/)**: Plugin licensing and update management framework.
 - **[Codestar Framework Premium 2.3.1](http://codestarframework.com/)** (GPLv2 or later): Settings and player screens.
-- **[bpl-tools 2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)** (GPL-2.0-or-later): Shared dashboard and editor components.
+- **[bpl-tools 3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)** (GPL-2.0-or-later): Shared dashboard and editor components.
 - **wp-utils** (bPlugins): The parts the block uses are in `src/lib/wp-utils`.
 
 ---
@@ -112,7 +112,7 @@ YT Player incorporates the following open-source and third-party libraries:
 1. **Clone the repository and bpl-tools** into your local WordPress `wp-content/plugins/` directory (bpl-tools sits next to the plugin):
    ```bash
    git clone https://github.com/bPlugins/yt-player-free.git yt-player
-   git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools
+   git clone --branch v3.2.1 https://github.com/bPlugins/bpl-tools.git bpl-tools
    ```
 2. **Install node dependencies**:
    ```bash

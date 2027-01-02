@@ -21,7 +21,6 @@ export const dashboardInfo = (info) => {
       logo: logoImg,
       banner: bannerImg,
       thumbnail: bannerSVG,
-      // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
       video: "https://youtu.be/NGvVtSXcZK4",
       isYoutube: true,
     },
@@ -150,13 +149,6 @@ export const dashboardInfo = (info) => {
       }
     ],
 
-    proFeatures: [
-      __("Display your custom logo as an overlay on the video with adjustable position, size, and transparency.", 'yt-player'),
-      __("Replace the default YouTube preview with your own thumbnail image to better match your content.", 'yt-player'),
-      __("Start the video muted, and loop it.", 'yt-player'),
-      __("Set your own seek time for jumping forward and back.", 'yt-player'),
-      __("Style the large play button: colour, icon size, padding and border radius.", 'yt-player'),
-    ],
     startButton: {
       label: __("Start Now", 'yt-player'),
       url: `${adminUrl}post-new.php?post_type=ytplayer`,
